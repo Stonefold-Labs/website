@@ -207,9 +207,9 @@ Redirecting before then would send readers to a "not secure" warning.
 
 Button names are from GitHub's and Cloudflare's help pages read on 2026-11-18 (the sources below). A site can rename a button; if one isn't where this says, stop and ask in the website chat rather than guess. Not confirmed from a help page: what GitHub shows on the old address during the gap, the wording of Cloudflare's free-plan button, and whether Apple accepts mail on one domain and the website on another.
 
-## Part 10. Forward bellwetherbudget.com and stonefoldbudget.com (your choice; you, 20 minutes, after one change Claude pushes on your yes) — replaced for stonefoldbudget.com by Part 11
+## Part 10. Forward bellwetherbudget.com and stonefoldbudget.com to stonefoldapp.com (you, 20 minutes, after one change Claude pushes on your yes)
 
-**Replaced on 2026-11-27:** stonefoldbudget.com became the main address (Part 11); bellwetherbudget.com can still forward, to stonefoldbudget.com (Part 11, step 10). **Recommended, not decided.** You own both: `bellwetherbudget.com` (Cloudflare, since 2026-10-28) and `stonefoldbudget.com` (Cloudflare, bought 2026-11-27). On 2026-11-27 you kept the name Stonefold (house rules decision 64), and what the two addresses do was left open. The recommendation is that both, with and without `www`, send readers on to `https://stonefoldapp.com` with the rest of the address kept, the way `stonefoldlabs.com` does (Part 9, step 7), and that `stonefoldapp.com` stays the one main address. They are yours to forward, to leave pointing nowhere, or to keep for later. Nothing here touches `stonefoldapp.com`, `stonefoldlabs.com` or the mail.
+**Decided on 2026-11-28:** stonefoldapp.com stays the one main address, and the app's name is just Stonefold (the owner: "Lets keep stonefoldapp.com"). Part 11, the move to stonefoldbudget.com, is abandoned. You own both other domains: `bellwetherbudget.com` (Cloudflare, since 2026-10-28) and `stonefoldbudget.com` (Cloudflare, bought 2026-11-27). Both, with and without `www`, should send readers on to `https://stonefoldapp.com` with the rest of the address kept, the way `stonefoldlabs.com` does (Part 9, step 7). Nothing here touches `stonefoldapp.com`, `stonefoldlabs.com` or the mail.
 
 Tell the website chat "forward the budget domains" to start. Then:
 
@@ -246,7 +246,11 @@ Tell the website chat. Claude adds the four addresses to `scripts/check-live.sh`
 
 **Not confirmed from a help page** (read 2026-11-27, sources below): Cloudflare's pages say a redirect needs the name to be proxied, but do not give a stand-in value; `192.0.2.1` is the one their own examples use. They also do not name the dashboard's rule templates, or say how many redirect rules the free plan allows (four are made here; stonefoldlabs.com has two).
 
-## Part 11. Move the site to stonefoldbudget.com, and mail to admin@ and support@stonefoldbudget.com (you, in two sittings; Claude pushes one change on your yes) — started 2026-11-27
+## Part 11. Move the site to stonefoldbudget.com — ABANDONED 2026-11-28
+
+**Do not do this part.** On 2026-11-28 the owner kept stonefoldapp.com as the main address ("Lets keep stonefoldapp.com") and the name as plain Stonefold. The branch `move-to-stonefoldbudget` stays unmerged and is not to be merged; the mail stays on its current addresses (`support@stonefoldlabs.com`), and no Proton or DNS change below is to be made. stonefoldbudget.com and bellwetherbudget.com forward to stonefoldapp.com instead (Part 10). The steps are kept below only as a record.
+
+### (Abandoned) Move the site to stonefoldbudget.com, and mail to admin@ and support@stonefoldbudget.com — started 2026-11-27
 
 On 2026-11-27 the owner asked to move the website to `stonefoldbudget.com` and the mail to `admin@stonefoldbudget.com` and `support@stonefoldbudget.com`. After this part, https://stonefoldbudget.com is the site; `stonefoldapp.com` and `stonefoldlabs.com`, with and without `www`, send readers on to it with the path kept; every page names `support@stonefoldbudget.com`. **The `@stonefoldlabs.com` addresses keep working** (Apple, D-U-N-S, Mercury and Sunbiz have them on file) and their mail records are never touched. This replaces Part 10's plan for `stonefoldbudget.com`.
 
