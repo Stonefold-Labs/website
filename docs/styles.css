@@ -2957,11 +2957,12 @@ h4 .wm {
   white-space: nowrap;
 }
 
-/* The headline rises into the header's band, beside the logo (the owner, 2026-11-27: "it's ok, if 'a private budget'
-   is moved up slightly into the header space"). Only where the window is wide enough that the two can't touch. */
-@media (min-width: 61rem) {
-  body:has(.flip) .hero.center {
-    margin-top: -1.75rem;
+/* The headline sits under the logo (2026-11-28): the longer headline, "Keep your budget, calendar, reminders, and
+   notes private and organized in one place.", would touch the logo if it rose into the header's band as the short one
+   did. On a phone its line break is dropped, so the words wrap on their own. */
+@media (max-width: 44rem) {
+  .hero.center h1 br {
+    display: none;
   }
 }
 
