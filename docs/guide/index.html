@@ -49,7 +49,7 @@
 </section>
 <section class="topic how-step" id="how-it-works-encrypted">
 <h3>Everything is encrypted on your device.</h3>
-<p>Your things are stored in encrypted files, and the keys stay on your iPhone and Mac. We run no server for the app, so we can’t see what’s in it.</p><figure class="vault">
+<p>Your things are stored in encrypted files, and the keys stay on your iPhone and Mac. We run no server for the app, so we can’t see what’s in it. With iCloud sync on, the keys that open what you sync also go to your iCloud Keychain.</p><figure class="vault">
 <p class="vault-lock"><svg class="glyph glyph-amber" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="21" width="26" height="20" rx="4"/><path class="accent" d="M16 21v-6a8 8 0 0 1 16 0v6"/><circle class="accent-fill" cx="24" cy="31" r="2.8" stroke="none"/></svg><span><strong>One unlock</strong> Face ID or Touch ID, or your device’s passcode or password</span></p>
 <ul class="vault-files">
 <li><svg class="glyph glyph-amber" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h16l7 7v27H13z"/><path d="M29 7v7h7"/><rect class="accent-fill" x="18.5" y="27" width="11" height="8.5" rx="1.5" stroke="none"/><path class="accent" d="M21 27v-2.5a3 3 0 0 1 6 0V27"/></svg><strong>Calendar and Reminders</strong><span class="vault-key"><svg class="glyph glyph-sage" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="24" r="7.5"/><path class="accent" d="M21.5 24H42M35 24v7M42 24v5"/></svg>Its own key</span></li>
@@ -61,7 +61,7 @@
 </section>
 <section class="topic how-step" id="how-it-works-sync">
 <h3>Nothing leaves your device unless you turn on iCloud sync.</h3>
-<p>Out of the box, nothing leaves your device. Sync is a switch in Settings, and it starts off.</p><p>Turn it on and each change is sealed on your device first, with a key only your iPhone and Mac hold. It then travels through your own iCloud to your other iPhone or Mac. Sync is end-to-end encrypted, and we run no servers.</p><p>Apple can see that your Apple Account is syncing, and when, because sync runs through iCloud.</p>
+<p>Out of the box, nothing leaves your device. Sync is off until you turn on Sync with iCloud, in Settings ▸ Privacy ▸ Sync. It syncs everything you keep. Each device must be signed in to iCloud with the same Apple Account.</p><p>Turn it on and each change is sealed on your device first, then travels through your own iCloud to your other devices. We run no servers. The keys that open what you sync go to your iCloud Keychain, where Apple keeps your saved passwords, so another device signed in to the same Apple Account opens it with nothing to type. Anyone with your Apple Account’s password and one of your devices’ passcodes could reach the keys too.</p><p>Apple can see that your Apple Account is syncing, and when, because sync runs through iCloud.</p>
 </section>
 <section class="topic how-step" id="how-it-works-export">
 <h3>Take your data out any time.</h3>
@@ -133,7 +133,7 @@
 <li><strong>Privacy.</strong> What Leaves This Device, and Where Your Things Are Kept.</li>
 <li><strong>Help and About.</strong> Help, Budgeting Words while the Budget is kept, and Acknowledgements.</li>
 </ol>
-<p>Under each switch, one line says what it does. The switch for iCloud sync is in Settings too. The command box opens the page that holds a setting. On the Mac the same pages are in the window as well as in the Settings window. See <a href="#mac-everything-in-the-window">Everything in the window</a>.</p>
+<p>Under each switch, one line says what it does. Sync with iCloud is in Settings ▸ Privacy ▸ Sync. The command box opens the page that holds a setting. On the Mac the same pages are in the window as well as in the Settings window. See <a href="#mac-everything-in-the-window">Everything in the window</a>.</p>
 </section>
 <section class="topic" id="start-adding-from-outside">
 <h3>Adding from the Home Screen and Shortcuts</h3>
@@ -209,7 +209,7 @@
 </ol>
 <p>A copy is separate. What you add on one device doesn’t appear on the other.</p>
 <h4>Moving with iCloud sync</h4>
-<p>If you use iCloud sync, turn on Sync with iCloud on the new device too. iCloud Keychain carries the sync key to it. Your recovery sheet opens what it covers too. See <a href="#start-icloud-sync">iCloud sync</a>.</p>
+<p>If you use iCloud sync, sign in to iCloud on the new device with the same Apple Account and turn on Sync with iCloud: it opens what you synced with nothing to type. Your recovery sheet opens what it covers too. See <a href="#start-icloud-sync">iCloud sync</a>.</p>
 </section>
 <section class="topic" id="start-leaving-with-your-things">
 <h3>Leaving with your things</h3>
@@ -250,15 +250,17 @@
 <section class="topic" id="start-icloud-sync">
 <h3>iCloud sync</h3>
 <h4>What it is</h4>
-<p>Sync is a switch in Settings, and it starts off. When you turn it on, each change is sealed on your device first, with a key only your devices hold. It then travels through your own iCloud to your other devices. Sync is end-to-end encrypted. Only your devices hold the key. It runs through your own iCloud, and we run no servers.</p>
-<h4>What it covers</h4>
-<p>Every section you keep: the Budget, Calendar, Reminders, Notes and Tools.</p>
+<p>Sync is off until you turn on Sync with iCloud, in Settings ▸ Privacy ▸ Sync. It syncs everything you keep. Each device must be signed in to iCloud with the same Apple Account. Each change is sealed on your device first, then travels through your own iCloud to your other devices. We run no servers. A change is sent a moment after you make it, and iCloud tells your other devices, so one that is open and unlocked shows it within seconds.</p>
 <h4>What Apple can see</h4>
 <p>That your Apple Account is syncing, and when.</p>
-<h4>Adding a device</h4>
-<p>Turn on Sync with iCloud on the new device too. iCloud Keychain carries the sync key to your own devices. It is end-to-end encrypted, so Apple can’t read the key, but someone with your Apple Account’s password and the passcode of one of your devices could reach it. Your recovery sheet opens what it covers too.</p>
-<h4>The price of this privacy</h4>
-<p>If you lose every device and every copy of the key, nobody can open what you kept, including us. Print the recovery sheet and keep it where you would keep a key.</p>
+<h4>The keys</h4>
+<p>The keys that open what you sync go to your iCloud Keychain, where Apple keeps your saved passwords, so another device signed in to the same Apple Account opens it with nothing to type. Anyone with your Apple Account’s password and one of your devices’ passcodes could reach the keys too.</p>
+<h4>The recovery sheet</h4>
+<p>Make a recovery sheet as well: if you lose every device, its codes open what you synced. With Advanced ▸ Keep Keys on This Device Only, the keys stay on your devices and each new device needs each file’s code from the sheet.</p>
+<h4>Share with someone</h4>
+<p>To share the budget with someone, such as your spouse: Settings ▸ Privacy ▸ Sync ▸ Share with Someone…, under Budget. Invite with iCloud… sends them an invitation through Apple’s share window, and a code shows that you give them yourself, in person or by phone. The invitation opens nothing without the code.</p>
+<p>They open the invitation on their device and type the code, or paste the invitation into Join a Shared Budget…. A budget of their own there is set aside in a folder named for today, not deleted. From then on you both see and change the one budget, and its sealed copies stay in your iCloud.</p>
+<p>Share List… and Share Calendar… share one list or calendar the same way. The other person joins it with Join a Shared List or Calendar… and sees nothing else of yours.</p>
 <h4>If you don’t want it</h4>
 <p>Leave it off. Every part of <span class="wm">Stonefold</span> works without it, and nothing leaves your device.</p>
 </section>
@@ -1084,7 +1086,7 @@
 </section>
 <section class="topic" id="decide-why-not-apples-own-apps">
 <h3>Why not use Apple’s own apps?</h3>
-<p>You may not need to. Apple’s own apps are free and come with your device, and if they do what you need, use them. <span class="wm">Stonefold</span> is a budget with the calendar, reminders, notes, and tools around it, in one app with one unlock, for $29.99 once, with no subscription, no AI, and no account. It keeps everything on your device, encrypted, and works offline, and if you turn on iCloud sync, each change is sealed on your device first, with a key only your devices hold. Apple’s own page, “<a href="https://support.apple.com/en-us/102651" rel="noreferrer">iCloud data security overview</a>” (dated January 5, 2026, read November 24, 2026), says Calendars in iCloud are encrypted “in transit &amp; on server” with the keys held by Apple, whether Advanced Data Protection is on or off, and that Notes and Reminders are end-to-end encrypted only when Advanced Data Protection is on.</p>
+<p>You may not need to. Apple’s own apps are free and come with your device, and if they do what you need, use them. <span class="wm">Stonefold</span> is a budget with the calendar, reminders, notes, and tools around it, in one app with one unlock, for $29.99 once, with no subscription, no AI, and no account. It keeps everything on your device, encrypted, and works offline, and if you turn on iCloud sync, each change is sealed on your device before it goes to your own iCloud. Apple’s own page, “<a href="https://support.apple.com/en-us/102651" rel="noreferrer">iCloud data security overview</a>” (dated January 5, 2026, read November 24, 2026), says Calendars in iCloud are encrypted “in transit &amp; on server” with the keys held by Apple, whether Advanced Data Protection is on or off, and that Notes and Reminders are end-to-end encrypted only when Advanced Data Protection is on.</p>
 </section>
 <section class="topic" id="decide-does-it-connect-to-my-bank">
 <h3>Does it connect to my bank?</h3>
@@ -1108,7 +1110,7 @@
 </section>
 <section class="topic" id="decide-can-i-share-it-with-my-partner">
 <h3>Can I share it with my partner?</h3>
-<p>Yes, a budget, a list or a calendar. Share it with one other person through Apple’s share sheet. Your notes stay yours alone. iCloud sync keeps your own devices matching, through your own iCloud.</p>
+<p>Yes, the budget, a list or a calendar. To share the budget with someone, such as your spouse: Settings ▸ Privacy ▸ Sync ▸ Share with Someone…, under Budget. Invite with iCloud… sends them an invitation through Apple’s share window, and a code shows that you give them yourself, in person or by phone. The invitation opens nothing without the code.</p><p>They open the invitation on their device and type the code, or paste the invitation into Join a Shared Budget…. A budget of their own there is set aside in a folder named for today, not deleted. From then on you both see and change the one budget, and its sealed copies stay in your iCloud.</p><p>Share List… and Share Calendar… share one list or calendar the same way. The other person joins it with Join a Shared List or Calendar… and sees nothing else of yours.</p>
 </section>
 <h2 class="sec" id="privacy">Privacy and your data</h2>
 <section class="topic" id="privacy-can-you-see-what-i-keep">
@@ -1138,23 +1140,23 @@
 <h2 class="sec" id="sync">Sync and your devices</h2>
 <section class="topic" id="sync-do-i-have-to-use-icloud">
 <h3>Do I have to use iCloud sync?</h3>
-<p>No. Sync is a switch in Settings and it starts off. Every part of <span class="wm">Stonefold</span> works without it.</p>
+<p>No. Sync is off until you turn on Sync with iCloud, in Settings ▸ Privacy ▸ Sync. Every part of <span class="wm">Stonefold</span> works without it.</p>
 </section>
 <section class="topic" id="sync-how-does-sync-keep-my-things">
 <h3>How does sync keep my things private?</h3>
-<p>When you turn it on, each change is sealed on your device first, with a key only your iPhone and Mac hold. It then travels through your own iCloud, and we run no servers.</p>
+<p>When you turn it on, each change is sealed on your device first, then travels through your own iCloud, and we run no servers. The keys that open what you sync go to your iCloud Keychain, where Apple keeps your saved passwords, so another device signed in to the same Apple Account opens it with nothing to type. Anyone with your Apple Account’s password and one of your devices’ passcodes could reach the keys too.</p>
 </section>
 <section class="topic" id="sync-what-does-sync-cover">
 <h3>What does sync cover?</h3>
-<p>Every section you keep: the Budget, Calendar, Reminders, Notes and Tools. Apple can see that your Apple Account is syncing, and when.</p>
+<p>Every section you keep: the Budget, Calendar, Reminders, Notes and Tools. Each device must be signed in to iCloud with the same Apple Account. Apple can see that your Apple Account is syncing, and when.</p>
 </section>
 <section class="topic" id="sync-i-have-a-new-iphone-or">
 <h3>I have a new iPhone or Mac. How do I bring my things over?</h3>
-<p>If you use iCloud sync, turn on Sync with iCloud on the new device too, and iCloud Keychain carries the sync key to it. You can also use Save a Copy on the old device and Open a Saved Copy on the new one, and your recovery sheet opens what it covers too. A saved copy is separate, so what you add on one device doesn’t appear on the other.</p>
+<p>If you use iCloud sync, sign in to iCloud on the new device with the same Apple Account and turn on Sync with iCloud: it opens what you synced with nothing to type. You can also use Save a Copy on the old device and Open a Saved Copy on the new one, and your recovery sheet opens what it covers too. A saved copy is separate, so what you add on one device doesn’t appear on the other.</p>
 </section>
 <section class="topic" id="sync-what-if-i-lose-my-iphone">
 <h3>What if I lose my iPhone?</h3>
-<p>If you use sync, your other iPhone or Mac still holds what you kept. Either way, your recovery sheet or a saved copy opens it on a new device. If you lose your iPhone and Mac and the sheet, nobody can open what you kept, including us.</p>
+<p>If you use sync, your other iPhone, iPad or Mac still holds what you kept, and a new device signed in to the same Apple Account opens what you synced with nothing to type. Your recovery sheet or a saved copy opens it on a new device too. With Keep Keys on This Device Only, if you lose every device and the sheet, nobody can open what you kept, including us.</p>
 </section>
 <h2 class="sec" id="lock">The lock, passphrases and the recovery sheet</h2>
 <section class="topic" id="lock-how-does-the-lock-work">
