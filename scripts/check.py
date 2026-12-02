@@ -22,8 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "docs"
 
 # Since 2026-12-02 (house rules decision 73) the app is sold under the owner's own name, not the company's,
-# and the owner chose to name neither on the site: the footer says "© 2026 Stonefold" and the privacy page says
-# Stonefold runs the website. No page names the company ("Stonefold Labs") or an LLC; the mail address
+# and the owner chose to name only himself, once, on the privacy page: the footer says "© 2026 Stonefold" and
+# the privacy page's last line names him as the one who runs the website. No page names the company ("Stonefold Labs") or an LLC; the mail address
 # support@stonefoldlabs.com stays.
 NO_COMPANY_NAME = r"\bStonefold Labs\b|\bL\.?L\.?C\b"
 
