@@ -21,9 +21,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "docs"
 
-# True since 2026-11-17 (Florida approved the company): every page needs
-# "Stonefold Labs LLC" in its footer, and the privacy page says it runs the website.
-COMPANY_FORMED = True
+# Since 2026-12-02 (house rules decision 73) the app is sold under the owner's own name, not the company's,
+# and the owner chose to name neither on the site: the footer says "© 2026 Stonefold" and the privacy page says
+# Stonefold runs the website. No page names the company ("Stonefold Labs") or an LLC; the mail address
+# support@stonefoldlabs.com stays.
+NO_COMPANY_NAME = r"\bStonefold Labs\b|\bL\.?L\.?C\b"
 
 # The site's own address. Every page but the "not here" page carries a canonical link to its own address there (an old
 # guide address to the guide), and sitemap.xml lists the pages (Batch 4 of the pre-launch
@@ -305,10 +307,12 @@ def check_words(text, a_page=True):
         found = re.search(pattern, flat, re.IGNORECASE)
         if found:
             problems.append(f"says {found.group(0)!r}: {why}")
-    if not COMPANY_FORMED and re.search(r"\bL\.?L\.?C\b|\bInc\b|©|copyright", flat, re.IGNORECASE):
-        problems.append("names a legal company or a copyright before the company is formed")
-    if COMPANY_FORMED and a_page and "Stonefold Labs LLC" not in flat:
-        problems.append("the company is formed, but the page doesn't say 'Stonefold Labs LLC'")
+    # Pages only: the supplied artwork in docs/brand/ keeps its own title, and no page shows it.
+    found = a_page and re.search(NO_COMPANY_NAME, flat, re.IGNORECASE)
+    if found:
+        problems.append(f"says {found.group(0)!r}: the site names no company (decision 73)")
+    if a_page and "© 2026 Stonefold" not in flat:
+        problems.append("the page doesn't carry the footer's '© 2026 Stonefold'")
     return problems
 
 
@@ -784,7 +788,7 @@ GOOD_PAGE = """<!doctype html>
 <title>T</title><meta name="description" content="D">
 <link rel="canonical" href="https://stonefoldapp.com/"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script>{head}</head>
 <body><header><nav><a href="/">Home</a></nav><button type="button" id="theme-toggle" aria-label="Choose a theme" aria-controls="theme-menu" hidden></button><div id="theme-menu" hidden>{looks}</div></header>
-<main><h1>One</h1>{body}</main><footer>© 2026 Stonefold Labs LLC</footer></body></html>
+<main><h1>One</h1>{body}</main><footer>© 2026 Stonefold</footer></body></html>
 """
 
 SEARCH_TAGS = '<script src="/guide/search-index.js"></script><script src="/guide/search.js"></script>'
@@ -886,9 +890,9 @@ def self_test():
             if not check_site(site):
                 missed.append(name)
 
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body="").replace("Stonefold Labs LLC", "Stonefold Labs"))
+        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body="").replace("© 2026 Stonefold", "© 2026 Stonefold Labs LLC"))
         if not check_site(site):
-            missed.append("a page that leaves out the company's full name")
+            missed.append("a page that names the company")
         page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp="default-src *", head="", body=""))
         if not check_site(site):
             missed.append("a loosened content-security rule")

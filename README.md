@@ -1,4 +1,4 @@
-# Stonefold Labs — the website
+# Stonefold — the website
 
 > **The launch version (written 2026-11-21) is live for the owner's review, at his word that day.** It describes the app on launch day, sync included, so it is not to be announced or linked until the app ships. The old site is tagged `pre-launch-site-2026-11-21`. See `LAUNCH-BRANCH.md`.
 
@@ -57,7 +57,7 @@ It must say `clean`. It fails on any script but `theme.js` and, on the guide's p
 
 Live at https://stonefoldlabs.com since 2026-11-13, and, since 2026-11-18, at https://stonefoldapp.com, the main address (the owner's choice; `PUBLISHING.md` Part 9 is the move). stonefoldlabs.com redirects to it, keeping the path, and stays the mail domain. Served by GitHub Pages from the public repo `Stonefold-Labs/website` (branch `main`, folder `/docs`), with Cloudflare on "DNS only". Commits are authored "Stonefold Labs". `PUBLISHING.md` says which parts are done; the mailbox test and the day the company exists are still to do. Any change: edit, `python3 -I scripts/check.py`, commit, push (on the owner's yes), then `scripts/check-live.sh`.
 
-The company is not formed yet, so no page says "LLC" and none carries a copyright line. `PUBLISHING.md` Part 8 is the change for the day it is.
+No page names the company: since 2026-12-02 (house rules decision 73) the app is sold under the owner's own name, and the footer says only "© 2026 Stonefold" (`CLAUDE.md`, "No company name on the site").
 
 **One app (2026-11-15).** What went live on 2026-11-13 listed five apps. That day the owner decided to make one app, Stonefold, from the five, and on 2026-11-15 he asked for the site to match and to be "a really cool way to show what the app is capable of while highlighting the encryption, privacy, and security focus of it." The pages were reworked that day:
 
