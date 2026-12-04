@@ -14,7 +14,7 @@ docs/              the published pages (GitHub Pages only publishes a folder wit
   how-it-works/      forwards to the guide's first chapter, How it works (2026-11-25)
   questions/         forwards to the guide's last chapter, Questions (2026-11-25)
   guide/             the guide: one short page, How it works and the questions people ask before they decide, with its search (since 2026-12-04; the app's own Help teaches each part). There is no features/ since 2026-11-21.
-  pictures/          pictures of the app: 9 shots in 10 looks for Home's flip-through (2026-11-22)
+  pictures/          pictures of the app: 5 Mac and 4 iPhone shots in 10 looks for Home's flip-through (2026-12-04)
   privacy/index.html https://stonefoldapp.com/privacy/
   support/index.html https://stonefoldapp.com/support/
   404.html           shown for any address that doesn't exist
@@ -75,30 +75,7 @@ The app's own tests write pictures of its screens, but on 2026-11-15 none was fi
 
 **Superseded on 2026-11-22** by the flip-through, whose pictures the owner asked for that day and which went up then (`CLAUDE.md`, "One script"); the note below is history. **On hold (the owner, 2026-11-18):** "Hold off on pushing screenshots until app is closer to 100% finished." A trial set of real pictures from the screenshots chat is built and kept on the local branch `screenshots-held` (commit 9ca2503: the eight JPEGs in `docs/pictures/`, Home swapped from drawings to pictures, a Linen and a Sage of each shown to match the theme). It is **not on `main` and not live**; the drawings stay on the site. Do not merge or push that branch until he says. When he does, the pictures are retaken first (the retake keeps the same file names; the brief is `docs-notes/website-screenshots-brief.md`), then merge `screenshots-held`, swap the files, look at every one, run `scripts/check.py`, and ask for his yes to the push. The branch's README has the longer note on how the pictures are shown.
 
-**The pictures wanted (rewritten 2026-11-24, Batch 4 of the pre-launch review).** Home's flip-through has nine pictures of the Mac window, each in the ten looks (`CLAUDE.md`, "One script"). Since Batch 4 the middle one is as wide as the page allows, each is a link to its full size, and the first loads at once, but a 1,600-point Mac window is still hard to read at a phone's width, and most visitors will be on a phone. These are wanted next, to be taken by the app's build chat once the app's polish batches (1 to 3) have landed, never from this repo. The 90 pictures up now stay until these replace or join them.
-
-Two things are the owner's to choose before they are taken, and are left open here: **which screens** (the column "Suggested" is only a starting point), and **which look**. The review asks for one "hero look" for the store and the site; if he picks one, the set is taken in that look alone, and the site shows it in every theme; if not, each in the ten looks as now (`<shot>-<look>.jpg`).
-
-| Device | Picture | Suggested screen (his choice) | Look (his choice) |
-|---|---|---|---|
-| iPhone | 1 | Today, with a bill waiting above the day's reminders | hero look, or all ten |
-| iPhone | 2 | The calendar's month, a day chosen, its events, reminders and a bill | |
-| iPhone | 3 | The budget's Home, after Batch 1's sample budget fix | |
-| iPhone | 4 | A note open: a checklist, a recipe or a flashcard deck | |
-| iPhone | 5 | Settings ▸ What Leaves This Device, once its words are approved | |
-| iPad | 1 | Today, landscape | |
-| iPad | 2 | The budget's grid, landscape | |
-| iPad | 3 | Notes with the list and a note side by side | |
-| Mac | 1 | The window on its desks as tabs (records 0083, 0085), Today in front | |
-| Mac | 2 | The calendar's year or month | |
-| Mac | 3 | Reminders as a board | |
-| Mac | 4 | The budget's grid | |
-
-How they are taken and shown:
-
-- **From a made-up household** that reads like a real one: no "Made-up" or "Sample" in a name, no real person, no price, no "LLC", no old app name, no test warning, no stand-in icon; normal text size; a real window on the Mac, in front, so its controls are not greyed.
-- **Sizes:** the iPhone at the App Store's largest portrait size, the iPad landscape, the Mac at 1,600 by 1,000 as now. Each goes through `scripts/strip-jpeg.py` into `docs/pictures/`, named `<device>-<n>-<screen>[-<look>].jpg`, and is read before it goes up.
-- **On the page:** on a narrow screen the iPhone pictures come first, then the iPad's and the Mac's; each is a link to its full size, the first loaded at once, the rest lazily (as the Mac's now). Alt text says what is on screen. The page's layout for portrait pictures is a small change to the flip-through's CSS, made when they arrive, and put to the owner with the pictures.
+**The pictures, retaken 2026-12-04** (the owner's picks that day: "Those 9", "All ten", "Phone shots on phones", "Run it now"). Home's flip-through has two rows, each in the ten looks: five pictures of the Mac window (Home, the Budget sheet, Planner with a note open, the calendar's month and its year) shown from 45rem wide, and four of an iPhone (Home, the Budget sheet, Planner, the calendar's month) shown below it. They show the app as of its commit 45980335 (`main`, 2026-12-04), from a made-up household written by the app's own hosted test (`WebsiteHouseholdTests`, in a pictures-only copy of the app with its own bundle identifier) and taken by the app's `scripts/website-pictures/` (`docs/website-pictures.md` there). The Mac's are 1,600 by 1,000; the iPhone's are the App Store's largest portrait size, made 720 wide. Each is `docs/pictures/<device>-<n>-<screen>-<look>.jpg`, converted to sRGB and stripped, and was read before it went up: no price, no "LLC", no real person, no test warning, nothing the app has removed. Sage follows the device in the app (light is Linen), so the iPhone's Sage was taken with the simulator dark. To retake, run those scripts again with the same names; the iPad is not pictured.
 
 ## The demo (allowed 2026-11-18, removed on the launch branch 2026-11-21)
 

@@ -2616,6 +2616,40 @@ h4 .wm {
   }
 }
 
+/* Two rows of pictures (the owner, 2026-12-04: "Phone shots on phones"): the iPhone's on a phone, the Mac's from 45rem
+   wide, where Home fits one screen. Each is a row of its own that flip.js moves by itself; the hidden one is never
+   fetched. The iPhone's pictures are tall (about 6 by 13), so a card is narrower, and its corners are a phone screen's. */
+.flip-track.for-mac {
+  display: none;
+}
+
+.flip-track.for-phone::before,
+.flip-track.for-phone::after {
+  flex-basis: calc(50% - min(29vw, 9rem));
+}
+
+.flip-track.for-phone .flip-card {
+  flex-basis: min(58vw, 18rem);
+}
+
+.flip-track.for-phone .flip-card + .flip-card {
+  margin-left: calc(min(58vw, 18rem) * -0.42);
+}
+
+.flip-track.for-phone .flip-card img {
+  border-radius: 12% / 5.5%;
+}
+
+@media (min-width: 45rem) {
+  .flip-track.for-mac {
+    display: flex;
+  }
+
+  .flip-track.for-phone {
+    display: none;
+  }
+}
+
 /* Home's line that the app is coming. */
 .hero .soon {
   margin: 0.375rem 0 0;
