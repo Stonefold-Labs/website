@@ -13,7 +13,7 @@ docs/              the published pages (GitHub Pages only publishes a folder wit
   index.html         Home: Stonefold, the app
   how-it-works/      forwards to the guide's first chapter, How it works (2026-11-25)
   questions/         forwards to the guide's last chapter, Questions (2026-11-25)
-  guide/             the guide: one long page of every topic, tiny pages at the old per-topic addresses that send to it, and its search (launch branch). There is no features/ since 2026-11-21.
+  guide/             the guide: one short page, How it works and the questions people ask before they decide, with its search (since 2026-12-04; the app's own Help teaches each part). There is no features/ since 2026-11-21.
   pictures/          pictures of the app: 9 shots in 10 looks for Home's flip-through (2026-11-22)
   privacy/index.html https://stonefoldapp.com/privacy/
   support/index.html https://stonefoldapp.com/support/
