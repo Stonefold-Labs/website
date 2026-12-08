@@ -24,7 +24,7 @@ SITE = ROOT / "docs"
 # Since 2026-12-02 (house rules decision 73) the app is sold under the owner's own name, not the company's,
 # and the owner chose to name only himself, once, on the privacy page: the footer says "© 2026 Stonefold" and
 # the privacy page's last line names him as the one who runs the website. No page names the company ("Stonefold Labs") or an LLC; the mail address
-# support@stonefoldlabs.com stays.
+# support@stonefoldlabs.com still works but is not shown: since 2026-12-08 the site's address is support@stonefoldapp.com.
 NO_COMPANY_NAME = r"\bStonefold Labs\b|\bL\.?L\.?C\b"
 
 # The site's own address. Every page but the "not here" page carries a canonical link to its own address there (an old
@@ -82,7 +82,7 @@ ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS) | set(HOME_SCRIPTS)
 # (The launch branch of 2026-11-21 has no demo: the owner asked for the "Try the window" section to go, so the
 # second script, docs/demo.js, is gone from the branch and the theme picker is the site's one script again.)
 LOOKS = ["sage", "linen", "night", "ember", "paper", "dusk", "clay", "editor", "plain"]
-SUPPORT = "mailto:support@stonefoldlabs.com"
+SUPPORT = "mailto:support@stonefoldapp.com"
 
 # Every link that leaves the site is listed here, so a new one is a decision.
 OUTSIDE_LINKS = {

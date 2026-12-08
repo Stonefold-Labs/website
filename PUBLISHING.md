@@ -2,6 +2,8 @@
 
 Stonefold Labs' website was put up at stonefoldlabs.com on 2026-11-13. On 2026-11-18 the owner chose stonefoldapp.com as its main address (Part 9 is the move, done the same day). Mail stays at stonefoldlabs.com.
 
+**Mail, 2026-12-08:** the owner set up `support@stonefoldapp.com` on his iCloud+ Custom Email Domain, tested it, and had the site switch to it ("Test worked, yes switch them to stonefoldapp.com"). Every page, `security.txt` and the check now show that address. `support@stonefoldlabs.com` on Proton still works but is no longer shown; the steps below that name it are the history of how it was set up.
+
 Written 2026-11-12.
 
 **Where it stands (2026-11-13): live.** https://stonefoldlabs.com serves the three pages over HTTPS from the public repo `Stonefold-Labs/website` (branch `main`, folder `/docs`), and `scripts/check-live.sh` passes. Parts 1 to 6 are done, and Part 8 (the day the company exists) was done on 2026-11-17; Part 7 (the mailbox test) is still to do.
