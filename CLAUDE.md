@@ -67,3 +67,11 @@ This repo is the public website for stonefoldapp.com (the site moved from stonef
 
 ## Adding the app's policy and help at its release
 Its privacy policy becomes a section of `docs/privacy/index.html` and its help a section of `docs/support/index.html`, each under a heading with the app's name and `id="stonefold"` (so the listing can link to `…/privacy/#stonefold`). The words come from the app's approved draft and must match the copy inside the app. The App Store URLs are `https://stonefoldapp.com/privacy` and `https://stonefoldapp.com/support`.
+
+## Launch-ready changes, 2026-12-10 (the owner's answers to the marketing review)
+- **The guide opens with "What it does"** (`#what-it-does`, his "yes" to item 7): six topics in the words of his own App Store description (plan and track, bills, the year, budget together, Planner, trackers). Keep them in step with the listing (`StonefoldApp/docs/drafts/store-listing.md`).
+- **Each person buys it** (his words: "Each person would need to purchase the app"): the family answer says one purchase covers your own devices, and someone you share a budget with buys their own.
+- **Not open source, nothing promised** (his question "Doesn't that mean someone could steal our code?"): the open-source answer says no and points to How it works and What Leaves This Device. No design paper, opened code or outside review is promised.
+- **Home's tab title** is "Stonefold: Private Budget & Planner for iPhone, iPad, and Mac" (his "yes" to item 6); the link-preview title keeps the headline.
+- **Privacy** (10 December 2026) says the device may ask once for an age range where the law asks, in the app's own words.
+- **Release day:** the branch `release-day` adds the App Store button and turns "When is Stonefold out?" into the present; merge it only once Apple has released the app (the button 404s before).
