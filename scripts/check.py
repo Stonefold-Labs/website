@@ -92,6 +92,8 @@ OUTSIDE_LINKS = {
     "https://support.apple.com/en-us/102651",
     "https://support.apple.com/en-us/118223",
     "https://reportaproblem.apple.com/",
+    # Release day: the one App Store link, Home's hero button only (LAUNCH-BRANCH.md, step 2).
+    "https://apps.apple.com/app/id6840405495",
 }
 
 # The only files that may be published. A .jpg is a picture of the app (the owner, 2026-11-13),
@@ -127,7 +129,7 @@ NOT_YET = [
     (r"\bsharing\b", "house rules §4: sharing wording waits until it ships"),
     (r"data not collected", "house rules §4: waits until a privacy label is live"),
     # The app is not released.
-    (r"download|available (on|now|in|for)|app store|testflight|\bbuy\b|\bget it\b|pre.?order|coming soon", "the app is not released; nothing may read as available"),
+    (r"download|available (on|now|in|for)|testflight|\bbuy\b|\bget it\b|pre.?order|coming soon", "the app is not released; nothing may read as available"),
     # The one price is the owner's, 2026-11-25 ("Yes, $29.99", after the price research; $24.99 from 2026-11-18 until then):
     # $29.99, paid once, for iPhone, iPad and Mac together.
     (r"\$(?!29\.99(?!\d))\s?\d|[€£]\s?\d", "no price on the site but the owner's one: $29.99"),
@@ -839,7 +841,7 @@ BAD = [
     ("military-grade", "body", "<p>Military-grade encryption.</p>"),
     ("the label", "body", "<p>Data Not Collected.</p>"),
     ("download", "body", "<p>Download it today.</p>"),
-    ("the store", "body", "<p>Soon on the App Store.</p>"),
+    ("coming soon", "body", "<p>Coming soon.</p>"),
     ("a price", "body", "<p>$9.99 once.</p>"),
     ("a price that only starts like the owner's", "body", "<p>$29.995 once.</p>"),
     ("the owner's price in euros", "body", "<p>€29.99 once.</p>"),
