@@ -76,3 +76,6 @@ Its privacy policy becomes a section of `docs/privacy/index.html` and its help a
 - **Home's tab title** is "Stonefold: Private Budget & Planner for iPhone, iPad, and Mac" (his "yes" to item 6); the link-preview title keeps the headline.
 - **Privacy** (10 December 2026) says the device may ask once for an age range where the law asks, in the app's own words.
 - **Release day:** the branch `release-day` adds the App Store button and turns "When is Stonefold out?" into the present; merge it only once Apple has released the app (the button 404s before).
+
+## Ember is gone, 2026-12-14
+- The app dropped its Ember theme, and on the owner's word ("the website still has ember which needs removed") the site did too: no picker button, no theme rules in `styles.css`, no `shot-ember` pictures (their files deleted), and `ember` is out of `theme.js`'s list and `LOOKS` in `scripts/check.py`. The site has eight themes and the pictures nine looks (`sage`, `linen`, `night`, `paper`, `dusk`, `clay`, `editor`, `plain-light`, `plain-dark`). A browser that saved `ember` gets the device's default (Sage dark, Linen light), since `theme.js` forgets a word it doesn't know. Where an older line above names Ember, nine themes or ten looks, this holds.
