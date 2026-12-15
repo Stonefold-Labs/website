@@ -4,7 +4,7 @@ Rewritten 2026-12-15. The site on `main` is the launch version and is live; this
 
 ## What the branch changes
 
-- Home: the App Store button (`https://apps.apple.com/app/id6840405495`, the one store link on the site, in the hero) and the Smart App Banner tag (`apple-itunes-app`, app id 6840405495).
+- Home: the App Store button (`https://apps.apple.com/app/id6840405495`, the one store link on the site, in the hero) and the Smart App Banner tag (`apple-itunes-app`, app id 6840405495), also on the Guide, Privacy and Support pages (the owner, 2026-12-15).
 - The guide: the answer "When is Stonefold out?" and its two entries in the list down the left are gone; the search index is rebuilt.
 - `scripts/check.py`: allows that one link and the word "app store"; the "coming soon" test page is no longer needed.
 
@@ -13,6 +13,14 @@ Nothing else. To see exactly what is left, run `git diff origin/main..release-da
 ## Keeping it current
 
 Until launch, if `main` changes, merge `origin/main` into `release-day` (never rebase, never force-push). If a conflict is in `docs/guide/index.html`, take `main`'s text and take out the two "When is Stonefold out?" list entries again; then rebuild the search index with `check.guide_index_text` (never edit it by hand) and run `python3 -I scripts/check.py`. Before the merge to `main`, `git merge-tree --write-tree origin/main release-day` must report no conflict.
+
+## Held, not built (the owner, 2026-12-15: "go with your recommendation")
+
+- "Who makes Stonefold?": waits for his own two sentences.
+- Apple's "Download on the App Store" badge: waits for the badge file from Apple's marketing tools (a download he must allow) and Apple's badge rules; `check.py` refuses the word "download".
+- Structured data (SoftwareApplication, $29.99): as understood from Google's guidance, a price shows in results only with real ratings or reviews, which a new app has none of, and it would add an inline script block that `CLAUDE.md` rules out. Revisit once the store shows ratings.
+- "Data Not Collected": only once the App Store privacy label is live.
+- A "For writers" entry: waits for his say after launch (it needs "download" for the pictures).
 
 ## Launch day, in order, each step on the owner's word
 
