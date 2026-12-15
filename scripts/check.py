@@ -50,7 +50,7 @@ FONT_FACE = """@font-face {
 # every theme the app has). Its exact contents are pinned here, so a change to it is always a decision:
 # read the new file, then put its SHA-256 here (shasum -a 256 docs/theme.js).
 THEME_JS = "/theme.js"
-THEME_JS_SHA256 = "cf0bc6f246d72d018a1fe3d4c95dd91577cd631ad16dc1610d13baf3b1bd5050"
+THEME_JS_SHA256 = "cb99f63395369b8cd611cf98a8131bb53e0537e06b9c863ddedda4b10019ebc4"
 # The guide's search (the owner, 2026-11-21: "Yes, build search"): a second script and its data file, on the guide's
 # pages only. The script is pinned like theme.js, and may do no more than make a box, read the index and list links; the
 # index is checked against the pages it holds, word for word, so it can never say what a page doesn't.
@@ -81,7 +81,7 @@ ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS) | set(HOME_SCRIPTS)
 # that opens a menu with one button for each; no other button is allowed.
 # (The launch branch of 2026-11-21 has no demo: the owner asked for the "Try the window" section to go, so the
 # second script, docs/demo.js, is gone from the branch and the theme picker is the site's one script again.)
-LOOKS = ["sage", "linen", "night", "ember", "paper", "dusk", "clay", "editor", "plain"]
+LOOKS = ["sage", "linen", "night", "paper", "dusk", "clay", "editor", "plain"]
 SUPPORT = "mailto:support@stonefoldapp.com"
 
 # Every link that leaves the site is listed here, so a new one is a decision.
