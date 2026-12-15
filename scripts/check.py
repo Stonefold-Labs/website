@@ -183,7 +183,7 @@ class Page(HTMLParser):
                 self.problems.append(f"<{tag} style=…>: no inline styles")
             if name in ("poster", "data", "action", "background", "ping"):
                 self.problems.append(f"<{tag} {name}=…>: nothing is loaded or posted")
-            if name in ("src", "srcset") and (tag, name) not in (("img", "src"), ("source", "srcset"), ("script", "src")):
+            if name in ("src", "srcset") and (tag, name) not in (("img", "src"), ("img", "srcset"), ("source", "srcset"), ("script", "src")):
                 self.problems.append(f"<{tag} {name}=…>: nothing is loaded or posted")
         if "id" in a:
             self.ids.add(a["id"])
@@ -250,6 +250,15 @@ class Page(HTMLParser):
                 self.problems.append(f"<{tag}> {file!r}: a picture must be one file of this site")
             else:
                 self.pictures.append(file)
+            # A smaller copy of a picture of the app may be offered (the owner, 2026-12-15, item 4: "a smaller size
+            # offered"): an img's srcset lists files of this site only, each with a width like "1000w", and nothing else.
+            if tag == "img" and a.get("srcset"):
+                for entry in a["srcset"].split(","):
+                    parts = entry.split()
+                    if len(parts) != 2 or not re.fullmatch(r"/pictures/[\w.-]+\.jpg", parts[0]) or not re.fullmatch(r"\d+w", parts[1]):
+                        self.problems.append(f"<img srcset> {entry.strip()!r}: only files under {SCREENSHOTS} with a width, like \"/pictures/a.jpg 1000w\"")
+                    else:
+                        self.pictures.append(parts[0])
             if tag == "img" and "alt" not in a:
                 self.problems.append("<img> without alt")
             if tag == "img" and not (a.get("width") and a.get("height")):
