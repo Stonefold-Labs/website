@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "docs"
 
 # Since 2026-12-02 (house rules decision 73) the app is sold under the owner's own name, not the company's,
-# and the owner chose to name only himself, once, on the privacy page: the footer says "© 2026 Stonefold" and
+# and the owner chose to name only himself, once, on the privacy page: the footer says "© 2026 p3rk5" (the name he
+# publishes under, a link to p3rk5.com; it said "© 2026 Stonefold" until 2026-12-18) and
 # the privacy page's last line names him as the one who runs the website. No page names the company ("Stonefold Labs") or an LLC; the mail address
 # support@stonefoldlabs.com still works but is not shown: since 2026-12-08 the site's address is support@stonefoldapp.com.
 NO_COMPANY_NAME = r"\bStonefold Labs\b|\bL\.?L\.?C\b"
@@ -92,6 +93,8 @@ OUTSIDE_LINKS = {
     "https://support.apple.com/en-us/102651",
     "https://support.apple.com/en-us/118223",
     "https://reportaproblem.apple.com/",
+    # Every footer's "© 2026 p3rk5" links to the page listing the owner's projects (2026-12-18).
+    "https://p3rk5.com",
 }
 
 # The only files that may be published. A .jpg is a picture of the app (the owner, 2026-11-13),
@@ -320,8 +323,8 @@ def check_words(text, a_page=True):
     found = a_page and re.search(NO_COMPANY_NAME, flat, re.IGNORECASE)
     if found:
         problems.append(f"says {found.group(0)!r}: the site names no company (decision 73)")
-    if a_page and "© 2026 Stonefold" not in flat:
-        problems.append("the page doesn't carry the footer's '© 2026 Stonefold'")
+    if a_page and "© 2026 p3rk5" not in flat:
+        problems.append("the page doesn't carry the footer's '© 2026 p3rk5'")
     return problems
 
 
@@ -797,7 +800,7 @@ GOOD_PAGE = """<!doctype html>
 <title>T</title><meta name="description" content="D">
 <link rel="canonical" href="https://stonefoldapp.com/"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script>{head}</head>
 <body><header><nav><a href="/">Home</a></nav><button type="button" id="theme-toggle" aria-label="Choose a theme" aria-controls="theme-menu" hidden></button><div id="theme-menu" hidden>{looks}</div></header>
-<main><h1>One</h1>{body}</main><footer>© 2026 Stonefold</footer></body></html>
+<main><h1>One</h1>{body}</main><footer>© 2026 p3rk5</footer></body></html>
 """
 
 SEARCH_TAGS = '<script src="/guide/search-index.js"></script><script src="/guide/search.js"></script>'
@@ -899,7 +902,7 @@ def self_test():
             if not check_site(site):
                 missed.append(name)
 
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body="").replace("© 2026 Stonefold", "© 2026 Stonefold Labs LLC"))
+        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body="").replace("© 2026 p3rk5", "© 2026 p3rk5 Stonefold Labs LLC"))
         if not check_site(site):
             missed.append("a page that names the company")
         page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp="default-src *", head="", body=""))

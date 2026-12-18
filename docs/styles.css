@@ -1057,6 +1057,17 @@ footer {
   text-decoration: underline;
 }
 
+/* The maker's name in the legal line, a link to p3rk5.com (2026-12-18): the line's own quiet colour,
+   underlined faintly so it reads as a link, the underline darkening on hover as the guide's jump links do. */
+.foot .legal a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+}
+
+.foot .legal a:hover {
+  text-decoration-color: currentColor;
+}
+
 /* Narrower screens */
 
 @media (max-width: 62rem) {
