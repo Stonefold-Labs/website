@@ -14,12 +14,13 @@ docs/              the published pages (GitHub Pages only publishes a folder wit
   how-it-works/      forwards to the guide's first chapter, How it works (2026-11-25)
   questions/         forwards to the guide's last chapter, Questions (2026-11-25)
   guide/             the guide: one short page, How it works and the questions people ask before they decide, with its search (since 2026-12-04; the app's own Help teaches each part). There is no features/ since 2026-11-21.
-  pictures/          pictures of the app: 9 Mac and 7 iPhone shots, each in 9 looks, for the window on Home (retaken 2026-12-08; none yet in Tide or Frost)
+  pictures/          pictures of the app: 9 Mac and 7 iPhone shots, each in 2 looks since 2026-12-18 (night, shown in Tide, and plain-light, shown in Frost: stand-ins until they are retaken in Tide and Frost)
   privacy/index.html https://stonefoldapp.com/privacy/
   support/index.html https://stonefoldapp.com/support/
   404.html           shown for any address that doesn't exist
   styles.css
-  theme.js           the theme picker, Home's only script (flip.js, the tilting row of pictures, went on 2026-12-18)
+  theme.js           the theme picker: Tide or Frost (flip.js, the tilting row of pictures, went on 2026-12-18)
+  backdrop.js        the moving dots behind every page, as on p3rk5.com (2026-12-18); pinned in scripts/check.py
   fonts/             stonefold-display.woff2: the name as the logo wherever it is written (`scripts/build-font.py`); the headings' font until 2026-12-18
   guide/search.js    the guide's search, on the guide's pages only, with guide/search-index.js, the words it reads
   favicon.svg        the company's mark on a warm ivory tile, for the browser tab
@@ -85,6 +86,8 @@ On 2026-11-18 the owner allowed a working copy of the Mac window on Home, "Try t
 
 ## The theme picker
 
+**Since 2026-12-18 the site has two themes, Tide (dark) and Frost (light)**, and the picker's menu holds those two (`CLAUDE.md`, "Two themes, and the dots move"). A page follows the device until one is picked. What follows is the history of the eight themes that went.
+
 The owner asked for a light and dark switch on 2026-11-12, and chose a switch that remembers over keeping the pages free of any script. On 2026-11-18 he asked for the site to offer every theme the app has: "Make stonefold website have a toggle to be able to switch to any theme that is also in the app." `docs/theme.js` is that script, about a hundred lines, served from this site.
 
 - **The eight themes** (nine until 2026-12-14, when Ember came off the site as it had come out of the app; the owner: "the website still has ember which needs removed") are the app's (`../StonefoldApp/Packages/ShellRules/Sources/ShellRules/LookThemes.swift`, read only): Sage, Linen, Night, Paper, Dusk, Clay and Plain, and Editor (2026-11-21, the owner's: dark slate with blue, orange, green and purple, as a code editor draws them; the app's own values, from its Editor theme, plus the site's hairline and band colours). Each theme's background, pane and accent are the app's own, turned into the site's roles in `docs/styles.css` (page, raised, text, link, fill, and a band for the encryption section). Sage and Linen are the site's old dark and light, so a first-time reader sees what they saw before. Body text and contrast were measured for every theme: 4.5 to 1 at least for words, 3 to 1 for the drawings' two accent colours.
@@ -107,6 +110,8 @@ The owner asked for the site to match p3rk5.com, the maker's own site, so that r
 - Where the sections below say "nine themes", "Sage or Linen" as the device's start, the flip-through or the heading font, the above holds.
 
 **Later the same day, the terminal shape.** With p3rk5.com finished as one page that reads as a terminal, the owner asked for the site to be made more like it (`CLAUDE.md`, "The terminal shape"). In short: in Tide and Frost every word is in the device's code face; the head of every page is a prompt (p3rk5's logo, Stonefold's name, the page's word, a block cursor); a bar of small keys along the foot of the window holds the site's pages and, on Home, the theme picker; the footer is one small line; Home's pictures sit under a command line with no window round them; and the backdrop is a grid of dots. Nothing moves and no script was added. Where the list above says a window, hex digits or a stroke, this holds.
+
+**That evening: two themes, and the dots move.** The owner asked for the site to keep only Tide and Frost, and for p3rk5.com's background. The other eight themes, their colours and their 175 pictures are gone. `docs/backdrop.js`, on every page, draws the dots on a canvas and lets the reader's pointer stir them: ripples on water in Tide, frosted glass rubbed clear in Frost; still for anyone who asks for less motion, and still dots from the stylesheet without it. It reaches no network and keeps nothing, `scripts/check.py` pins it, and the Privacy page describes it.
 
 ## The brand
 

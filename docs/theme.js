@@ -1,14 +1,14 @@
-/* The theme picker. One of the site's four small scripts; it reaches no network.
+/* The theme picker. One of the site's small scripts; it reaches no network.
 
-   The page can wear any of the site's ten themes. This script sets one word on the page, such as "tide" or "frost",
-   and keeps that word in this browser, and only after a theme has been picked. Until then the page follows the
-   device: Tide when the device is dark, Frost when it is light. It asks no server for anything and sends nothing
-   anywhere. */
+   The page wears one of the site's two themes, Tide (dark) or Frost (light). This script sets one word on the page,
+   "tide" or "frost", and keeps that word in this browser, and only after a theme has been picked. Until then the
+   page follows the device: Tide when the device is dark, Frost when it is light. It asks no server for anything and
+   sends nothing anywhere. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  var themes = ["tide", "frost", "sage", "linen", "night", "paper", "dusk", "clay", "editor", "plain"];
+  var themes = ["tide", "frost"];
   var prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 
   function known(word) {
@@ -21,11 +21,12 @@
   } catch (unavailable) {
     saved = null;
   }
-  /* The earlier light and dark switch kept "light" or "dark". They become the two themes they were. */
+  /* The earlier light and dark switch kept "light" or "dark". They become the two themes. A word for a theme the
+     site no longer has is passed over, and the page follows the device again. */
   if (saved === "light") {
-    saved = "linen";
+    saved = "frost";
   } else if (saved === "dark") {
-    saved = "sage";
+    saved = "tide";
   }
   if (!known(saved)) {
     saved = null;

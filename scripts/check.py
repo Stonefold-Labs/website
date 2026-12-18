@@ -51,14 +51,20 @@ FONT_FACE = """@font-face {
 # every theme the app has). Its exact contents are pinned here, so a change to it is always a decision:
 # read the new file, then put its SHA-256 here (shasum -a 256 docs/theme.js).
 THEME_JS = "/theme.js"
-THEME_JS_SHA256 = "bae7b8174f4312c6391c7f057060fb81cf6504df99fa7ba28359308c1a60dc94"
+THEME_JS_SHA256 = "07e4ce5e2b455286b4e1cc2f4c19a7c5adcfd373401536201f01106cc8c57ead"
+# The moving dots behind every page (the owner, 2026-12-18: "can you add the background affect like on p3rk5.com?"):
+# a script on every page that makes one canvas and draws on it, the dots stirred by the reader's pointer as on
+# p3rk5.com. It is pinned like theme.js, and may reach no network, keep nothing, and make nothing but a canvas.
+BACKDROP_JS = "/backdrop.js"
+BACKDROP_JS_SHA256 = "4d8f00278cec9d49603832223f5aca93d9b005b516dc26121b142a1cee8a56eb"
+PAGE_SCRIPTS = [THEME_JS, BACKDROP_JS]
 # The guide's search (the owner, 2026-11-21: "Yes, build search"): a second script and its data file, on the guide's
 # pages only. The script is pinned like theme.js, and may do no more than make a box, read the index and list links; the
 # index is checked against the pages it holds, word for word, so it can never say what a page doesn't.
 SEARCH_JS = "/guide/search.js"
 SEARCH_INDEX_JS = "/guide/search-index.js"
 SEARCH_JS_SHA256 = "0511aeac8705c93e50d78b298f78d2af5bf79996b8454b30ddcfdcdbecb4074e"
-GUIDE_SCRIPTS = [THEME_JS, SEARCH_INDEX_JS, SEARCH_JS]
+GUIDE_SCRIPTS = PAGE_SCRIPTS + [SEARCH_INDEX_JS, SEARCH_JS]
 # The Questions page had a search of its own (2026-11-22) until the owner had Questions and How it works folded into the
 # guide (2026-11-25: "Can we combine questions into guide ..."); the guide's one search now finds them too.
 # Home had a fourth script, flip.js, the tilting row of pictures (the owner, 2026-11-22: "Tilting, like iTunes"). It went
@@ -79,7 +85,9 @@ ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS)
 # second script, docs/demo.js, is gone from the branch and the theme picker is the site's one script again.)
 # Tide and Frost came first in the list on 2026-12-18: p3rk5.com's dark and light looks, the app's two starting themes
 # (its SPEC, 26.19), and what the site wears on a dark or a light device until a reader picks one.
-LOOKS = ["tide", "frost", "sage", "linen", "night", "paper", "dusk", "clay", "editor", "plain"]
+# Later the same day they became the only two (the owner: "we are just going to have tide and frost as themes from
+# here on out. So please remove the other themes on the website."), so the picker's menu has two buttons.
+LOOKS = ["tide", "frost"]
 SUPPORT = "mailto:support@stonefoldapp.com"
 
 # Every link that leaves the site is listed here, so a new one is a decision.
@@ -229,7 +237,7 @@ class Page(HTMLParser):
             self.scripts += 1
             self.script_srcs.append(a.get("src"))
             if attrs != [("src", a.get("src"))] or a.get("src") not in ALLOWED_SCRIPTS:
-                self.problems.append(f"<script>: the only scripts are <script src=\"{THEME_JS}\"></script> and, on the guide's pages, its search")
+                self.problems.append(f"<script>: the only scripts are <script src=\"{THEME_JS}\"></script>, <script src=\"{BACKDROP_JS}\"></script> and, on the guide's pages, its search")
         elif tag == "div" and a.get("id") == "theme-menu":
             self.menu_hidden = "hidden" in a
         elif tag == "button":
@@ -404,9 +412,9 @@ def check_page(site, file):
     # The theme picker is on Home only (the owner, 2026-11-22: "lets only have the theme selector on the home page"). Every
     # page still loads theme.js, so the theme picked there is worn everywhere.
     on_home = parts == ("index.html",)
-    expected = GUIDE_SCRIPTS if in_guide else [THEME_JS]
+    expected = GUIDE_SCRIPTS if in_guide else PAGE_SCRIPTS
     if page.script_srcs != expected:
-        problems.append(f"scripts {page.script_srcs}; a page loads the theme script, and the guide's page its search as well")
+        problems.append(f"scripts {page.script_srcs}; a page loads the theme script and the backdrop, in that order, and the guide's page its search as well")
     if on_home and (page.buttons != 1 + len(LOOKS) or page.looks != LOOKS):
         problems.append(f"{page.buttons} buttons; Home has the theme picker, once, with one button for each of {', '.join(LOOKS)}")
     if not on_home and (page.buttons or page.looks):
@@ -510,8 +518,10 @@ def check_js(site, file):
         return check_search_js(file)
     if name == SEARCH_INDEX_JS:
         return check_search_index(site, file)
+    if name == BACKDROP_JS:
+        return check_backdrop_js(file)
     if name != THEME_JS:
-        return ["the only scripts are the theme picker, the guide's search and its index"]
+        return ["the only scripts are the theme picker, the backdrop, the guide's search and its index"]
     js = file.read_bytes()
     problems = []
     if hashlib.sha256(js).hexdigest() != THEME_JS_SHA256:
@@ -525,6 +535,26 @@ def check_js(site, file):
             problems.append(why)
     if set(re.findall(rb"localStorage\.\w+Item\(\s*\"([^\"]*)\"", js)) - {b"theme"}:
         problems.append("it may remember only \"theme\"")
+    return problems
+
+
+def check_backdrop_js(file):
+    js = file.read_bytes()
+    problems = []
+    if hashlib.sha256(js).hexdigest() != BACKDROP_JS_SHA256:
+        problems.append("it changed. Read it, and if it is right, put its new SHA-256 in scripts/check.py")
+    for pattern, why in [
+        (rb"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\.src\b|\.href\b|location|navigator|import|https?:|toDataURL|toBlob", "it may not reach the network or hand its drawing on"),
+        (rb"cookie|localStorage|sessionStorage|indexedDB|caches", "it may keep nothing"),
+        (rb"eval|Function\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write|setTimeout|setInterval", "it may not make or run code"),
+    ]:
+        if re.search(pattern, js):
+            problems.append(why)
+    made = re.findall(rb"createElement\(([^)]*)\)", js)
+    if any(m != b'"canvas"' for m in made):
+        problems.append("it may make only a canvas")
+    if set(re.findall(rb"setAttribute\(\s*\"([^\"]*)\"", js)) - {b"aria-hidden"}:
+        problems.append("it may set only aria-hidden, on its canvas")
     return problems
 
 
@@ -773,7 +803,7 @@ GOOD_PAGE = """<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="referrer" content="no-referrer">
 <title>T</title><meta name="description" content="D">
-<link rel="canonical" href="https://stonefoldapp.com/"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script>{head}</head>
+<link rel="canonical" href="https://stonefoldapp.com/"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script><script src="/backdrop.js"></script>{head}</head>
 <body><header><nav><a href="/">Home</a></nav><button type="button" id="theme-toggle" aria-label="Choose a theme" aria-controls="theme-menu" hidden></button><div id="theme-menu" hidden>{looks}</div></header>
 <main><h1>One</h1>{body}</main><footer>© 2026 p3rk5</footer></body></html>
 """
@@ -798,8 +828,8 @@ BAD = [
     ("a second copy of the switch's script", "body", '<script src="/theme.js"></script>'),
     ("the switch's script, deferred to another file", "head", '<script src="/theme.js" integrity="x"></script>'),
     ("another button", "body", '<button type="button">Buy</button>'),
-    ("a ninth theme", "body", '<button type="button" data-look="neon"></button>'),
-    ("a look button that submits", "body", '<button data-look="sage"></button>'),
+    ("a third theme", "body", '<button type="button" data-look="sage"></button>'),
+    ("a look button that submits", "body", '<button data-look="frost"></button>'),
     ("a script from elsewhere", "head", '<script src="https://example.com/a.js"></script>'),
     ("an event handler", "body", '<p onclick="x()">hi</p>'),
     ("an inline style", "body", '<p style="color:red">hi</p>'),
@@ -852,6 +882,8 @@ def self_test():
         (site / "mark.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>\n')
         theme = (SITE / "theme.js").read_bytes()
         (site / "theme.js").write_bytes(theme)
+        backdrop = (SITE / "backdrop.js").read_bytes()
+        (site / "backdrop.js").write_bytes(backdrop)
         page = site / "index.html"
 
         page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body='<img src="/mark.svg" alt="" width="1" height="1">'))
@@ -953,6 +985,19 @@ def self_test():
             missed.append("a .js file")
         (site / "tracker.js").unlink()
 
+        # The backdrop: pinned, on every page, and it may not reach out, keep a word or make anything but a canvas.
+        for name, more in [("a changed backdrop.js", b"\n"), ("a backdrop that reaches the network", b'\nfetch("/log");\n'),
+                           ("a backdrop that keeps a word", b'\nlocalStorage.setItem("seen", "1");\n'),
+                           ("a backdrop that makes a picture", b'\ndocument.createElement("img");\n')]:
+            (site / "backdrop.js").write_bytes(backdrop + more)
+            if not check_site(site):
+                missed.append(name)
+        (site / "backdrop.js").write_bytes(backdrop)
+        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body="").replace('<script src="/backdrop.js"></script>', ""))
+        if not check_site(site):
+            missed.append("a page without the backdrop")
+        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body=""))
+
         font = (SITE / FONT_FILE).read_bytes()
         (site / "fonts").mkdir()
         (site / "fonts" / "stonefold-display.woff2").write_bytes(font)
@@ -1044,7 +1089,7 @@ def self_test():
     if missed:
         print("self-test: these slipped through:", ", ".join(missed))
         return 1
-    print(f"self-test: all {len(BAD) + 35} planted faults were caught")
+    print(f"self-test: all {len(BAD) + 40} planted faults were caught")
     return 0
 
 
