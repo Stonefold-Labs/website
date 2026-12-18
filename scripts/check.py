@@ -56,7 +56,7 @@ THEME_JS_SHA256 = "07e4ce5e2b455286b4e1cc2f4c19a7c5adcfd373401536201f01106cc8c57
 # a script on every page that makes one canvas and draws on it, the dots stirred by the reader's pointer as on
 # p3rk5.com. It is pinned like theme.js, and may reach no network, keep nothing, and make nothing but a canvas.
 BACKDROP_JS = "/backdrop.js"
-BACKDROP_JS_SHA256 = "4d8f00278cec9d49603832223f5aca93d9b005b516dc26121b142a1cee8a56eb"
+BACKDROP_JS_SHA256 = "531d3ba3d0da8b5b717794131d87a26ef34457a54fd7ec5cdbb739c69d25f83c"
 PAGE_SCRIPTS = [THEME_JS, BACKDROP_JS]
 # The guide's search (the owner, 2026-11-21: "Yes, build search"): a second script and its data file, on the guide's
 # pages only. The script is pinned like theme.js, and may do no more than make a box, read the index and list links; the

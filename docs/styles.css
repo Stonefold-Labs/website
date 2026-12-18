@@ -2576,7 +2576,8 @@ body::after {
 
 /* The moving dots (backdrop.js draws them on a canvas it makes): on still water in Tide, behind frosted glass in
    Frost, stirred by the reader's pointer. Once the script is drawing, the still dots above are put away. Without
-   the script, or before it runs, the still dots are what shows. */
+   the script, or before it runs, the still dots are what shows. The canvas is its own layer, as on p3rk5.com, so
+   Safari repaints it every frame. */
 #backdrop {
   position: fixed;
   inset: 0;
@@ -2584,6 +2585,7 @@ body::after {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transform: translateZ(0);
 }
 
 .drawn body::after {
