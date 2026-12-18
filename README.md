@@ -106,6 +106,8 @@ The owner asked for the site to match p3rk5.com, the maker's own site, so that r
 - Tide and Frost show Night's and Plain's pictures until their own are taken.
 - Where the sections below say "nine themes", "Sage or Linen" as the device's start, the flip-through or the heading font, the above holds.
 
+**Later the same day, the terminal shape.** With p3rk5.com finished as one page that reads as a terminal, the owner asked for the site to be made more like it (`CLAUDE.md`, "The terminal shape"). In short: in Tide and Frost every word is in the device's code face; the head of every page is a prompt (p3rk5's logo, Stonefold's name, the page's word, a block cursor); a bar of small keys along the foot of the window holds the site's pages and, on Home, the theme picker; the footer is one small line; Home's pictures sit under a command line with no window round them; and the backdrop is a grid of dots. Nothing moves and no script was added. Where the list above says a window, hex digits or a stroke, this holds.
+
 ## The brand
 
 The owner supplied the brand assets on 2026-11-12 (`stonefold-labs-brand-assets.zip`, made 2026-11-11): a mark, a full logo, and a palette of evergreen `#293B36`, sage `#A9B8A1`, warm ivory `#F2F0E8` and amber `#D5A96C`.

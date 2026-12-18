@@ -2574,7 +2574,7 @@ h4 .wm {
 }
 
 /* Home's flip-through of pictures (2026-11-22 to 2026-12-18) stood here: a tilting row, moved by flip.js. The pictures
-   now stand in one window, under "The p3rk5 look" at the end of this file. */
+   now stand under one command line, under "The p3rk5 look" at the end of this file. */
 
 /* ===== About, Support, Privacy and the "not here" page sit as How it works and Price do: the heading in the middle
    over one column in the middle of the page, its words set from the left. ===== */
@@ -2748,17 +2748,20 @@ h4 .wm {
 
 /* ===== The p3rk5 look (the owner, 2026-12-18: "Please make stonefoldapp.com match p3rk5.com website better. Make it so
    that users know that the two websites are related. Use the new tide and frost themes for light and dark mode.", then
-   "build option 3" to three drawn options, the third being p3rk5.com's own page shape with Stonefold in it).
+   "build option 3", p3rk5.com's own page shape with Stonefold in it; and later the same day, once p3rk5.com was
+   finished as one page that reads as a terminal: "Please update the website further now that p3rk5.com is finished.
+   Please make the stonefoldapp.com website more like p3rk5.com").
 
-   What is p3rk5.com's: the two soft glows behind the page and, on Home, its grid of hex digits; its heavy headline
-   type with one word set in the code face and washed from the accent to the second colour; the small pill with a dot;
-   its buttons; its window with three lights and a row of small buttons under it; its logo, drawn as it is there,
-   ahead of Stonefold's own. What stays Stonefold's: the mark, the drawn name, the sheep, the words, the theme picker
-   and every theme (each wears this shape in its own colours).
+   What is p3rk5.com's: the two soft glows and the grid of dots behind the page; the code face for every word, in Tide
+   and Frost; its logo as the prompt at the head of the page, with what was typed after it and a block cursor; the
+   heavy headline with a wash from the accent to the second colour and a full stop in the second colour; the line
+   with a dot under it; no boxes, only hairlines; small outlined keys; and the bar of keys along the foot of the
+   window. What stays Stonefold's: the mark, the drawn name, the sheep, the words, the pictures of the app, and
+   every theme (each wears this shape in its own colours and its own face).
 
-   Nothing here moves and nothing is loaded. On p3rk5.com the cursor blinks, the dot pulses and a script draws the
-   grid; here the cursor and the dot stand still, and the grid is words set by this stylesheet. The window's buttons are plain links to the pictures'
-   own places on the page, so Home needs no script for them (flip.js, the tilting row, is gone). ===== */
+   Nothing here moves and nothing is loaded. On p3rk5.com the cursor blinks, the dot pulses, the headline unscrambles
+   and a script draws the dots and takes typed commands; here the cursor and the dot stand still, the dots are a
+   background, and every key is a plain link. ===== */
 
 /* The look's own roles, worked from each theme's colours, so every theme can wear the shape ... */
 :root {
@@ -2768,11 +2771,15 @@ h4 .wm {
   --surface-2: color-mix(in srgb, var(--raised) 90%, var(--text));
   --line: var(--rule);
   --line-strong: color-mix(in srgb, var(--rule) 72%, var(--text));
+  --chip: color-mix(in srgb, var(--text) 4.5%, transparent);
   --glow-a: color-mix(in srgb, var(--link) 15%, transparent);
   --glow-b: color-mix(in srgb, var(--amber-mark) 8%, transparent);
-  --hex: color-mix(in srgb, var(--text) 8%, transparent);
+  --dot: color-mix(in srgb, var(--text) 15%, transparent);
   --prompt: color-mix(in srgb, var(--quiet) 62%, var(--page));
   --shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.32);
+  --body: 1rem;
+  --leading: 1.6;
+  --hl-size: 0.86em;
 }
 
 /* ... and, for Frost and Tide, p3rk5.com's own values. */
@@ -2782,9 +2789,10 @@ h4 .wm {
   --surface-2: #eef1f5;
   --line: rgba(12, 22, 44, 0.1);
   --line-strong: rgba(12, 22, 44, 0.2);
+  --chip: rgba(12, 22, 44, 0.04);
   --glow-a: rgba(44, 91, 220, 0.13);
   --glow-b: rgba(10, 143, 121, 0.09);
-  --hex: rgba(12, 22, 44, 0.085);
+  --dot: rgba(12, 22, 44, 0.14);
   --prompt: #9aa3b2;
   --shadow: 0 1.375rem 3.125rem rgba(20, 32, 64, 0.13);
 }
@@ -2795,9 +2803,10 @@ h4 .wm {
     --surface-2: #171c25;
     --line: rgba(255, 255, 255, 0.09);
     --line-strong: rgba(255, 255, 255, 0.17);
+    --chip: rgba(255, 255, 255, 0.045);
     --glow-a: rgba(74, 122, 255, 0.2);
     --glow-b: rgba(78, 225, 193, 0.1);
-    --hex: rgba(255, 255, 255, 0.075);
+    --dot: rgba(255, 255, 255, 0.15);
     --prompt: #5c6b82;
     --shadow: 0 1.5rem 3.75rem rgba(0, 0, 0, 0.5);
   }
@@ -2808,23 +2817,83 @@ h4 .wm {
   --surface-2: #171c25;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.17);
+  --chip: rgba(255, 255, 255, 0.045);
   --glow-a: rgba(74, 122, 255, 0.2);
   --glow-b: rgba(78, 225, 193, 0.1);
-  --hex: rgba(255, 255, 255, 0.075);
+  --dot: rgba(255, 255, 255, 0.15);
   --prompt: #5c6b82;
   --shadow: 0 1.5rem 3.75rem rgba(0, 0, 0, 0.5);
 }
 
-/* Behind every page: two soft glows from the top corners, in the theme's two colours. */
-body::before {
+/* THE CODE FACE. In Tide and Frost every word is set in the device's code face, as on p3rk5.com (the app's own Tide
+   and Frost use the system's face; the site follows p3rk5.com here). To put the two themes back in the system's
+   face, take out this one rule and the one under it; nothing else depends on them. */
+:root:not([data-theme]),
+:root[data-theme="tide"],
+:root[data-theme="frost"] {
+  --sans: var(--f-mono);
+  --display: var(--f-mono);
+  --body: 0.96875rem;
+  --leading: 1.7;
+  --hl-size: 1em;
+}
+
+@media (max-width: 44rem) {
+  :root:not([data-theme]),
+  :root[data-theme="tide"],
+  :root[data-theme="frost"] {
+    --body: 0.90625rem;
+  }
+}
+
+/* In the code face words run wider, so the pages for reading take p3rk5.com's sizes. These go with the rule above. */
+:root:is(:not([data-theme]), [data-theme="tide"], [data-theme="frost"]) .prose :is(p, li, dt, dd) {
+  font-size: var(--body);
+  line-height: var(--leading);
+}
+
+:root:is(:not([data-theme]), [data-theme="tide"], [data-theme="frost"]) :is(.prose, .article) h1 {
+  font-size: clamp(1.75rem, 4vw, 2.125rem);
+}
+
+:root:is(:not([data-theme]), [data-theme="tide"], [data-theme="frost"]) .prose h2 {
+  font-size: 1.24rem;
+}
+
+:root:is(:not([data-theme]), [data-theme="tide"], [data-theme="frost"]) .article h2 {
+  font-size: 1.5rem;
+}
+
+:root:is(:not([data-theme]), [data-theme="tide"], [data-theme="frost"]) .article h3 {
+  font-size: 1.125rem;
+}
+
+/* The page leaves room at its foot for the bar of keys. */
+body {
+  padding-bottom: calc(3.375rem + env(safe-area-inset-bottom));
+  font-size: var(--body);
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Behind every page: two soft glows from the top corners, and a grid of small dots. */
+body::before,
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+}
+
+body::before {
   background:
     radial-gradient(60vw 46vh at 12% -6%, var(--glow-a), transparent 70%),
     radial-gradient(50vw 40vh at 96% 4%, var(--glow-b), transparent 70%);
+}
+
+body::after {
+  background: radial-gradient(circle, var(--dot) 0, var(--dot) 0.55px, transparent 0.95px) 0 0 / 1.875rem 1.875rem;
 }
 
 .frame {
@@ -2832,36 +2901,21 @@ body::before {
   z-index: 1;
 }
 
-/* Behind Home only: the grid of hex digits, fading out down the page. Every pair is as wide as the next, so the
-   words wrap into columns by themselves at any width. It is decoration: the empty words after the stroke keep it
-   from being read aloud, and a browser that does not know that form shows no grid. */
-body:has(.twin)::after {
-  content: "8c dd be 1e d5 2b 0d 3e d2 1a 9b f2 aa bd c3 81 2d c8 c4 69 14 65 02 aa e3 c4 8e 96 7d ad 42 58 81 1e ff 1b 71 5f 6e 88 5a b1 3d 32 69 e2 90 31 80 3c 57 a5 47 0b d2 4a 52 41 13 d1 31 fc ca 8b 5c 63 5d 76 32 f0 7b bd 14 e8 e1 ea c5 ba f8 0c b0 53 94 38 4a 7a d7 4a 4f 17 a4 9b 3e c2 29 24 e2 d0 83 c0 da a1 26 b8 db 52 47 e7 e8 06 96 f6 22 80 95 c0 58 0a 7e 8f 7f ec 1b f6 98 91 2f f9 0f ed 63 b9 d7 80 b1 45 10 9e 8a c2 3b 10 0a a5 0e 5b 51 ed 72 07 c7 c2 6f 2a 1f ed 50 6a 28 e1 5d 64 35 d7 8f 97 05 57 d0 0d 0b be 24 28 a2 f1 9e f6 73 3e aa 7a 4a 80 04 ec 89 a2 07 fc 1c 12 72 ed 18 aa 4b 4e 45 2d c0 a7 06 00 a8 18 22 02 8b 9b 77 a7 09 5c f2 ef 31 a7 95 d5 53 ec 90 7b 13 35 5b 8f 6e 11 2d 7e 7b 34 41 b3 9a af 05 2d fb 9d 49 41 59 3b e0 1d 7e 9f c0 fd 0d 4e e4 49 8a dc 8d 01 21 56 2b 2f 46 02 d5 86 78 62 54 db ec fa f2 19 07 1f 9a d1 d1 e8 ac cc 94 23 3f 4e 50 89 d5 23 78 ec 0a ff 00 48 05 2c 51 b1 23 a9 34 4d f0 06 3a 2b c9 f4 b0 9b 86 51 79 13 cb 70 df 8d c5 83 bb 5b fd 53 ca 95 ef 45 a1 d0 f9 2c cd eb 05 dc 6d ab 56 a0 f7 3e d1 8d 35 2f bc ff 0a b6 45 7f ab 64 bd 5f 70 70 39 95 06 76 9c 6b 30 6e 16 40 d4 34 7c f9 2a 3e d1 7a fc 50 52 e1 21 4b e8 03 b4 2e 1d 48 09 52 a0 e8 51 10 81 7b d8 0a 79 ca 99 00 11 d3 16 d6 f4 a9 0f 74 59 65 28 fa fe 85 1e 7d 20 f6 a6 86 71 f5 e5 9b 03 19 d0 4b ad c1 93 73 0f 6d 25 f9 89 53 2a b6 f2 fe 13 51 38 d4 d0 75 c8 fa 72 13 35 d9 34 be fa f8 8b 3e 49 dc eb 55 89 62 8f 70 3b 57 ec e8 86 91 e1 97 91 f5 e8 64 6f 2a 51 fb 7b fe be 3a 15 da 03 87 2e cc 54 dc 50 f8 7a 23 a3 5f 80 da dc c1 fb f1 19 6f d9 08 4a 2f e4 41 54 5d 2b d3 e9 f7 5c 3d ef 8a 50 fd b7 03 f0 af 37 81 cc a4 89 ff 6b 12 6a 55 86 a6 09 96 4a a9 75 33 e3 b0 84 2e 8d d4 37 3d 0e 62 6e 50 28 b8 2a b6 f6 d9 ce 43 bc aa 99 3f 32 a5 77 86 84 96 b2 b7 75 5c cd 42 27 84 63 89 ea 89 9f 2b 20 02 c8 3d d2 2b c0 63 5f dd 6b e7 70 b1 c0 b1 f2 2d 6e 07 a2 b8 f2 0e 5b 68 e7 9f bc ab 38 e4 5f a4 dd a5 7f ec 86 5a 3c 32 da fd 84 e2 f3 5b e0 cf 33 64 be 5f bf e9 24 ad 3c 3d 71 a4 6d a3 a6 f2 49 7e 43 27 68 a1 9e bb a1 4a 0b e9 ee 24 ed 2c fb 60 5c 0c 45 ff 06 bc 12 1f a4 76 5a aa d7 67 c3 5d d1 d1 66 9d 42 cb 2c 95 e7 9a 0f 69 a7 5a fe 4b 4e 1a 0b 22 f4 40 65 60 51 54 19 18 b1 1d cd 96 4c 0c 85 12 e9 ab 3e 00 f3 69 44 fa 59 dd 77 c5 8e 58 04 10 b2 cb 1a 5e a7 51 25 31 0b cf 8e 64 a8 35 5e 7b 2e 8b 5b 42 5e 43 18 c2 c7 d4 46 c9 2e 0d 08 9a fc ed a2 ef 8b ff 7c 81 bf 52 9a 47 39 8d cc 66 3e ba 28 a0 c8 dc 34 31 4d 83 e4 b4 3d 6c 5f c1 c4 43 01 87 be bb d0 cd 2a 11 69 00 d4 6d fd a0 22 31 24 0e ad 66 95 67 ad f4 ba 17 85 2d 47 95 5c d9 5d 08 b7 05 a9 db 76 5c 0b a8 77 2e 3e 4f 7c 28 f1 9c ec 22 e1 9a 71 5f f1 d5 c9 54 fe 0e 92 78 c7 ac 9a a8 62 72 b1 1e cf 32 a9 56 25 6a d4 51 41 8b d5 ed a3 fc f3 6f d6 3c 91 72 6b 7d ba e8 8e 3d 2c c8 77 62 91 97 ce 14 0c 82 cc f2 29 11 3c 68 8a 09 17 ee df 12 ab 8d fc 33 b7 f1 90 39 79 11 61 b5 07 2b 25 bd 86 51 b7 38 55 37 0e 3d 06 b6 20 fd 02 f1 f8 d6 57 3f 49 a4 2d 13 08 47 d4 d5 1c 1f c6 b5 2f 79 0b b1 36 66 72 6d c0 9b 82 46 ca 6c 2a c5 53 fb 2a ef 2b 32 94 5e 89 8a fa a8 5e 3d d0 8a ad a3 0b ab 26 c0 0d 82 f6 cb 57 2a 19 2b ef c3 e9 a7 f9 84 c8 8b 49 1f ac 7f 1d c4 31 e6 90 61 88 b4 07 37 cc e7 65 4a 49 80 a1 ea 09 7d 70 54 14 fc c8 6f c2 41 db 27 a0 54 13 6f 49 1a 86 b3 9a 2f 9c 61 17 06 7d 5d 43 f1 fc 2c 14 79 85 3b 97 12 0d 4e b4 e9 1f e8 27 e9 2f af 82 b0 95 37 11 e7 0d 20 2f a1 d8 74 5e 1f 4d 04 36 cc 47 56 ca a1 97 dd 24 df ba b1 c3 df 0e aa 64 84 8b da 29 4b c4 30 b3 43 09 4c 7c de fe 29 94 38 a4 5b 8c bd 0f 5c df 89 42 69 0b bc 53 29 70 ff 4a fd de 27 f3 ba e0 48 0e 21 dd e3 5c 9b f3 11 13 18 ff b9 e0 b5 48 ca 75 fb 48 79 3b bc 39 e0 3d 44 f1 14 31 c2 66 46 85 67 70 ab ea 96 03 5c dd da 7b 44 3d e3 03 3e 36 1d 4a 9f 16 55 82 93 da 9d 01 d4 85 51 fe 61 7f f9 92 40 38 06 69 44 43 f8 ea 51 de fe 72 0b 00 27 37 56 34 92 57 03 23 fb c1 eb 26 b1 a2 c0 fa b8 4c 39 8b 9e c4 08 0b 4f d3 ee ff 70 d0 e2 3e cf 51 c7 2e f4 b6 dc 01 9e 05 e4 35 f2 df d9 96 4d 7f d6 44 6b 26 01 e5 96 fa ad 2f f4 54 42 81 2a 17 26 5b c8 f1 05 ac c3 cf 56 bc 0f 62 bb d5 66 04 36 ab 5f 9c ec 2b e4 8c f1 fa 06 5b 6c 58 f5 87 38 09 8a d3 d0 28 80 39 23 46 8f a6 74 93 e5 01 75 18 4e 35 fe fe 97 b1 da eb 4a 7c 68 75 e4 4c 81 32 47 86 67 2d c3 6d 90 95 b2 ec 59 51 72 84 34 9b c6 ae 91 67 53 81 aa 2e 89 1e bf 4a 7b de 29 ee d9 18 b2 1e 6e ea 82 79 f3 10 69 1e 00 42 10 16 63 ec 6c 78 bf 40 63 be 2d 84 66 30 3b b9 28 77 4d 79 82 04 6a e5 d8 5b 71 f4 a4 07 74 67 dd 6c de 6d b4 89 a8 b8 d1 94 ae c6 6b 7a 38 5d da d7 90 91 2f f0 d5 dd df 62 be 72 f6 b6 27 69 dc d5 df 52 8d 5d c8 e1 34 d0 ba d3 8b ad d9 9a d2 45 d4 ee 4d 8a c0 34 42 52 1b f0 55 24 50 8e b9 cb 0c 36 5f ae 29 56 48 c2 00 4d 9f 65 36 a3 c4 2c a4 f2 59 79 c7 e5 de 15 c0 4c 5f cc 46 fc ca 4f 07 d1 19 76 e0 fe 37 29 67 6b a9 bc d7 75 14 4e 7a 9c 02 e2 2e a1 cb 2d cd 1a 57 9a 61 99 41 c5 33 f8 63 6b 95 30 67 dd 1e 69 d4 3a 2d cd d3 39 a5 5b a2 41 02 83 06 f7 14 f9 ee 17 8b 07 8e 62 07 75 f3 0e 3e 77 75 9b e3 9f 1c ab f4 18 8b fe 8b 34 a2 18 a8 7f 34 af f2 a2 cd 0c 6d 7f 6d 48 2a 74 fc ed 26 ea 17 50 f3 33 08 40 3a bb ac c9 d7 23 7b 23 85 89 33 b0 64 50 ae d8 c7 b6 71 72 11 10 83 ee 92 ad 11 b7 fc 65 82 0f dc 11 15 73 4e 8e 13 48 ad d0 5b 3c f6 38 44 f3 a4 58 93 68 51 29 1e 7e 7d f1 c9 c5 3b 94 4e 3b 4c d8 3a 6c 3f 89 2d 33 cb c7 91 f9 e2 22 f4 78 18 47 71 d1 92 d6 04 b5 e7 62 c2 5e fd db 61 42 d5 c8 c8 0c 59 3a af 68 00 e2 fb 2e 9d 82 d6 1f b0 4d 3e d8 d1 78 b0 bd ff 01 d5 c2 92 46 3d 1a 8a 72 d1 1c cc 19 bc 72 90 b1 b2 b3 f3 d5 41 25 d9 c6 71 53 3b 1c 62 5b 7a 7f 9a 97 46 4c 1c e0 33 15 b1 6b a7 3e d8 9e cc b3 bf 29 36 43 9d 0f 5c 73 ed 48 14 6e e1 fe 6e fa d7 c3 c3 d2 d3 be c5 82 0a 21 58 29 d7 8e 73 95 d5 5b 82 3f 6f 52 82 ac 82 70 38 17 d1 e3 dc e8 e5 eb c3 22 0e e4 ed fa d2 c2 d3 7f 82 54 6f d9 f9 1f 6a 36 cc 02 8a 84 36 ed e4 81 b3 5b 17 63 b6 ad 6b 4b 20 3f 94 aa e1 b9 8b 5b 3c 96 c1 84 7f 1e 32 ac fd 07 92 e8 31 2e e7 79 a6 65 4f d2 de 76 89 b6 2b 69 83 70 ca fd 6e 65 7e 1e 83 02 e1 9a 49 f6 c0 a9 17 ff ef 66 a8 1e e6 4c 5e 9e 2a 5d 0b 4a 73 44 2a 76 ae 83 8a 22 11 d6 79 48 32 a3 4b 21 94 7c a5 e4 e4 22 01 1c 01 1f 20 12 cc a2 66 14 de 6d 29 f6 09 14 dd 93 a5 10 c9 97 01 d2 1f 3d 4f 71 43 26 99 ee e2 12 29 4b 55 96 ab 86 83 19 24 b1 3c b8 fc fd 13 f8 0f 71 c6 f8 5c 4e 7d d0 62 39 d7 fd bb 13 4a 7c e3 d7 96 b0 f1 eb bc 0b ff cb 5f 45 4b 48 c0 10 94 46 23 cb d3 b0 1d b4 4a 70 bd 53 94 54 f3 26 3e a8 e1 9f 44 24 52 eb 96 6c 1b 57 53 83 d1 e3 6e 02 b7 e1 ff a6 df 83 40 2d 72 7f 8d 3d 2b 8d 72 03 3e 41 a3 23 94 51 77 1c 2c 3e 88 3b d1 4f 40 8a 49 dd 9c d3 01 c9 d8 ed c6 bc be 2c ce 3e 01 df 70 96 b7 29 a4 aa 9d 60 d2 68 ab e3 db 86 67 0d 76 fb 17 11 2f 98 d6 d8 7e 01 5f a9 1c 29 f6 64 e0 78 fc 7f f9 36 35 f3 a8 87 5e 1d e1 00 f8 59 00 8a 78 8e 7b 08 83 30 44 4b b8 de 5d eb 87 1f ed 9c 47 d8 a5 8a df 5f 5a 1b 0d f4 cd ba b4 40 19 50 e5 1a fb 49 25 ab 4b 42 ff 87 7c 01 a5 90 39 97 35 69 ea 7a 4c fc 41 62 c4 15 1d e6 db f6 a4 f3 9c 6b 4b 55 0f 46 f1 b1 f7 39 09 0e d7 6b 1b dc b7 65 49 2a a6 32 7f 38 83 76 fc 11 77 47 9a e6 fc 58 9d 9d cf 12 7e 9b 8f a5 77 72 a2 96 35 29 ff 10 2c c5 d0 90 bc 00 87 d1 af b7 53 e1 45 57 7e 00 64 e5 09 61 b5 fe fc cc a7 55 0e e1 d2 ab 23 ac d5 54 c1 3c 10 c8 60 54 a0 fc d8 c4 13 66 dd a7 67 f2 05 7d 50 ae b7 ae 9d 12 99 1b 5d b2 f3 8c 0d 5f c1 94 2e 1d 9c 97 b5 3c 1e a7 1a 27 d0 7a 8b 0a 02 22 58 d0 d5 19 49 2e 74 99 23 f7 88 91 a4 a7 7b 66 35 ae 77 d0 8d 01 ab d3 f9 f0 2d 13 7c 80 b6 72 6b 52 ae 22 c6 78 73 8c 6a 57 fc dd 9b b8 0a 02 dc c0 10 34 22 0d 43 22 5e 28 92 9c 47 41 4a e6 87 fa 3f 9b 75 38 f5 14 29 e6 26 c1 3e 27 cb 38 1d ff e9 c6 05 63 2b fb c5 8e 6b b7 ad ff 7b 19 1b 6f c1 c6 a1 29 a9 cd 27 e4 56 cd 67 97 15 81 65 b3 d3 11 03 0d fb 8e 36 b1 b7 34 b3 d8 09 fd 78 da 5d 38 fd 1a 65 60 90 3c 30 9a 0e a3 ae fd 13 c1 2f b6 2b 67 e0 0b 8b 6b 6e 7c 7b 99 5e 7c 58 d4 c0 fe fa 57 cb c2 17 0a 73 10 91 2e bc 11 1a b7 ed 28 54 4b 23 4f 54 6d e0 49 e8 6c 9e cd 67 05 18 32 9e 21 fa d6 5c 76 60 19 e4 f5 63 e5 90 b1 bc 24 89 6b 0b 78 0a aa 83 d8 41 fd 34 59 0d 44 42 ed 09 ea 3a 3d 34 ac 65 02 74 d5 08 97 bc 7b be 58 52 91 b1 f7 ee d9 d8 cc 7b 0b 2d 15 87 95 fd 62 bd d0 93 2b be 16 54 39 8d 88 a6 3d 72 6d f2 67 3f fb 48 52 42 5b 1b 25 d3 63 00 3e 15 5d 51 33 17 23 fb fe 2f d2 ec 79 54 4a 1f 31 47 15 15 3b d5 2f 36 e6 af 16 df d8 75 50 2b c5 f8 9b cb c0 f6 a4 46 25 dd 05 b2 41 e7 ba f4 e4 f4 a5 ff a8 f0 b8 d6 dd 35 02 b3 68 3b 8c a2 54 0d a3 cc 1c 29 13 c9 b3 99 0f a9 c9 24 5a b6 67 91 de 42 86 00 a1 d1 55 a2 e0 6c e1 f5 6d 19 30 1f ee 27 81 9d c2 a6 24 0b 40 57 b7 4e 98 5a 58 e2 94 6b dd ba fb 13 ea 0f f0 87 55 d9 79 77 58 46 26 ca 21 3d a5 b9 2b b9 39 c4 a0 c2 8e d4 7e d3 2f c0 67 53 9b ce a0 dd 01 58 ce 83 b8 68 e9 68 29 2a d0 40 55 26 16 c1 b2 07 33 76 52 70 63 f0 bc 45 6a f8 ee 2e d3 c9 a6 2f ef 05 69 d3 b6 42 62 a2 d9 3a cf 2a 43 28 2b a8 43 22 94 72 2d 1b 35 07 e5 64 8e 7b db 57 ec b2 96 0b ce 43 bc c0 a1 87 b4 ea c6 a2 e4 00 bf b8 ce a3 0f 76 14 cd e8 81 f8 0b 6e e9 de 68 24 54 4d 80 d6 6d 94 03 6d 4f e4 13 9b 36 82 8e 30 b0 71 83 4c eb 7f fa ed e1 62 21 3e da 8a 9b e1 26 87 8b d9 10 99 66 ac e7 4a 5e a3 cb 74 72 10 e4 c5 e2 d4 e4 08 05 5a e3 a6 4b f8 0d 98 79 72 87 31 9c c4 da a1 c9 2a ba 37 32 1a 84 30 a0 8e b0 fd b9 3b e8 86 01 44 b6 25 8c 5a 95 ec c8 dc bd 7c 30 10 9e 0d 77 8d 46 a1 fe bc b7 21 56 a7 02 25 81 c3 be 75 28 44 7f 6d 81 4b 72 c7 91 e5 b5 c1 14 bc cf 0b 03 76 e4 f1 3a d7 fb 1a 68 6e ba 88 10 f4 13 5a 10 f0 fd 50 68 6d 12 ae 93 f5 ae e3 2d 59 10 63 df 95 06 e1 fa 29 a7 af 1c 22 23 07 4f 11 57 bd 73 bd 76 0c a9 dd 13 23 7b 11 1d 3b 87 ca 21 05 7f 93 17 c8 00 a3 ba f0 78 86 98 68 67 f0 8c 6c d2 3a f1 1b 2a 59 65 d6 69 16 94 13 19 66 8a ff cf d3 1e 8f 7d 47 18 42 aa d8 6a 76 64 57 6c 6f 7e 7a e9 59 1a 08 dd 50 87 c0 8e e7 2c 54 bb 63 be 7f 2c 56 6b c8 63 32 fe 54 9b 2c dc 18 4a d7 91 ec de ff 56 9f f8 64 2b 53 4f 1f 0b f3 a9 d1 c0 a6 b5 e5 27 94 08 2a 9a 30 47 a6 47 83 fa 6b d4 3b 44 f0 3a 8c 58 53 e3 c3 28 e0 57 bd 12 6e 1f 95 72 9b 3d 68 70 fd 36 e8 cd 00 54 a0 cb d8 20 d8 36 72 4f 33 ca 10 33 0d 0d f1 d3 a7 6b f4 65 ab 68 7e 1d 5b 9d 7c a9 5d 86 ac b4 f7 29 56 85 9f 97 98 1f 17 bb e2 71 35 c0 91 22 e6 b2 37 60 8b f7 67 b5 26 ac 23 c6 49 dd 74 63 6a 9c ad 5b 5f 2e 0f 6f df 75 ea 46 1c 9f 06 a9 67 f2 54 22 1b fa 70 9c cd 20 f8 0e b3 1c bf f6 0a e2 9e 91 c1 fb de 62 a9 43 0b d1 1d e0 c3 67 3b 2b 51 1e 8d 8b a6 b7 e2 d8 f5 a3 10 87 d1 7f b2 dd 61 5a 15 81 1d 15 eb de fc db 4e b1 8f 6d ca 6f f3 21 eb 59 30 d4 fa 5b d3 82 09 ca c2 e0 c8 2c a1 8b 3b e9 13 f8 c4 49 b4 d0 02 00 63 7e f9 6b f7 64 7b e3 84 b7 3a a4 ec d8 dd 4f 41 a1 ca 40 b5 b7 3c 16 6a 29 28 03 84 e7 60 2f 5b d9 ab c8 81 85 b1 25 07 61 3a 3c 38 32 b0 1e 13 61 f7 b2 7d b3 2f a3 a1 bb 8d a8 fd 2e 40 48 19 53 3f f9 ee ad 5e 0e a4 3c 7b 91 51 49 69 bd d0 13 9b ae dd 80 c8 06 ee 66 08 af 81 4d 21 e1 05 92 db 51 97 b5 09 b1 b1 1e e0 96 fb 68 c3 64 e1 6c 1e a2 29 96" / "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  padding: 0.375rem 0 0 0.375rem;
-  color: var(--hex);
-  font: 0.6875rem/1.875rem var(--f-mono);
-  word-spacing: calc(2.375rem - 3ch);
-  pointer-events: none;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 55%, transparent 96%);
-  mask-image: linear-gradient(180deg, #000 0, #000 55%, transparent 96%);
-}
-
-/* On paper there is no backdrop. */
+/* On paper there is no backdrop and no bar. */
 @media print {
   body::before,
-  body:has(.twin)::after {
+  body::after,
+  .keys {
     display: none;
+  }
+
+  body {
+    padding-bottom: 0;
   }
 }
 
-/* Headings in the page's own face, heavy and tight, as p3rk5.com sets them. The drawn name keeps its own letters
-   wherever it is written (.wm), and so does the logo. */
+/* Headings in the page's own face, heavy and tight. The drawn name keeps its own letters wherever it is written
+   (.wm), and so does the logo. */
 h1,
 h2,
 h3,
@@ -2871,13 +2925,12 @@ h3,
 .reasons h2,
 .reasons h3 {
   font-family: var(--sans);
-  font-weight: 750;
+  font-weight: 700;
   font-synthesis: weight;
   letter-spacing: -0.03em;
 }
 
 h3 {
-  font-weight: 700;
   letter-spacing: -0.015em;
 }
 
@@ -2886,12 +2939,17 @@ h3 {
   color: var(--on-fill);
 }
 
-/* The header: p3rk5's logo, a stroke, then Stonefold's own mark and name, as a path reads. */
-.bar {
-  flex-wrap: nowrap;
-  gap: 0.875rem;
-  padding-top: 1.375rem;
-  padding-bottom: 0.5rem;
+/* p3rk5's logo, wherever it is drawn. */
+.lg-prompt {
+  fill: var(--prompt);
+}
+
+.lg-ink {
+  fill: var(--text);
+}
+
+.lg-num {
+  fill: var(--a1);
 }
 
 .p3 {
@@ -2906,64 +2964,71 @@ h3 {
 .p3 svg {
   display: block;
   width: auto;
-  height: 1.875rem;
+  height: 2.125rem;
   overflow: visible;
 }
 
-.p3 .lg-prompt {
-  fill: var(--prompt);
-}
-
-.p3 .lg-ink {
-  fill: var(--text);
-}
-
-.p3 .lg-num {
-  fill: var(--a1);
-}
-
-.p3 .lg-cursor {
-  fill: var(--a2);
-}
-
-.slash {
-  flex: none;
-  color: var(--prompt);
-  font: 400 1.625rem/1 var(--f-mono);
-  -webkit-user-select: none;
-  user-select: none;
+/* The head of every page is a prompt: p3rk5's logo, then what was typed after it (Stonefold's own mark and name,
+   and on a page inside the site that page's word), then the cursor, which stands still. */
+.bar {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1.75rem;
+  padding-bottom: 0.625rem;
 }
 
 .bar .brand .mark {
-  width: 2.5625rem;
-  height: 2.5625rem;
+  width: 2.375rem;
+  height: 2.375rem;
 }
 
 .bar .brand .wordmark {
-  height: 2.125rem;
+  height: 2rem;
+}
+
+.here {
+  color: var(--text);
+  font: 400 1.6875rem/2.125rem var(--f-mono);
+  letter-spacing: -0.02em;
+}
+
+.cur {
+  flex: none;
+  width: 0.5rem;
+  height: 1.5rem;
+  margin-left: -0.25rem;
+  background: var(--a2);
 }
 
 @media (max-width: 44rem) {
   .bar {
-    gap: 0.5625rem;
-    padding-top: 1.125rem;
+    gap: 0.5rem;
+    padding-top: 1.25rem;
   }
 
   .p3 svg {
-    height: 1.375rem;
-  }
-
-  .slash {
-    font-size: 1.25rem;
+    height: 1.5rem;
   }
 
   .bar .brand .mark {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2rem;
+    height: 2rem;
   }
 
   .bar .brand .wordmark {
-    height: 1.875rem;
+    height: 1.6875rem;
+  }
+
+  .here {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+
+  .cur {
+    width: 0.375rem;
+    height: 1.125rem;
+    margin-left: -0.125rem;
   }
 }
 
@@ -2974,9 +3039,13 @@ h3 {
   background-clip: text;
   color: transparent;
   font-family: var(--f-mono);
-  font-size: 0.86em;
+  font-size: var(--hl-size);
   font-weight: 700;
   letter-spacing: -0.045em;
+}
+
+.caret {
+  color: var(--a2);
 }
 
 @media (forced-colors: active) {
@@ -2986,91 +3055,50 @@ h3 {
   }
 }
 
-/* The pill with a dot, for one short line. */
-.eyebrow {
-  display: inline-flex;
+/* The line with a dot. */
+.counts {
+  display: flex;
   align-items: center;
   gap: 0.625rem;
-  margin: 0;
-  padding: 0.375rem 0.8125rem 0.375rem 0.6875rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 1.125rem;
+  margin: 1rem 0 0;
   color: var(--quiet);
-  font: 500 0.75rem/1.4 var(--f-mono);
-  letter-spacing: 0;
-  text-align: left;
+  font: 400 0.8125rem/1.5 var(--f-mono);
 }
 
-.eyebrow .dot {
+.counts .dot {
   flex: none;
   width: 0.5rem;
   height: 0.5rem;
+  margin: 0 0.125rem 0 0.25rem;
   background: var(--a2);
   border-radius: 50%;
   box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--a2) 22%, transparent);
 }
 
-/* Buttons, as p3rk5.com's: the filled one for the way on, the quiet one for the picker. */
+/* A key: a small outlined button, as p3rk5.com's. The Guide button on Home is a larger one, with the sheep. */
 .button {
   gap: 0.5625rem;
-  min-height: 2.875rem;
-  padding: 0.625rem 1.125rem;
-  border: 1px solid transparent;
-  border-radius: 0.8125rem;
-  font-size: 0.96875rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 1rem 0.375rem 0.75rem;
+  background: var(--chip);
+  border: 1px solid var(--line-strong);
+  border-radius: 0.625rem;
+  color: var(--a1);
+  font: 600 0.9375rem/1.4 var(--f-mono);
 }
 
 .button:hover {
-  box-shadow: 0 0.625rem 1.875rem -0.5rem var(--fill);
+  border-color: var(--a1);
   text-decoration: none;
 }
 
-.hero .theme,
-.hero .actions .button {
-  min-height: 2.875rem;
-  font-size: 0.96875rem;
-}
-
-.hero .theme {
-  gap: 0.5625rem;
-  padding: 0.625rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 0.8125rem;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  color: var(--text);
-  font-weight: 600;
-}
-
-.hero .theme .chevron {
-  color: var(--quiet);
-}
-
-.hero .theme .swatch {
-  border-color: var(--line-strong);
-}
-
-.hero .theme:hover,
-.hero .theme[aria-expanded="true"] {
-  border-color: var(--a1);
-}
-
-.theme-menu {
-  background: var(--surface);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow);
-}
-
-/* ----- Home: the words on the left, the app in a window on the right. ----- */
+/* ----- Home: the words on the left, pictures of the app on the right. ----- */
 .hero.twin {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
-  align-items: center;
-  padding-top: 1.5rem;
+  gap: 2.25rem;
+  align-items: start;
+  padding-top: 1rem;
   padding-bottom: 2rem;
   text-align: left;
 }
@@ -3081,30 +3109,30 @@ h3 {
 
 .hero.twin h1 {
   max-width: none;
-  margin: 1.125rem 0 0;
-  font-size: clamp(1.875rem, 6.4vw, 2.5625rem);
-  line-height: 1.07;
-  letter-spacing: -0.035em;
+  margin: 0;
+  font-size: clamp(1.5rem, 6vw, 1.875rem);
+  line-height: 1.16;
+  letter-spacing: -0.045em;
 }
 
-.hero.twin .lede {
-  max-width: 34em;
-  margin: 1rem 0 1.375rem;
-  padding: 0;
+.hero.twin .pitch {
+  max-width: 76ch;
+  margin: 1.5rem 0 0;
+  color: var(--text);
+}
+
+.hero.twin .detail {
+  max-width: 76ch;
+  margin: 0.625rem 0 0;
   color: var(--quiet);
-  font-size: 1rem;
-  line-height: 1.6;
 }
 
 .hero.twin .go {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.625rem;
+  margin-top: 1.375rem;
 }
 
-.hero.twin .go .actions,
-.hero.twin .go .try-theme {
+.hero.twin .go .actions {
   display: flex;
   justify-content: flex-start;
   gap: 0.625rem;
@@ -3112,51 +3140,15 @@ h3 {
   margin: 0;
 }
 
-.hero.twin .go .actions .button,
-.hero.twin .go .theme {
+.hero.twin .go .actions .button {
   width: auto;
-  min-height: 2.875rem;
-  padding: 0.625rem 1.125rem;
-  font-size: 0.96875rem;
-}
-
-.hero.twin .go .theme {
-  padding: 0.625rem 1rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 1rem 0.375rem 0.75rem;
+  font-size: 0.9375rem;
 }
 
 .hero.twin .go .button-sheep .sheep {
   width: 1.875rem;
-}
-
-.hero.twin .go .try-theme:has(#theme-toggle[hidden]) {
-  display: none;
-}
-
-/* The menu of themes: two columns, hung from the row of buttons so it never runs off a narrow page. On a wide page
-   it opens upward, since the buttons sit near the foot of the screen. */
-.hero.twin .go {
-  position: relative;
-  z-index: 20;
-}
-
-.hero.twin .go .themes {
-  position: static;
-}
-
-.hero.twin .go .theme-menu {
-  top: calc(100% + 0.375rem);
-  right: auto;
-  left: 0;
-  grid-template-columns: 1fr 1fr;
-  width: min(19rem, 100%);
-  max-width: none;
-}
-
-@media (min-width: 60rem) {
-  .hero.twin .go .theme-menu {
-    top: auto;
-    bottom: calc(100% + 0.375rem);
-  }
 }
 
 @media (min-width: 60rem) {
@@ -3167,83 +3159,66 @@ h3 {
   }
 
   .hero.twin {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 2.5rem;
-    padding-top: 0.75rem;
-    padding-bottom: 1.25rem;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: 2.75rem;
+    align-items: start;
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
   }
 
   .hero.twin h1 {
-    font-size: clamp(1.875rem, 3.2vw, 2.5625rem);
-  }
-
-  .hero.twin .eyebrow {
-    font-size: 0.71875rem;
-    white-space: nowrap;
+    font-size: clamp(1.5rem, 2.3vw, 1.875rem);
   }
 }
 
-/* The window: a bar with three lights and the place it shows, one picture of the app, and a row of small buttons,
-   one for each picture. A button is a link to its picture's own place on the page, and the picture that the address
-   names is the one shown (:target), so no script is needed. With no place named, the first Mac picture shows on a
-   wide page and the first iPhone picture on a narrow one. In the page's order every other picture comes before
-   those two, which is what lets a named picture take their place. */
+/* The pictures: a line that reads as a command (p3rk5's logo, then the picture's name; decoration, kept from
+   screen readers), one picture of the app, and a row of keys, one for each picture. A key is a link to its
+   picture's own place on the page, and the picture that the address names is the one shown (:target), so no script
+   is needed. With no place named, the first Mac picture shows on a wide page and the first iPhone picture on a
+   narrow one. In the page's order every other picture comes before those two, which is what lets a named picture
+   take their place. */
 .win {
   display: flex;
   flex-direction: column;
   min-width: 0;
   margin: 0;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 1.125rem;
-  box-shadow: var(--shadow);
-  overflow: hidden;
 }
 
 .win-bar {
   display: flex;
   order: -1;
   align-items: center;
-  gap: 0.8125rem;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.lights {
-  display: flex;
   gap: 0.5rem;
+  margin: 0 0 0.625rem;
+  color: var(--text);
+  font: 400 0.96875rem/1.7 var(--f-mono);
+  white-space: nowrap;
 }
 
-.lights span {
-  width: 0.75rem;
-  height: 0.75rem;
-  background: #ff6b63;
-  border-radius: 50%;
-}
-
-.lights span:nth-child(2) {
-  background: #f6c043;
-}
-
-.lights span:nth-child(3) {
-  background: #3fd07a;
+.win-bar svg {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 1em;
 }
 
 .win-title {
   overflow: hidden;
-  color: var(--quiet);
-  font: 0.8125rem/1.4 var(--f-mono);
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .win-title::before {
-  content: "stonefold: ~/budget/charts";
+  content: "charts";
 }
 
 .win .card {
   display: none;
   margin: 0;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.5rem 1.375rem rgba(0, 0, 0, 0.16);
+  overflow: hidden;
   scroll-margin-top: 5rem;
 }
 
@@ -3256,16 +3231,10 @@ h3 {
   height: auto;
 }
 
-/* An iPhone picture stands in the middle of the window, as tall as the window's own picture would be. */
-.win .card.phone {
-  background: var(--surface-2);
-}
-
 .win .card.phone img {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: min(68vh, 34rem);
   margin: 0 auto;
 }
 
@@ -3274,17 +3243,23 @@ h3 {
     display: block;
   }
 
+  /* Where both sets can be seen, an iPhone picture's command says which it is. */
+  .win .card.phone:target ~ .win-bar .win-title::after {
+    content: " --iphone";
+    color: var(--quiet);
+    white-space: pre;
+  }
+
   .win .card:target ~ .card.first-mac {
     display: none;
   }
 
-  /* The window keeps the Mac picture's shape, so it never changes size: the iPhone's screen stands in it from the
-     top, as wide as a phone looks beside a Mac, and runs out of sight at the foot. The whole picture opens on a
-     click, as every picture does. */
+  /* The picture's place keeps the Mac picture's shape, so it never changes size: the iPhone's screen stands in it
+     from the top, as wide as a phone looks beside a Mac, and runs out of sight at the foot. The whole picture opens
+     on a click, as every picture does. */
   .win .card.phone {
     position: relative;
     aspect-ratio: 16 / 10;
-    overflow: hidden;
   }
 
   .win .card.phone .shot {
@@ -3310,12 +3285,12 @@ h3 {
     display: none;
   }
 
-  /* On a phone the picture's place has a set height, so the window is the same size for every picture and before a
-     picture has loaded, and a tap on a button brings the window's bar to the top with the buttons still in sight. */
+  /* On a phone the picture's place has a set height, so it is the same size for every picture and before a
+     picture has loaded, and a tap on a key brings its command line to the top with the keys still in sight. */
   .win .card.phone {
-    height: min(62vh, 34rem);
+    height: min(60vh, 34rem);
     padding-top: 0.75rem;
-    scroll-margin-top: 3.75rem;
+    scroll-margin-top: 3.5rem;
   }
 
   .win .card.phone .shot {
@@ -3361,49 +3336,53 @@ h3 {
   }
 }
 
-/* The row of small buttons. */
+/* Keys: under the pictures, and in the bar along the foot of the window. */
+.chips a,
+.keys a,
+.keys .theme {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--a1);
+  font: 500 0.8125rem/1.4 var(--f-mono);
+  text-decoration: none;
+}
+
+.chips a:hover,
+.keys a:hover,
+.keys .theme:hover,
+.keys .theme[aria-expanded="true"] {
+  border-color: var(--line-strong);
+  text-decoration: none;
+}
+
 .chips {
   display: flex;
-  align-items: flex-end;
-  gap: 0.4375rem;
-  padding: 0.75rem 0.875rem 0.8125rem;
-  border-top: 1px solid var(--line);
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
 }
 
 .chips .set {
   display: flex;
   flex: 1 1 0;
   flex-wrap: wrap;
-  gap: 0.4375rem;
+  gap: 0.5rem;
   min-width: 0;
 }
 
 .chips .devs {
   display: flex;
   flex: none;
-  gap: 0.4375rem;
-}
-
-.chips a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.75rem;
-  padding: 0 0.625rem;
-  background: color-mix(in srgb, var(--a1) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--a1) 30%, transparent);
-  border-radius: 0.5625rem;
-  color: var(--a1);
-  font: 0.75rem/1.5 var(--f-mono);
-  text-decoration: none;
-}
-
-.chips a:hover {
-  border-color: var(--a1);
+  gap: 0.5rem;
 }
 
 .chips .dev {
-  background: var(--surface-2);
-  border-color: var(--line);
   color: var(--quiet);
 }
 
@@ -3411,7 +3390,7 @@ h3 {
   display: none;
 }
 
-/* The button of the picture on show is filled. With no place named that is the first of its row. */
+/* The key of the picture on show is marked. With no place named that is the first of its row. */
 .chips .set a:first-child,
 #picture-mac-1:target ~ .chips .set a[href="#picture-mac-1"],
 #picture-mac-2:target ~ .chips .set a[href="#picture-mac-2"],
@@ -3429,21 +3408,19 @@ h3 {
 #picture-iphone-5:target ~ .chips .set a[href="#picture-iphone-5"],
 #picture-iphone-6:target ~ .chips .set a[href="#picture-iphone-6"],
 #picture-iphone-7:target ~ .chips .set a[href="#picture-iphone-7"] {
-  background: var(--fill);
-  border-color: var(--fill);
-  color: var(--on-fill);
-  font-weight: 600;
+  background: color-mix(in srgb, var(--a1) 14%, transparent);
+  border-color: var(--a1);
+  color: var(--text);
 }
 
 .win .card:target ~ .chips .set-mac a:first-child,
 .win .card.phone:target ~ .chips .set-phone a:first-child {
-  background: color-mix(in srgb, var(--a1) 8%, transparent);
-  border-color: color-mix(in srgb, var(--a1) 30%, transparent);
+  background: var(--chip);
+  border-color: var(--line);
   color: var(--a1);
-  font-weight: 400;
 }
 
-/* "mac" and "iphone": which row of buttons shows, and which of the two is marked. */
+/* "mac" and "iphone": which row of keys shows, and which of the two is marked. */
 .chips .dev-mac,
 .win .card.phone:target ~ .chips .dev-phone {
   border-color: var(--line-strong);
@@ -3463,69 +3440,69 @@ h3 {
   display: flex;
 }
 
-/* The place the window's bar names, for each picture. */
+/* The name the command line gives, for each picture. */
 
 #picture-mac-2:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/budget/expenses";
+  content: "expenses";
 }
 
 #picture-mac-3:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/planner/calendar";
+  content: "calendar";
 }
 
 #picture-mac-4:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/home";
+  content: "home";
 }
 
 #picture-mac-5:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/budget/register";
+  content: "register";
 }
 
 #picture-mac-6:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/planner/reminders";
+  content: "reminders";
 }
 
 #picture-mac-7:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/planner/notes";
+  content: "notes";
 }
 
 #picture-mac-8:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/planner/trackers";
+  content: "trackers";
 }
 
 #picture-mac-9:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/planner/year";
+  content: "year";
 }
 
 #picture-iphone-2:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/home";
+  content: "home";
 }
 
 #picture-iphone-3:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/planner/calendar";
+  content: "calendar";
 }
 
 #picture-iphone-4:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/planner/reminders";
+  content: "reminders";
 }
 
 #picture-iphone-5:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/budget/comparison";
+  content: "comparison";
 }
 
 #picture-iphone-6:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/budget/expenses";
+  content: "expenses";
 }
 
 #picture-iphone-7:target ~ .win-bar .win-title::before {
-  content: "stonefold: ~/planner/notes";
+  content: "notes";
 }
 
 @media (max-width: 44.99rem) {
-  .chips a {
+  .chips a,
+  .keys a,
+  .keys .theme {
     min-height: 2.25rem;
-    padding: 0 0.75rem;
-    font-size: 0.8125rem;
   }
 
   .chips .set-mac,
@@ -3538,20 +3515,124 @@ h3 {
   }
 }
 
-/* The footer: a hairline, then "© 2026", p3rk5's logo (the link to p3rk5.com), a stroke and Stonefold's name. */
-footer {
+/* The bar of keys along the foot of the window, on every page: the site's pages, and on Home the theme picker. */
+.keys {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: color-mix(in srgb, var(--page) 82%, transparent);
   border-top: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.keys-in {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.5625rem;
+  padding-bottom: 0.5625rem;
+}
+
+.keys a[aria-current="page"] {
+  border-color: var(--line-strong);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.keys-gap {
+  flex: 1 0 0.5rem;
+}
+
+.keys .themes {
+  position: relative;
+  top: auto;
+  right: auto;
+  z-index: auto;
+  margin: 0;
+}
+
+.keys .theme {
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--quiet);
+  cursor: pointer;
+}
+
+.keys .theme:hover,
+.keys .theme[aria-expanded="true"] {
+  color: var(--text);
+}
+
+.keys .theme .swatch {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-color: var(--line-strong);
+}
+
+.keys .theme .chevron {
+  color: inherit;
+  rotate: 180deg;
+}
+
+/* The menu of themes opens upward from the bar, in two columns. */
+.keys .theme-menu {
+  top: auto;
+  right: 0;
+  bottom: calc(100% + 0.875rem);
+  left: auto;
+  grid-template-columns: 1fr 1fr;
+  width: min(19rem, 100vw - 2.25rem);
+  max-width: none;
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+/* The guide's list down the left stops above the bar of keys. */
+.tree-d {
+  max-height: calc(100vh - 5.125rem - env(safe-area-inset-bottom));
+}
+
+/* Privacy, Support and the "not here" page read from the left edge, as what a command prints does. */
+.page .prose {
+  max-width: 76ch;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.page .prose h1,
+.page .prose > p,
+.page .prose > h1 + p {
+  text-align: left;
+}
+
+.page .prose > svg {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+/* The footer: one small line. */
+footer {
+  border-top: 0;
+  color: var(--quiet);
+  font-size: 0.78125rem;
 }
 
 .foot {
-  gap: 0.375rem 1.375rem;
-  padding-top: 1.125rem;
-  padding-bottom: 1.25rem;
-}
-
-.foot nav {
-  order: 0;
-  flex-basis: auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 1.125rem;
 }
 
 .foot .legal {
@@ -3561,15 +3642,10 @@ footer {
   color: var(--quiet);
 }
 
-.foot .legal .p3 {
-  padding: 0.25rem 0;
-}
-
 .foot .legal .p3 svg {
-  height: 1.25rem;
+  height: 1.0625rem;
 }
 
-.foot .slash {
-  margin: 0 -0.875rem;
-  font-size: 1.125rem;
+.foot > a[href^="mailto:"] {
+  margin-left: 0;
 }
