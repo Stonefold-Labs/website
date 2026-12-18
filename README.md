@@ -14,13 +14,13 @@ docs/              the published pages (GitHub Pages only publishes a folder wit
   how-it-works/      forwards to the guide's first chapter, How it works (2026-11-25)
   questions/         forwards to the guide's last chapter, Questions (2026-11-25)
   guide/             the guide: one short page, How it works and the questions people ask before they decide, with its search (since 2026-12-04; the app's own Help teaches each part). There is no features/ since 2026-11-21.
-  pictures/          pictures of the app: 9 Mac and 7 iPhone shots in 10 looks for Home's flip-through (2026-12-08)
+  pictures/          pictures of the app: 9 Mac and 7 iPhone shots, each in 9 looks, for the window on Home (retaken 2026-12-08; none yet in Tide or Frost)
   privacy/index.html https://stonefoldapp.com/privacy/
   support/index.html https://stonefoldapp.com/support/
   404.html           shown for any address that doesn't exist
   styles.css
-  theme.js           the theme picker (the demo, demo.js, is gone from the launch branch)
-  fonts/             stonefold-display.woff2: the heading font, and the name as the logo (`scripts/build-font.py`)
+  theme.js           the theme picker, Home's only script (flip.js, the tilting row of pictures, went on 2026-12-18)
+  fonts/             stonefold-display.woff2: the name as the logo wherever it is written (`scripts/build-font.py`); the headings' font until 2026-12-18
   guide/search.js    the guide's search, on the guide's pages only, with guide/search-index.js, the words it reads
   favicon.svg        the company's mark on a warm ivory tile, for the browser tab
   brand/             the mark, for light and for dark: the owner's, moved to the middle of its square on 2026-11-17
@@ -95,6 +95,16 @@ The owner asked for a light and dark switch on 2026-11-12, and chose a switch th
 - Without the script (blocked, or not loaded) the picker stays hidden and the page follows the device as Sage or Linen, from CSS alone.
 - Every page's content-security rule allows scripts from this site only. `scripts/check.py` allows exactly one `<script src="/theme.js">`, one picker button and one button for each of the nine themes (no other), and pins the script's SHA-256, so any change to it has to be read and re-pinned on purpose.
 - A new theme in the app is added by hand: its colours in `styles.css`, its button in each page, its name in `LOOKS` in `scripts/check.py` and in `theme.js`.
+
+## The p3rk5 look (2026-12-18)
+
+The owner asked for the site to match p3rk5.com, the maker's own site, so that readers know the two are related, and to use the new Tide and Frost themes for dark and light; shown three options, he said "build option 3", the closest. `CLAUDE.md`, "The p3rk5 look", is the full record. In short:
+
+- p3rk5's logo, a stroke, then Stonefold's mark and name, at the head and the foot of every page.
+- Tide (dark) and Frost (light) are what the site wears until a reader picks a theme, and are first of the picker's ten.
+- Home is p3rk5.com's shape: glows and a grid of hex digits behind, the words on the left, the app in a window on the right with a small button for each picture. The buttons are links, so Home has no script but the theme picker.
+- Tide and Frost show Night's and Plain's pictures until their own are taken.
+- Where the sections below say "nine themes", "Sage or Linen" as the device's start, the flip-through or the heading font, the above holds.
 
 ## The brand
 

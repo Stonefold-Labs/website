@@ -51,7 +51,7 @@ FONT_FACE = """@font-face {
 # every theme the app has). Its exact contents are pinned here, so a change to it is always a decision:
 # read the new file, then put its SHA-256 here (shasum -a 256 docs/theme.js).
 THEME_JS = "/theme.js"
-THEME_JS_SHA256 = "cb99f63395369b8cd611cf98a8131bb53e0537e06b9c863ddedda4b10019ebc4"
+THEME_JS_SHA256 = "bae7b8174f4312c6391c7f057060fb81cf6504df99fa7ba28359308c1a60dc94"
 # The guide's search (the owner, 2026-11-21: "Yes, build search"): a second script and its data file, on the guide's
 # pages only. The script is pinned like theme.js, and may do no more than make a box, read the index and list links; the
 # index is checked against the pages it holds, word for word, so it can never say what a page doesn't.
@@ -61,12 +61,9 @@ SEARCH_JS_SHA256 = "0511aeac8705c93e50d78b298f78d2af5bf79996b8454b30ddcfdcdbecb4
 GUIDE_SCRIPTS = [THEME_JS, SEARCH_INDEX_JS, SEARCH_JS]
 # The Questions page had a search of its own (2026-11-22) until the owner had Questions and How it works folded into the
 # guide (2026-11-25: "Can we combine questions into guide ..."); the guide's one search now finds them too.
-# Home's flip-through of pictures of the app (the owner, 2026-11-22: "Tilting, like iTunes"): a fourth script, on Home only,
-# pinned like the others. It turns and dims the pictures as they scroll and carries them round so the row never ends
-# (its two arrow buttons went on 2026-11-25, the owner: "remove arrows"; it may still make no other element); it reaches
-# no network and keeps nothing. Its motion is the pictures following the reader's own scrolling, and it lies flat with
-# "reduce motion" on.
-FLIP_JS = "/flip.js"
+# Home had a fourth script, flip.js, the tilting row of pictures (the owner, 2026-11-22: "Tilting, like iTunes"). It went
+# on 2026-12-18 with the p3rk5 look (the owner: "build option 3"): the pictures now stand in one window, and its small
+# buttons are plain links to each picture's own place on the page, so Home loads the theme picker and nothing else.
 # Pages that became sections of Home on 2026-11-25; their old addresses forward to /#<name>.
 OLD_PAGES = {("how-it-works",), ("why",), ("price",), ("about",), ("questions",)}
 # Old pages whose words became chapters of the guide (the owner, 2026-11-25: "Can we combine questions into guide and can
@@ -75,14 +72,14 @@ MOVED_TO_GUIDE = {"how-it-works", "questions"}
 # An old page whose section has since left Home too (About, the owner, 2026-11-25: "get rid of this"): its address
 # leads to the top of Home.
 GONE_SECTIONS = {"about", "why"}  # Why Stonefold went too, the same day ("remove this section")
-FLIP_JS_SHA256 = "cfd3697706d2c31bf6d7a0485ac4c8dc12531a632f612736114e503c6ced2f29"
-HOME_SCRIPTS = [THEME_JS, FLIP_JS]
-ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS) | set(HOME_SCRIPTS)
+ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS)
 # The app's eight themes (LookThemes.swift, 2026-11-18) and Editor (the owner, 2026-11-21, asked for it in place of the terminal themes), in the order the picker lists them. The picker is one button
 # that opens a menu with one button for each; no other button is allowed.
 # (The launch branch of 2026-11-21 has no demo: the owner asked for the "Try the window" section to go, so the
 # second script, docs/demo.js, is gone from the branch and the theme picker is the site's one script again.)
-LOOKS = ["sage", "linen", "night", "paper", "dusk", "clay", "editor", "plain"]
+# Tide and Frost came first in the list on 2026-12-18: p3rk5.com's dark and light looks, the app's two starting themes
+# (its SPEC, 26.19), and what the site wears on a dark or a light device until a reader picks one.
+LOOKS = ["tide", "frost", "sage", "linen", "night", "paper", "dusk", "clay", "editor", "plain"]
 SUPPORT = "mailto:support@stonefoldapp.com"
 
 # Every link that leaves the site is listed here, so a new one is a decision.
@@ -408,7 +405,7 @@ def check_page(site, file):
     # page still loads theme.js, so the theme picked there is worn everywhere.
     on_home = parts == ("index.html",)
     expected = GUIDE_SCRIPTS if in_guide else [THEME_JS]
-    if page.script_srcs != expected and not (on_home and page.script_srcs == HOME_SCRIPTS):
+    if page.script_srcs != expected:
         problems.append(f"scripts {page.script_srcs}; a page loads the theme script, and the guide's page its search as well")
     if on_home and (page.buttons != 1 + len(LOOKS) or page.looks != LOOKS):
         problems.append(f"{page.buttons} buttons; Home has the theme picker, once, with one button for each of {', '.join(LOOKS)}")
@@ -513,10 +510,8 @@ def check_js(site, file):
         return check_search_js(file)
     if name == SEARCH_INDEX_JS:
         return check_search_index(site, file)
-    if name == FLIP_JS:
-        return check_flip_js(file)
     if name != THEME_JS:
-        return ["the only scripts are the theme picker, the guide's search and its index, and Home's flip-through"]
+        return ["the only scripts are the theme picker, the guide's search and its index"]
     js = file.read_bytes()
     problems = []
     if hashlib.sha256(js).hexdigest() != THEME_JS_SHA256:
@@ -530,26 +525,6 @@ def check_js(site, file):
             problems.append(why)
     if set(re.findall(rb"localStorage\.\w+Item\(\s*\"([^\"]*)\"", js)) - {b"theme"}:
         problems.append("it may remember only \"theme\"")
-    return problems
-
-
-def check_flip_js(file):
-    js = file.read_bytes()
-    problems = []
-    if hashlib.sha256(js).hexdigest() != FLIP_JS_SHA256:
-        problems.append("it changed. Read it, and if it is right, put its new SHA-256 in scripts/check.py")
-    for pattern, why in [
-        (rb"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\.src\b|\.href\b|location|navigator|import|https?:", "it may not reach the network"),
-        (rb"cookie|localStorage|sessionStorage|indexedDB|caches", "it may keep nothing"),
-        (rb"eval|Function\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write|setTimeout|setInterval", "it may not make or run code"),
-    ]:
-        if re.search(pattern, js):
-            problems.append(why)
-    made = re.findall(rb"createElement\(([^)]*)\)", js)
-    if any(m != b'"button"' for m in made):
-        problems.append("it may make only its arrow buttons")
-    if set(re.findall(rb"setAttribute\(\s*\"([^\"]*)\"", js)) - {b"aria-label"}:
-        problems.append("it may set only its arrows' labels")
     return problems
 
 
