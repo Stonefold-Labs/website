@@ -1897,12 +1897,13 @@ h4 .wm {
   }
 }
 
-/* ===== The sheep, drawn by the owners. In a few places, in its own colours in every theme. ===== */
+/* ===== The sheep, drawn by the owners. In a few places, in the site's own colours: white wool, the accent for the face
+   and legs, the second colour for the bell, so it changes with the theme. ===== */
 .sheep .sh-wool { fill: #FFFFFF; }
-.sheep .sh-edge { stroke: color-mix(in srgb, var(--text) 22%, #E5E8E2); stroke-width: 1.5; }
-.sheep .sh-dark { fill: #354348; }
-.sheep .sh-dark-line { fill: none; stroke: #354348; stroke-width: 9; stroke-linecap: round; }
-.sheep .sh-bell { fill: #D5A239; }
+.sheep .sh-edge { stroke: color-mix(in srgb, var(--a1) 40%, #FFFFFF); stroke-width: 1.5; }
+.sheep .sh-dark { fill: var(--a1); }
+.sheep .sh-dark-line { fill: none; stroke: var(--a1); stroke-width: 9; stroke-linecap: round; }
+.sheep .sh-bell { fill: var(--a2); }
 
 .lost-sheep {
   display: block;
