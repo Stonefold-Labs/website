@@ -133,3 +133,12 @@ The owner, shown the 32 retaken pictures and asked whether they were good to go 
 - **The alt texts were read against the new pictures,** and six changed (drafted by Sonnet, checked). On the Mac the Planner's parts are now a list down the side, so "chip" is said only of the iPhone; the Mac calendar's side lists calendars, not today's things; and two bills are due today.
 - **Known, and left as they are:** three pictures are from a day later than the rest, so Everyday Checking reads $5,673.75 in the Mac's Expenses and $6,011.48 in its Charts and register, and the iPhone's calendar in Frost marks the 19th; the Mac's Trackers cuts off "4 days in a ro…"; the Mac register's table stops short of the window's right edge.
 - `og.png` is not part of this: it still shows the Charts page it had.
+
+## The logo matches the app's new icon, 2026-12-19
+The owner, with a picture of the site's head on his iPhone: "Stonefold app logo needs updated on stonefoldapp.com." The app's icon had changed on 2026-12-18 (his "yes, make Tide's icon the main icon"; the app's record 0252). Where a line above says otherwise (the stones in one accent colour, the evergreen tab icon on ivory, the sage `og.png`), this holds.
+- **The mark:** the same eight stones, not redrawn, with one gradient across all of them, corner to corner, as the app's icon has it: blue to mint in Tide (`#6D9BFF` to `#4EE1C1`), deep blue to teal in Frost (`#2C5BDC` to `#0A8F79`). Those are `--a1` and `--a2`, so the mark follows the theme. The gradient (`id="stones"`) is written in each page's header mark, since the stylesheet may not say `url(`; `styles.css` colours its two ends (`.mark .s1`, `.mark .s2`). The drawn name is as it was, its o's in the word's colour and "budget & planner" in the accent.
+- **The tab and home-screen icons** are the app's icon in Tide: that mark on a tile from `#171C25` to `#090B0F`. The tab's is cut closer so it reads small.
+- **`og.png`** is the mark and stacked name on Tide's near black, beside the app's Charts page in Tide; its alt text on every page says "near black".
+- **`scripts/draw-logo-pictures.py`** draws all of them and cleans them. Run it again only when the mark, its colours or the link picture change.
+- **`scripts/check.py`** now lets an `.svg` file take a colour from inside itself (`url(#name)`) and still refuses one from anywhere else; two new self-tests hold it.
+- `docs/brand/` is the supplied artwork and is unchanged; no page shows it.

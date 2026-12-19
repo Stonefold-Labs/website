@@ -759,7 +759,7 @@ def check_ico(file):
 def check_svg(file):
     svg = file.read_text(encoding="utf-8")
     problems = []
-    if re.search(r"<script|<foreignObject|<image|<use|href=|\son\w+=|<style|<text|font|url\(", svg, re.IGNORECASE):
+    if re.search(r"<script|<foreignObject|<image|<use|href=|\son\w+=|<style|<text|font|url\((?!#[a-z]+\))", svg, re.IGNORECASE):
         problems.append("the picture may hold only shapes (no scripts, links, styles, or words set in a font)")
     problems += check_words(re.sub(r"<[^>]+>", " ", svg), a_page=False)
     return problems
@@ -971,7 +971,9 @@ def self_test():
         (site / "styles.css").write_text("body { margin: 0 }\n")
 
         for name, svg in [("words in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><text font-family="Avenir Next">HI</text></svg>'),
-                          ("a script in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>')]:
+                          ("a script in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>'),
+                          ("a picture that reaches out for its colour", '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="url(https://example.com/a.svg#b)"/></svg>'),
+                          ("a picture that takes its colour from another file", '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="url(/mark.svg#b)"/></svg>')]:
             (site / "mark.svg").write_text(svg)
             if not check_site(site):
                 missed.append(name)

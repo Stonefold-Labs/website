@@ -191,8 +191,18 @@ svg {
   display: block;
 }
 
-/* The company's mark, drawn inline so its stones can take the theme's own colour, as the app's icon does. */
-.mark rect {
+/* The app's mark, drawn inline so its stones take the theme's own colours: one gradient across all eight, corner to
+   corner, the accent to the second colour, as the app's icon has had since 2026-12-18 (its record 0252). The gradient
+   is written in each page's header mark; these are its two ends. */
+.mark .s1 {
+  stop-color: var(--a1);
+}
+
+.mark .s2 {
+  stop-color: var(--a2);
+}
+
+.corner .mark rect {
   fill: var(--mark);
 }
 
