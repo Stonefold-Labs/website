@@ -19,7 +19,7 @@ docs/              the published pages (GitHub Pages only publishes a folder wit
   support/index.html https://stonefoldapp.com/support/
   404.html           shown for any address that doesn't exist
   styles.css
-  theme.js           the theme picker: Tide or Frost (flip.js, the tilting row of pictures, went on 2026-12-18)
+  theme.js           the theme key: Tide or Frost (the picker's menu went on 2026-12-19; flip.js, the tilting row of pictures, on 2026-12-18)
   backdrop.js        the moving dots behind every page, as on p3rk5.com (2026-12-18); pinned in scripts/check.py
   fonts/             stonefold-display.woff2: the name as the logo wherever it is written (`scripts/build-font.py`); the headings' font until 2026-12-18
   guide/search.js    the guide's search, on the guide's pages only, with guide/search-index.js, the words it reads
@@ -93,7 +93,7 @@ On 2026-11-18 the owner allowed a working copy of the Mac window on Home, "Try t
 
 ## The theme picker
 
-**Since 2026-12-18 the site has two themes, Tide (dark) and Frost (light)**, and the picker's menu holds those two (`CLAUDE.md`, "Two themes, and the dots move"). A page follows the device until one is picked. What follows is the history of the eight themes that went.
+**Since 2026-12-19 there is no picker: one key, "theme", last in the bar of keys on every page, changes Tide for Frost and back** (`CLAUDE.md`, "One frame with p3rk5.com"). **Since 2026-12-18 the site has two themes, Tide (dark) and Frost (light)**, and until 2026-12-19 the picker's menu held those two (`CLAUDE.md`, "Two themes, and the dots move"). A page follows the device until one is picked. What follows is the history of the eight themes that went.
 
 The owner asked for a light and dark switch on 2026-11-12, and chose a switch that remembers over keeping the pages free of any script. On 2026-11-18 he asked for the site to offer every theme the app has: "Make stonefold website have a toggle to be able to switch to any theme that is also in the app." `docs/theme.js` is that script, about a hundred lines, served from this site.
 

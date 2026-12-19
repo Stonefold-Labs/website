@@ -3390,3 +3390,188 @@ footer {
 .foot > a[href^="mailto:"] {
   margin-left: 0;
 }
+
+/* ===== One frame with p3rk5.com (the owner, 2026-12-19: "Can we make both websites look more identical as far as
+   layout? For example when I go back and forth between the two the upper section formatting changes. Also would be
+   cool to have the bottom menu be the same on both", then "Build website preview" to the plan shown him).
+
+   The measures below are p3rk5.com's own, so going from one site to the other nothing moves: the column (70rem wide,
+   1.5rem clear of each side, 1.125rem on a phone); the first line, a small command line 1.875rem down, with p3rk5's
+   logo one letter high; the headline 0.625rem under it; the line with a dot; the footer's line; and the bar of keys,
+   whose last key, "theme", is in the same place on both. What was the large logo row is now that small line: p3rk5's
+   logo, then Stonefold's mark and its name without the small "budget & planner" (too small to read at this size; the
+   link picture keeps it), then a page's word, then the cursor. ===== */
+.wrap {
+  width: min(70rem, 100% - 3rem);
+  max-width: none;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.wrap.guide {
+  max-width: none;
+}
+
+/* The first line. Everything in it stands on the line the page's word is written on; p3rk5's logo and Stonefold's
+   mark hang a little below it, as p3rk5.com's logo does (0.18em puts the logo where p3rk5.com's own stands). */
+.bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  box-sizing: border-box;
+  gap: 0;
+  height: calc(1.875rem + var(--body) * var(--leading));
+  margin-bottom: 0.625rem;
+  padding-top: 1.875rem;
+  padding-bottom: 0;
+  font: 400 var(--body) / var(--leading) var(--f-mono);
+  white-space: nowrap;
+}
+
+.bar::before {
+  content: "\200b";
+}
+
+.bar .p3 svg {
+  position: relative;
+  top: 0.18em;
+  height: 1em;
+}
+
+.bar .brand {
+  align-items: baseline;
+  gap: 0.45ch;
+  margin-left: 1.25ch;
+  font: inherit;
+  letter-spacing: 0;
+}
+
+.bar .brand .mark {
+  position: relative;
+  top: 0.27em;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.bar .brand .wordmark {
+  position: relative;
+  top: 0.07em;
+  width: auto;
+  height: 0.86em;
+}
+
+.here {
+  margin-left: 1ch;
+  font: inherit;
+  letter-spacing: 0;
+}
+
+.cur {
+  position: relative;
+  top: 0.1em;
+  width: 0.42em;
+  height: 0.86em;
+  margin-left: 0.55ch;
+}
+
+/* What a page opens with starts right under the first line, on every page. */
+.hero.twin,
+.page,
+.guide {
+  padding-top: 0;
+}
+
+@media (min-width: 60rem) {
+  body:has(.twin) main {
+    justify-content: flex-start;
+  }
+
+  .hero.twin h1 {
+    font-size: clamp(1.5rem, 2.36vw, 2.125rem);
+    line-height: 1.12;
+  }
+}
+
+/* The line with a dot, at p3rk5.com's size, the dot on the column's edge. */
+.counts {
+  font-size: 0.84375rem;
+  line-height: var(--leading);
+}
+
+.counts .dot {
+  margin: 0;
+}
+
+/* The footer's line stands where p3rk5.com's does over the bar: its words 3.5rem under the page and 1.375rem over
+   the bar's room. Its links are 0.375rem taller each way, to be easy to press, so the row's own room is that much less. */
+.foot {
+  padding-top: 3.125rem;
+  padding-bottom: 1rem;
+  line-height: var(--leading);
+}
+
+/* In a short window on a computer the footer stands closer to the page, so Home still fits one screen. */
+@media (min-width: 60rem) and (max-height: 45.625rem) {
+  .foot {
+    padding-top: 1.5rem;
+  }
+}
+
+/* The bar of keys: the pages on the left, and "theme" last on the right on every page, a plain key that changes
+   Tide for Frost and back (theme.js). */
+.keys-in {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.keys-in::-webkit-scrollbar {
+  display: none;
+}
+
+.keys .theme {
+  gap: 0;
+  font: 500 0.8125rem/1.4 var(--f-mono);
+}
+
+@media (max-width: 44rem) {
+  .wrap {
+    width: min(70rem, 100% - 2.25rem);
+  }
+
+  .bar {
+    height: calc(1.375rem + var(--body) * var(--leading));
+    padding-top: 1.375rem;
+  }
+
+  /* As on p3rk5.com: the row of keys runs edge to edge and slides sideways when it is longer than the screen. */
+  .keys-in {
+    width: 100%;
+    padding-right: 1.125rem;
+    padding-left: 1.125rem;
+  }
+
+  .keys-gap {
+    display: none;
+  }
+
+  /* The footer is one line where it fits, as on p3rk5.com, its words 2.75rem under the page. Its links are 2.75rem
+     tall here, to be easy to press, so the row's own room is less by what they add. */
+  .foot {
+    padding-top: 2rem;
+    padding-bottom: 0.6875rem;
+  }
+
+  .foot > a[href^="mailto:"] {
+    flex-basis: auto;
+  }
+}
+
+/* Solid on a touch screen, with no blur, as on p3rk5.com: Safari on an iPhone takes the colour of its own bars from
+   the page, and keeps the old one when the theme changes under a bar that blurs. */
+@media (pointer: coarse) {
+  .keys {
+    background: var(--page);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
