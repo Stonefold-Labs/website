@@ -3029,25 +3029,24 @@ h3 {
   }
 }
 
-/* Which of a picture's two copies shows: the one for the reader's theme. Tide and Frost have no pictures of their
-   own yet, so Tide shows the pictures taken in the app's old Night theme and Frost the ones taken in its old light
-   Plain theme, until theirs are taken. */
+/* Which of a picture's two copies shows: the one taken in the reader's theme. With no theme picked, the device
+   decides: Tide on a dark one, Frost on a light one. */
 .win .card .shot {
   display: none;
 }
 
-:root[data-theme="tide"] .win .card .shot-night,
-:root[data-theme="frost"] .win .card .shot-plain-light,
-:root:not([data-theme]) .win .card .shot-plain-light {
+:root[data-theme="tide"] .win .card .shot-tide,
+:root[data-theme="frost"] .win .card .shot-frost,
+:root:not([data-theme]) .win .card .shot-frost {
   display: block;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .win .card .shot-plain-light {
+  :root:not([data-theme]) .win .card .shot-frost {
     display: none;
   }
 
-  :root:not([data-theme]) .win .card .shot-night {
+  :root:not([data-theme]) .win .card .shot-tide {
     display: block;
   }
 }

@@ -14,7 +14,7 @@ docs/              the published pages (GitHub Pages only publishes a folder wit
   how-it-works/      forwards to the guide's first chapter, How it works (2026-11-25)
   questions/         forwards to the guide's last chapter, Questions (2026-11-25)
   guide/             the guide: one short page, How it works and the questions people ask before they decide, with its search (since 2026-12-04; the app's own Help teaches each part). There is no features/ since 2026-11-21.
-  pictures/          pictures of the app: 9 Mac and 7 iPhone shots, each in 2 looks since 2026-12-18 (night, shown in Tide, and plain-light, shown in Frost: stand-ins until they are retaken in Tide and Frost)
+  pictures/          pictures of the app: 9 Mac and 7 iPhone shots, each in the site's 2 looks, tide and frost (since 2026-12-19)
   privacy/index.html https://stonefoldapp.com/privacy/
   support/index.html https://stonefoldapp.com/support/
   404.html           shown for any address that doesn't exist
@@ -80,6 +80,13 @@ The app's own tests write pictures of its screens, but on 2026-11-15 none was fi
 
 **Retaken 2026-12-08** (the owner: make them "full of info", "organized, and with lots of data"), the same way, from the app's commit a7c8c002 with a branch of debug and test files only (`claude/website-pictures-1208`). The made-up household now starts on January 1 with a year behind it: fourteen bills, six accounts, sixteen categories in four groups, two paydays a month and a year of spending made from a fixed seed; weekly events, holidays, birthdays and trips across the year; reminders in eight lists with eight due today; six trackers marked since January; and a dozen notes. The Mac's nine, in order: Charts, Expenses, the calendar's month, Home, Everyday Checking's register, Planner's Reminders with a reminder open, a note, Trackers, and the year. The iPhone's seven: Charts, Home, the calendar, Reminders, Comparison, Expenses, and Notes. The Mac's were taken at 3,200 by 2,000 and made 1,600 wide; the iPhone's on the Pro Max simulator and made 720 wide.
 
+**Retaken in Tide and Frost, live 2026-12-19** (the owner, 2026-12-18: the app keeps only those two themes, and its pictures are to be retaken in them; of the finished set, "Yes, use them"). The same 16 screens, each as `-tide` and `-frost`, 32 pictures from the app's commit b48512fc, three of them (the iPhone's calendar in Frost, the Mac's Expenses in both) from e7c2c1dc a day later, after two colour faults were fixed in the app. So those three show December 19 as today, or its figures, where the rest show the 18th. They replaced the stand-ins taken in the app's old Night and light Plain themes, which are in the git history. How the files are made, from the PNGs in `pictures-incoming/2026-12-18/`: `sips` matches each to sRGB, resizes it (Mac 1,600 wide and a `-1000` copy, iPhone 720 wide) and writes a JPEG at quality 82, then `scripts/strip-jpeg.py`:
+
+```bash
+sips -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" --resampleWidth 1600 -s format jpeg -s formatOptions 82 <picture.png> --out <picture.jpg>
+python3 -I scripts/strip-jpeg.py <picture.jpg> docs/pictures/<name>.jpg
+```
+
 ## The demo (allowed 2026-11-18, removed on the launch branch 2026-11-21)
 
 On 2026-11-18 the owner allowed a working copy of the Mac window on Home, "Try the window", built by `docs/demo.js` (a second pinned script, with its styles and a Privacy paragraph). On 2026-11-21 he asked for that section to go ("Lets also get rid of the "try the window" section"). On the launch branch the section, `demo.js`, its styles (the `.sfd` rules), its pin and rules in `scripts/check.py`, and the Privacy paragraph are removed; `git log` holds them if he ever wants them back. **Capitals (2026-11-21):** the owner's "Lowercase, rounded" look of 2026-11-18 is half undone at his word ("Lets go back to regular grammar and formatting for capitalization"). Headings and the kicker are set as written, with regular capitals, and the rounded display face stays. The drawn wordmark in the header and footer is still lowercase, because it is a drawing of the name, not text.
@@ -106,7 +113,7 @@ The owner asked for the site to match p3rk5.com, the maker's own site, so that r
 - p3rk5's logo, a stroke, then Stonefold's mark and name, at the head and the foot of every page.
 - Tide (dark) and Frost (light) are what the site wears until a reader picks a theme, and are first of the picker's ten.
 - Home is p3rk5.com's shape: glows and a grid of hex digits behind, the words on the left, the app in a window on the right with a small button for each picture. The buttons are links, so Home has no script but the theme picker.
-- Tide and Frost show Night's and Plain's pictures until their own are taken.
+- Tide and Frost showed Night's and Plain's pictures until their own went up on 2026-12-19.
 - Where the sections below say "nine themes", "Sage or Linen" as the device's start, the flip-through or the heading font, the above holds.
 
 **Later the same day, the terminal shape.** With p3rk5.com finished as one page that reads as a terminal, the owner asked for the site to be made more like it (`CLAUDE.md`, "The terminal shape"). In short: in Tide and Frost every word is in the device's code face; the head of every page is a prompt (p3rk5's logo, Stonefold's name, the page's word, a block cursor); a bar of small keys along the foot of the window holds the site's pages and, on Home, the theme picker; the footer is one small line; Home's pictures sit under a command line with no window round them; and the backdrop is a grid of dots. Nothing moves and no script was added. Where the list above says a window, hex digits or a stroke, this holds.
