@@ -64,8 +64,9 @@ PAGE_SCRIPTS = [THEME_JS, BACKDROP_JS]
 HEADLINE_JS = "/headline.js"
 HEADLINE_JS_SHA256 = "aba7c8ecd4df8cc2ab096c600c469ad05e70f21acbda4bbff6b632c7caee89b8"
 HOME_SCRIPTS = PAGE_SCRIPTS + [HEADLINE_JS]
-# The one animation in the stylesheet (the owner, the same message: "can you make the cursor thing after stonefold blink
-# like on p3rk5.com?"), word for word, with its stop for anyone who asks for less motion. Any other is refused.
+# The cursor's blink in the stylesheet (the owner, the same message: "can you make the cursor thing after stonefold blink
+# like on p3rk5.com?"), word for word, with its stop for anyone who asks for less motion. Any animation but this
+# and PULSE is refused.
 BLINK = """.cur {
   animation: blink 1.1s steps(1, end) infinite;
 }
@@ -77,6 +78,20 @@ BLINK = """.cur {
 
 @media (prefers-reduced-motion: reduce) {
   .cur { animation: none; }
+}"""
+# The pulse of the dot by the price (the owner, 2026-12-19: "can you make this green dot pulse like it does on
+# p3rk5.com?"), word for word, with its stop for anyone who asks for less motion.
+PULSE = """.counts .dot {
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--a2) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 0.5625rem transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counts .dot { animation: none; }
 }"""
 # The guide's search (the owner, 2026-11-21: "Yes, build search"): a second script and its data file, on the guide's
 # pages only. The script is pinned like theme.js, and may do no more than make a box, read the index and list links; the
@@ -517,7 +532,7 @@ def check_page(site, file):
 
 
 def check_css(file):
-    css = file.read_text(encoding="utf-8").replace(FONT_FACE, "", 1).replace(BLINK, "", 1)
+    css = file.read_text(encoding="utf-8").replace(FONT_FACE, "", 1).replace(BLINK, "", 1).replace(PULSE, "", 1)
     problems = []
     for pattern, why in [
         (r"@import", "no imports"),
@@ -525,7 +540,7 @@ def check_css(file):
         (r"url\(", "nothing is loaded from a stylesheet"),
         (r"https?:|//[a-z]", "no addresses in the stylesheet"),
         (r"expression\(|behavior:", "no scripted styles"),
-        (r"animation|transition|@keyframes", "no motion but the cursor's blink, as BLINK has it"),
+        (r"animation|transition|@keyframes", "no motion but the cursor's blink and the dot's pulse, as BLINK and PULSE have them"),
     ]:
         if re.search(pattern, re.sub(r"/\*.*?\*/", "", css, flags=re.S), re.IGNORECASE):
             problems.append(why)
@@ -964,6 +979,9 @@ def self_test():
                           ("a css url", "body { background: url(https://example.com/x.png) }"),
                           ("another animation beside the blink", BLINK + "\n.dot { animation: blink 1s infinite }"),
                           ("a faster blink", BLINK.replace("1.1s", "0.2s")),
+                          ("a faster pulse", PULSE.replace("2.4s", "0.2s")),
+                          ("a pulse that ignores less motion", PULSE.split("\n\n@media")[0]),
+                          ("another animation beside the pulse", PULSE + "\n.mark { animation: pulse 1s infinite }"),
                           ("a transition", "a { transition: color 1s }")]:
             (site / "styles.css").write_text(css)
             if not check_site(site):
@@ -984,9 +1002,9 @@ def self_test():
             missed.append("a changed theme.js")
         (site / "theme.js").write_bytes(theme)
 
-        (site / "styles.css").write_text(BLINK + "\nbody { margin: 0 }\n")
+        (site / "styles.css").write_text(BLINK + "\n" + PULSE + "\nbody { margin: 0 }\n")
         if check_site(site):
-            print("self-test: the cursor's blink was refused:", check_site(site))
+            print("self-test: the cursor's blink or the dot's pulse was refused:", check_site(site))
             return 1
         (site / "styles.css").write_text("body { margin: 0 }\n")
 

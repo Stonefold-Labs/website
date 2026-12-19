@@ -2437,8 +2437,8 @@ h4 .wm {
    window. What stays Stonefold's: the mark, the drawn name, the sheep, the words, the pictures of the app, and
    every theme (each wears this shape in its own colours and its own face).
 
-   Three things move, as on p3rk5.com: the cursor blinks, the headline's "private" unscrambles (headline.js), and the
-   dots answer the pointer (backdrop.js). The dot by the price stands still, and every key is a plain link. ===== */
+   Four things move, as on p3rk5.com: the cursor blinks, the dot by the price pulses, the headline's "private"
+   unscrambles (headline.js), and the dots answer the pointer (backdrop.js). Every key is a plain link. ===== */
 
 /* The look's own roles, worked from each theme's colours, so every theme can wear the shape ... */
 :root {
@@ -2703,8 +2703,8 @@ h3 {
   background: var(--a2);
 }
 
-/* The cursor blinks at p3rk5.com's pace, and stands still for anyone whose device asks for less motion. This block is
-   the one animation scripts/check.py allows, word for word. */
+/* The cursor blinks at p3rk5.com's pace, and stands still for anyone whose device asks for less motion. This block and
+   the dot's pulse are the two animations scripts/check.py allows, word for word. */
 .cur {
   animation: blink 1.1s steps(1, end) infinite;
 }
@@ -2809,6 +2809,21 @@ h3 {
   background: var(--a2);
   border-radius: 50%;
   box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--a2) 22%, transparent);
+}
+
+/* The dot pulses as p3rk5.com's does: a ring leaves it, grows and fades. For anyone whose device asks for less motion it
+   keeps the still ring above. scripts/check.py allows this block word for word. */
+.counts .dot {
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--a2) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 0.5625rem transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counts .dot { animation: none; }
 }
 
 /* A key: a small outlined button, as p3rk5.com's. The Guide button on Home is a larger one, with the sheep. */

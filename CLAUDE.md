@@ -116,7 +116,7 @@ The owner, the same evening: "can you add the background affect like on p3rk5.co
 - **About a quarter of that since 2026-12-19, on both sites at once** (the owner: "can you turn down the background affect on p3rk5.com and stonefoldapp.com some more?", then, shown versions with a part taken out, "I want the same affects, wave and trail but much more faint/less distracting"). Every part is still there (waves, rubbed path, glow, dots lighting and parting); each is fainter, and the waves and the path are gone sooner. Measured over the same pointer path: the change on the page is about a quarter of what it was, in Tide and in Frost. The numbers are still p3rk5.com's, number for number. Don't make it stronger unless the owner asks.
 - **`scripts/check.py` holds it to that:** it pins the file (`BACKDROP_JS_SHA256`: change it only on purpose, read the diff, re-pin), requires it on every page after the theme script, and refuses it any call that could reach out, keep a word, run code, hand its drawing on, or make anything but a canvas. A `<canvas>` written in a page is still refused, and the stylesheet still may not move anything: the motion is this script's alone.
 - **The Privacy page says so** (drafted by Sonnet from the facts above, checked): "Our other two scripts run only in your browser, keep nothing and send nothing to us or anyone else. One searches the guide, questions included. The other draws the faint dots behind every page and moves them near your pointer or finger. It does not record where your pointer is." Its example of the word a browser remembers is now “frost”.
-- **Still not here:** p3rk5.com's typed commands, its pulsing dot, and its lines "No cookies. No tracking." and "In development". Each is the owner's to ask for. (The blinking cursor and the unscrambling word came the same night, below.)
+- **Still not here:** p3rk5.com's typed commands, and its lines "No cookies. No tracking." and "In development". Each is the owner's to ask for. (The blinking cursor and the unscrambling word came the same night, and the pulsing dot the next day, below.)
 - **To bring a theme back:** its colours in `styles.css`, its button on Home, its word in `LOOKS` and in `theme.js`, and its pictures.
 
 ## "private" unscrambles and the cursor blinks, 2026-12-18 (night)
@@ -124,7 +124,7 @@ The owner: "can you make the "private" do the same animation as the "minds it ow
 - **The word: `docs/headline.js`, on Home only**, after `backdrop.js`. Timing and characters are p3rk5.com's: 1.1 seconds when the page opens, 0.6 when the pointer passes over it. One difference, on purpose: p3rk5.com changes the word itself, and here the word stays where it is, unseen, with the characters drawn over it by the stylesheet (`.hl.busy::after`, from `data-shown`). So the headline can't rewrap while it runs, and a screen reader always has the real word. If the headline's words change, it works on whatever is in `h1 .hl`.
 - **The cursor: CSS, on every page**, 1.1 seconds, half on and half off.
 - **Both stand still** for anyone whose device asks for less motion; the word also in a forced-colours mode.
-- **`scripts/check.py`** pins the script (`HEADLINE_JS_SHA256`), wants it on Home and nowhere else, and refuses it any call that reaches out, keeps a word, makes an element or changes the page's words. The stylesheet may hold one animation, the cursor's, word for word as `BLINK` has it; any other is refused.
+- **`scripts/check.py`** pins the script (`HEADLINE_JS_SHA256`), wants it on Home and nowhere else, and refuses it any call that reaches out, keeps a word, makes an element or changes the page's words. The stylesheet may hold the cursor's animation, word for word as `BLINK` has it, and since 2026-12-19 the dot's, as `PULSE` has it; any other is refused.
 - **The Privacy page** now counts four scripts: "Our other three scripts run only in your browser, ..." and "One shuffles the letters of a word in the home page’s headline."
 
 ## The app's own Tide and Frost pictures, 2026-12-19
@@ -143,3 +143,9 @@ The owner, with a picture of the site's head on his iPhone: "Stonefold app logo 
 - **`scripts/draw-logo-pictures.py`** draws all of them and cleans them. Run it again only when the mark, its colours or the link picture change.
 - **`scripts/check.py`** now lets an `.svg` file take a colour from inside itself (`url(#name)`) and still refuses one from anywhere else; two new self-tests hold it.
 - `docs/brand/` is the supplied artwork and is unchanged; no page shows it.
+
+## The dot by the price pulses, 2026-12-19
+The owner: "can you make this green dot pulse like it does on p3rk5.com?" Where a line above says the dot stands still, this holds.
+- **CSS, on Home only** (the one page with the dot), at p3rk5.com's own pace and size: every 2.4 seconds a ring leaves the dot, grows to 9 pixels and fades, in the theme's second colour.
+- **It stands still, with the ring it had before,** for anyone whose device asks for less motion.
+- **`scripts/check.py`** allows it word for word as `PULSE` has it.
