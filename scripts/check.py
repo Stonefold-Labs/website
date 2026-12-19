@@ -56,7 +56,7 @@ THEME_JS_SHA256 = "07e4ce5e2b455286b4e1cc2f4c19a7c5adcfd373401536201f01106cc8c57
 # a script on every page that makes one canvas and draws on it, the dots stirred by the reader's pointer as on
 # p3rk5.com. It is pinned like theme.js, and may reach no network, keep nothing, and make nothing but a canvas.
 BACKDROP_JS = "/backdrop.js"
-BACKDROP_JS_SHA256 = "531d3ba3d0da8b5b717794131d87a26ef34457a54fd7ec5cdbb739c69d25f83c"
+BACKDROP_JS_SHA256 = "e20b0500b11349d3837e36cb94f5c077dedb59c6586f5e5e1c200af1c2cc3f0a"
 PAGE_SCRIPTS = [THEME_JS, BACKDROP_JS]
 # The word that unscrambles in Home's headline (the owner, 2026-12-18: "can you make the "private" do the same animation
 # as the "minds it own business" on p3rk5.com?"): a script on Home only. It is pinned like theme.js, and may reach no
