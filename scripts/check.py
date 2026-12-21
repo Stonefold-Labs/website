@@ -40,7 +40,7 @@ CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; 
 # exact contents are pinned here like theme.js's: rebuild it, look at it, then put its SHA-256 here
 # (shasum -a 256 docs/fonts/stonefold-display.woff2). The CSP's font-src 'self' is the one loosening, for this file.
 FONT_FILE = "fonts/stonefold-display.woff2"
-FONT_SHA256 = "c23c0c02ac7fe548bbf9bb12e2c2f8146e81c8b8bf56e2eb8f4c03e3555bedd8"
+FONT_SHA256 = "0ef56dda3ff383098785cfd11e1c1853f3771baaacc1df472fcea3c9cb08dfdb"
 FONT_FACE = """@font-face {
   font-family: "Stonefold Display";
   src: url("/fonts/stonefold-display.woff2") format("woff2");
