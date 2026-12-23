@@ -1,14 +1,14 @@
-/* The theme picker. One of the site's four small scripts; it reaches no network.
+/* The theme key. One of the site's small scripts; it reaches no network.
 
-   The page can wear any of the site's eight themes. This script sets one word on the page, such as "sage" or "linen",
-   and keeps that word in this browser, and only after a theme has been picked. Until then the page follows the
-   device: Sage when the device is dark, Linen when it is light. It asks no server for anything and sends nothing
-   anywhere. */
+   The page wears one of the site's two themes, Tide (dark) or Frost (light). This script sets one word on the page,
+   "tide" or "frost", and keeps that word in this browser, and only after the theme key has been pressed. Until then
+   the page follows the device: Tide when the device is dark, Frost when it is light. It asks no server for anything
+   and sends nothing anywhere. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  var themes = ["sage", "linen", "night", "paper", "dusk", "clay", "editor", "plain"];
+  var themes = ["tide", "frost"];
   var prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 
   function known(word) {
@@ -21,18 +21,19 @@
   } catch (unavailable) {
     saved = null;
   }
-  /* The earlier light and dark switch kept "light" or "dark". They become the two themes they were. */
+  /* The earlier light and dark switch kept "light" or "dark". They become the two themes. A word for a theme the
+     site no longer has is passed over, and the page follows the device again. */
   if (saved === "light") {
-    saved = "linen";
+    saved = "frost";
   } else if (saved === "dark") {
-    saved = "sage";
+    saved = "tide";
   }
   if (!known(saved)) {
     saved = null;
   }
 
   function current() {
-    return saved || (prefersDark.matches ? "sage" : "linen");
+    return saved || (prefersDark.matches ? "tide" : "frost");
   }
 
   function apply() {
@@ -42,67 +43,28 @@
   apply();
 
   document.addEventListener("DOMContentLoaded", function () {
-    var toggle = document.getElementById("theme-toggle");
-    var menu = document.getElementById("theme-menu");
-    if (!toggle || !menu) {
+    var key = document.getElementById("theme-toggle");
+    if (!key) {
       return;
     }
-    var name = toggle.querySelector(".theme-name");
-    var options = menu.querySelectorAll("[data-look]");
 
+    /* The key reads "theme", as p3rk5.com's does. Its spoken name says which theme a press brings. */
     function show() {
-      var now = current();
-      for (var i = 0; i < options.length; i += 1) {
-        var look = options[i].getAttribute("data-look");
-        options[i].setAttribute("aria-pressed", look === now ? "true" : "false");
-        if (look === now && name) {
-          name.textContent = options[i].querySelector("strong").textContent;
-        }
-      }
+      key.setAttribute("aria-label", current() === "tide" ? "Switch theme to Frost" : "Switch theme to Tide");
     }
 
-    function open(yes) {
-      menu.hidden = !yes;
-      toggle.setAttribute("aria-expanded", yes ? "true" : "false");
-    }
-
-    toggle.hidden = false;
+    key.hidden = false;
     show();
 
-    toggle.addEventListener("click", function () {
-      open(menu.hidden);
-    });
-
-    for (var i = 0; i < options.length; i += 1) {
-      options[i].addEventListener("click", function (event) {
-        var look = event.currentTarget.getAttribute("data-look");
-        if (!known(look)) {
-          return;
-        }
-        saved = look;
-        apply();
-        try {
-          window.localStorage.setItem("theme", look);
-        } catch (unavailable) {
-          /* Private windows may refuse. The theme still changes for this page. */
-        }
-        show();
-        open(false);
-        toggle.focus();
-      });
-    }
-
-    document.addEventListener("click", function (event) {
-      if (!menu.hidden && !menu.contains(event.target) && !toggle.contains(event.target)) {
-        open(false);
+    key.addEventListener("click", function () {
+      saved = current() === "tide" ? "frost" : "tide";
+      apply();
+      try {
+        window.localStorage.setItem("theme", saved);
+      } catch (unavailable) {
+        /* Private windows may refuse. The theme still changes for this page. */
       }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !menu.hidden) {
-        open(false);
-        toggle.focus();
-      }
+      show();
     });
 
     if (prefersDark.addEventListener) {

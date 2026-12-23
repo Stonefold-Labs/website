@@ -438,7 +438,7 @@ def build(out_ttf, out_woff2=None):
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=800, descent=-250)
-    fb.setupNameTable({"familyName": "Stonefold Display", "styleName": "Regular", "copyright": "Stonefold Labs LLC",
+    fb.setupNameTable({"familyName": "Stonefold Display", "styleName": "Regular", "copyright": "Stonefold",
                        "uniqueFontIdentifier": "Stonefold Display 1.0", "version": "Version 1.000"})
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=900, usWinDescent=300,
                 sxHeight=500, sCapHeight=700, fsType=0, achVendID="STFD")

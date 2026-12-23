@@ -5,7 +5,7 @@
     python3 -I scripts/check.py --self-test  prove each rule can fail
 
 It fails if a page could track a reader, load anything from another site, run any
-script but the theme picker (docs/theme.js, pinned below) and, on the guide's pages only, its search (pinned
+script but the theme key's (docs/theme.js, pinned below) and, on the guide's pages only, its search (pinned
 below), or say
 something the house rules (../Stonefold/HOUSE-RULES.md §4) don't allow yet.
 """
@@ -22,8 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "docs"
 
 # Since 2026-12-02 (house rules decision 73) the app is sold under the owner's own name, not the company's,
-# and the owner chose to name only himself, once, on the privacy page: the footer says "© 2026 Stonefold" and
-# the privacy page's last line names him as the one who runs the website. No page names the company ("Stonefold Labs") or an LLC; the mail address
+# and the owner chose to name only himself, once, on the privacy page: the footer says "© 2026 p3rk5" (the name he
+# publishes under, a link to p3rk5.com; it said "© 2026 Stonefold" until 2026-12-18) and
+# the privacy page's last line names p3rk5 as the one who runs the website (his own name left out since 2026-12-21). No page names the company ("Stonefold Labs") or an LLC; the mail address
 # support@stonefoldlabs.com still works but is not shown: since 2026-12-08 the site's address is support@stonefoldapp.com.
 NO_COMPANY_NAME = r"\bStonefold Labs\b|\bL\.?L\.?C\b"
 
@@ -39,33 +40,71 @@ CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; 
 # exact contents are pinned here like theme.js's: rebuild it, look at it, then put its SHA-256 here
 # (shasum -a 256 docs/fonts/stonefold-display.woff2). The CSP's font-src 'self' is the one loosening, for this file.
 FONT_FILE = "fonts/stonefold-display.woff2"
-FONT_SHA256 = "c23c0c02ac7fe548bbf9bb12e2c2f8146e81c8b8bf56e2eb8f4c03e3555bedd8"
+FONT_SHA256 = "0ef56dda3ff383098785cfd11e1c1853f3771baaacc1df472fcea3c9cb08dfdb"
 FONT_FACE = """@font-face {
   font-family: "Stonefold Display";
   src: url("/fonts/stonefold-display.woff2") format("woff2");
   font-display: swap;
 }"""
 
-# The site's one script: the theme picker (the owner, 2026-11-12 for the light and dark switch; 2026-11-18 for
+# The site's first script: the theme key's, once the theme picker's (the owner, 2026-11-12 for the light and dark switch; 2026-11-18 for
 # every theme the app has). Its exact contents are pinned here, so a change to it is always a decision:
 # read the new file, then put its SHA-256 here (shasum -a 256 docs/theme.js).
 THEME_JS = "/theme.js"
-THEME_JS_SHA256 = "cb99f63395369b8cd611cf98a8131bb53e0537e06b9c863ddedda4b10019ebc4"
+THEME_JS_SHA256 = "a9fc64a2a6b3bb51d5ec3db848c803f3453bf44ee06c66ce57a6358904bbaed5"
+# The moving dots behind every page (the owner, 2026-12-18: "can you add the background affect like on p3rk5.com?"):
+# a script on every page that makes one canvas and draws on it, the dots stirred by the reader's pointer as on
+# p3rk5.com. It is pinned like theme.js, and may reach no network, keep nothing, and make nothing but a canvas.
+BACKDROP_JS = "/backdrop.js"
+BACKDROP_JS_SHA256 = "e20b0500b11349d3837e36cb94f5c077dedb59c6586f5e5e1c200af1c2cc3f0a"
+PAGE_SCRIPTS = [THEME_JS, BACKDROP_JS]
+# The word that unscrambles in Home's headline (the owner, 2026-12-18: "can you make the "private" do the same animation
+# as the "minds it own business" on p3rk5.com?"): a script on Home only. It is pinned like theme.js, and may reach no
+# network, keep nothing, make nothing, and set nothing on the page but the characters being shown.
+HEADLINE_JS = "/headline.js"
+HEADLINE_JS_SHA256 = "aba7c8ecd4df8cc2ab096c600c469ad05e70f21acbda4bbff6b632c7caee89b8"
+HOME_SCRIPTS = PAGE_SCRIPTS + [HEADLINE_JS]
+# The cursor's blink in the stylesheet (the owner, the same message: "can you make the cursor thing after stonefold blink
+# like on p3rk5.com?"), word for word, with its stop for anyone who asks for less motion. Any animation but this
+# and PULSE is refused.
+BLINK = """.cur {
+  animation: blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cur { animation: none; }
+}"""
+# The pulse of the dot by the price (the owner, 2026-12-19: "can you make this green dot pulse like it does on
+# p3rk5.com?"), word for word, with its stop for anyone who asks for less motion.
+PULSE = """.counts .dot {
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--a2) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 0.5625rem transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counts .dot { animation: none; }
+}"""
 # The guide's search (the owner, 2026-11-21: "Yes, build search"): a second script and its data file, on the guide's
 # pages only. The script is pinned like theme.js, and may do no more than make a box, read the index and list links; the
 # index is checked against the pages it holds, word for word, so it can never say what a page doesn't.
 SEARCH_JS = "/guide/search.js"
 SEARCH_INDEX_JS = "/guide/search-index.js"
 SEARCH_JS_SHA256 = "0511aeac8705c93e50d78b298f78d2af5bf79996b8454b30ddcfdcdbecb4074e"
-GUIDE_SCRIPTS = [THEME_JS, SEARCH_INDEX_JS, SEARCH_JS]
+GUIDE_SCRIPTS = PAGE_SCRIPTS + [SEARCH_INDEX_JS, SEARCH_JS]
 # The Questions page had a search of its own (2026-11-22) until the owner had Questions and How it works folded into the
 # guide (2026-11-25: "Can we combine questions into guide ..."); the guide's one search now finds them too.
-# Home's flip-through of pictures of the app (the owner, 2026-11-22: "Tilting, like iTunes"): a fourth script, on Home only,
-# pinned like the others. It turns and dims the pictures as they scroll and carries them round so the row never ends
-# (its two arrow buttons went on 2026-11-25, the owner: "remove arrows"; it may still make no other element); it reaches
-# no network and keeps nothing. Its motion is the pictures following the reader's own scrolling, and it lies flat with
-# "reduce motion" on.
-FLIP_JS = "/flip.js"
+# Home had a fourth script, flip.js, the tilting row of pictures (the owner, 2026-11-22: "Tilting, like iTunes"). It went
+# on 2026-12-18 with the p3rk5 look (the owner: "build option 3"): the pictures now stand in one window, and its small
+# buttons are plain links to each picture's own place on the page, so Home loads the theme picker and nothing else.
 # Pages that became sections of Home on 2026-11-25; their old addresses forward to /#<name>.
 OLD_PAGES = {("how-it-works",), ("why",), ("price",), ("about",), ("questions",)}
 # Old pages whose words became chapters of the guide (the owner, 2026-11-25: "Can we combine questions into guide and can
@@ -74,14 +113,14 @@ MOVED_TO_GUIDE = {"how-it-works", "questions"}
 # An old page whose section has since left Home too (About, the owner, 2026-11-25: "get rid of this"): its address
 # leads to the top of Home.
 GONE_SECTIONS = {"about", "why"}  # Why Stonefold went too, the same day ("remove this section")
-FLIP_JS_SHA256 = "cfd3697706d2c31bf6d7a0485ac4c8dc12531a632f612736114e503c6ced2f29"
-HOME_SCRIPTS = [THEME_JS, FLIP_JS]
-ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS) | set(HOME_SCRIPTS)
-# The app's eight themes (LookThemes.swift, 2026-11-18) and Editor (the owner, 2026-11-21, asked for it in place of the terminal themes), in the order the picker lists them. The picker is one button
-# that opens a menu with one button for each; no other button is allowed.
-# (The launch branch of 2026-11-21 has no demo: the owner asked for the "Try the window" section to go, so the
-# second script, docs/demo.js, is gone from the branch and the theme picker is the site's one script again.)
-LOOKS = ["sage", "linen", "night", "paper", "dusk", "clay", "editor", "plain"]
+ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS + HOME_SCRIPTS)
+# The theme key (the owner, 2026-12-19, to the plan that matched this site's frame to p3rk5.com's: "Build website
+# preview"). The site has two themes, Tide and Frost, since 2026-12-18 ("we are just going to have tide and frost as
+# themes from here on out"), so the picker, one button that opened a menu with a button for each theme, on Home only
+# since 2026-11-22, became one plain key that changes one theme for the other, as p3rk5.com's "theme" key does. It is
+# the last key of the bar on every page a person reads, and the only button a page may hold. An old address that only
+# sends a reader on has no key.
+THEME_KEY = "theme-toggle"
 SUPPORT = "mailto:support@stonefoldapp.com"
 
 # Every link that leaves the site is listed here, so a new one is a decision.
@@ -92,6 +131,8 @@ OUTSIDE_LINKS = {
     "https://support.apple.com/en-us/102651",
     "https://support.apple.com/en-us/118223",
     "https://reportaproblem.apple.com/",
+    # Every footer's "© 2026 p3rk5" links to the page listing the owner's projects (2026-12-18).
+    "https://p3rk5.com",
     # Release day: the one App Store link, Home's hero button only (LAUNCH-BRANCH.md, step 2).
     "https://apps.apple.com/app/id6840405495",
 }
@@ -158,8 +199,6 @@ class Page(HTMLParser):
         self.canonical = None
         self.canonicals = 0
         self.buttons = 0
-        self.looks = []
-        self.menu_hidden = None
         self._in_script = False
         self.ids = set()
         self.headings = []
@@ -231,20 +270,16 @@ class Page(HTMLParser):
             self.scripts += 1
             self.script_srcs.append(a.get("src"))
             if attrs != [("src", a.get("src"))] or a.get("src") not in ALLOWED_SCRIPTS:
-                self.problems.append(f"<script>: the only scripts are <script src=\"{THEME_JS}\"></script> and, on the guide's pages, its search")
-        elif tag == "div" and a.get("id") == "theme-menu":
-            self.menu_hidden = "hidden" in a
+                self.problems.append(f"<script>: the only scripts are <script src=\"{THEME_JS}\"></script>, <script src=\"{BACKDROP_JS}\"></script>, on Home <script src=\"{HEADLINE_JS}\"></script> and, on the guide's pages, its search")
         elif tag == "button":
             self.buttons += 1
-            if a.get("id") == "theme-toggle":
-                if a.get("type") != "button" or not a.get("aria-label") or a.get("aria-controls") != "theme-menu":
-                    self.problems.append("<button id=theme-toggle> needs type=button, an aria-label and aria-controls=theme-menu")
-                if "hidden" not in a:
-                    self.problems.append("the picker must start hidden, so it is never a dead button without the script")
-            elif a.get("data-look") in LOOKS and a.get("type") == "button":
-                self.looks.append(a["data-look"])
+            if a.get("id") != THEME_KEY:
+                self.problems.append(f"<button>: the only button is the theme key, <button id={THEME_KEY}>")
             else:
-                self.problems.append("<button>: the only buttons are the theme picker and one for each of the app's themes")
+                if a.get("type") != "button" or not a.get("aria-label"):
+                    self.problems.append(f"<button id={THEME_KEY}> needs type=button and an aria-label")
+                if "hidden" not in a:
+                    self.problems.append("the theme key must start hidden, so it is never a dead button without the script")
         elif tag in ("img", "source"):
             # The company's mark, from this site only. One file per picture: no lists, no sizes.
             file = a.get("src" if tag == "img" else "srcset") or ""
@@ -322,8 +357,8 @@ def check_words(text, a_page=True):
     found = a_page and re.search(NO_COMPANY_NAME, flat, re.IGNORECASE)
     if found:
         problems.append(f"says {found.group(0)!r}: the site names no company (decision 73)")
-    if a_page and "© 2026 Stonefold" not in flat:
-        problems.append("the page doesn't carry the footer's '© 2026 Stonefold'")
+    if a_page and "© 2026 p3rk5" not in flat:
+        problems.append("the page doesn't carry the footer's '© 2026 p3rk5'")
     return problems
 
 
@@ -403,16 +438,16 @@ def check_page(site, file):
     # day, so its address sends to Home itself (GONE_SECTIONS).
     old_page = len(parts) == 2 and parts[:1] in OLD_PAGES
     in_guide = parts[:1] == ("guide",) and not stub
-    # The theme picker is on Home only (the owner, 2026-11-22: "lets only have the theme selector on the home page"). Every
-    # page still loads theme.js, so the theme picked there is worn everywhere.
+    # The theme key is on every page a person reads, once (THEME_KEY above). A page that only sends a reader on has none.
+    # Every page loads theme.js, so the theme chosen on one is worn on all.
     on_home = parts == ("index.html",)
-    expected = GUIDE_SCRIPTS if in_guide else [THEME_JS]
-    if page.script_srcs != expected and not (on_home and page.script_srcs == HOME_SCRIPTS):
-        problems.append(f"scripts {page.script_srcs}; a page loads the theme script, and the guide's page its search as well")
-    if on_home and (page.buttons != 1 + len(LOOKS) or page.looks != LOOKS):
-        problems.append(f"{page.buttons} buttons; Home has the theme picker, once, with one button for each of {', '.join(LOOKS)}")
-    if not on_home and (page.buttons or page.looks):
-        problems.append("only Home has the theme picker")
+    expected = GUIDE_SCRIPTS if in_guide else HOME_SCRIPTS if on_home else PAGE_SCRIPTS
+    if page.script_srcs != expected:
+        problems.append(f"scripts {page.script_srcs}; a page loads the theme script and the backdrop, in that order, then Home the headline's script and the guide's page its search")
+    if (stub or old_page) and page.buttons:
+        problems.append("an old address that only sends a reader on has no theme key")
+    if not (stub or old_page) and page.buttons != 1:
+        problems.append(f"{page.buttons} buttons; a page has the theme key, once, and no other button")
     if in_guide != ("guide-search" in page.ids):
         problems.append("the guide's page, and only it, holds the search box's place (id guide-search)")
     if stub:
@@ -450,10 +485,6 @@ def check_page(site, file):
             problems.append(f"no <link rel=canonical href=\"{ADDRESS + own_path(parts)}\">: every page names its own address")
     if page.canonicals > 1:
         problems.append("more than one canonical link")
-    if on_home and page.menu_hidden is not True:
-        problems.append("Home's theme menu must exist and start hidden")
-    if not on_home and page.menu_hidden is not None:
-        problems.append("only Home has the theme menu")
     if page.h1 != 1:
         problems.append(f"{page.h1} <h1> headings; a page has exactly one")
     for before, after in zip(page.headings, page.headings[1:]):
@@ -491,7 +522,7 @@ def check_page(site, file):
 
 
 def check_css(file):
-    css = file.read_text(encoding="utf-8").replace(FONT_FACE, "", 1)
+    css = file.read_text(encoding="utf-8").replace(FONT_FACE, "", 1).replace(BLINK, "", 1).replace(PULSE, "", 1)
     problems = []
     for pattern, why in [
         (r"@import", "no imports"),
@@ -499,7 +530,7 @@ def check_css(file):
         (r"url\(", "nothing is loaded from a stylesheet"),
         (r"https?:|//[a-z]", "no addresses in the stylesheet"),
         (r"expression\(|behavior:", "no scripted styles"),
-        (r"animation|transition", "no motion"),
+        (r"animation|transition|@keyframes", "no motion but the cursor's blink and the dot's pulse, as BLINK and PULSE have them"),
     ]:
         if re.search(pattern, re.sub(r"/\*.*?\*/", "", css, flags=re.S), re.IGNORECASE):
             problems.append(why)
@@ -512,10 +543,12 @@ def check_js(site, file):
         return check_search_js(file)
     if name == SEARCH_INDEX_JS:
         return check_search_index(site, file)
-    if name == FLIP_JS:
-        return check_flip_js(file)
+    if name == BACKDROP_JS:
+        return check_backdrop_js(file)
+    if name == HEADLINE_JS:
+        return check_headline_js(file)
     if name != THEME_JS:
-        return ["the only scripts are the theme picker, the guide's search and its index, and Home's flip-through"]
+        return ["the only scripts are the theme key's, the backdrop, the headline's, the guide's search and its index"]
     js = file.read_bytes()
     problems = []
     if hashlib.sha256(js).hexdigest() != THEME_JS_SHA256:
@@ -532,23 +565,41 @@ def check_js(site, file):
     return problems
 
 
-def check_flip_js(file):
+def check_backdrop_js(file):
     js = file.read_bytes()
     problems = []
-    if hashlib.sha256(js).hexdigest() != FLIP_JS_SHA256:
+    if hashlib.sha256(js).hexdigest() != BACKDROP_JS_SHA256:
         problems.append("it changed. Read it, and if it is right, put its new SHA-256 in scripts/check.py")
     for pattern, why in [
-        (rb"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\.src\b|\.href\b|location|navigator|import|https?:", "it may not reach the network"),
+        (rb"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\.src\b|\.href\b|location|navigator|import|https?:|toDataURL|toBlob", "it may not reach the network or hand its drawing on"),
         (rb"cookie|localStorage|sessionStorage|indexedDB|caches", "it may keep nothing"),
         (rb"eval|Function\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write|setTimeout|setInterval", "it may not make or run code"),
     ]:
         if re.search(pattern, js):
             problems.append(why)
     made = re.findall(rb"createElement\(([^)]*)\)", js)
-    if any(m != b'"button"' for m in made):
-        problems.append("it may make only its arrow buttons")
-    if set(re.findall(rb"setAttribute\(\s*\"([^\"]*)\"", js)) - {b"aria-label"}:
-        problems.append("it may set only its arrows' labels")
+    if any(m != b'"canvas"' for m in made):
+        problems.append("it may make only a canvas")
+    if set(re.findall(rb"setAttribute\(\s*\"([^\"]*)\"", js)) - {b"aria-hidden"}:
+        problems.append("it may set only aria-hidden, on its canvas")
+    return problems
+
+
+def check_headline_js(file):
+    js = file.read_bytes()
+    problems = []
+    if hashlib.sha256(js).hexdigest() != HEADLINE_JS_SHA256:
+        problems.append("it changed. Read it, and if it is right, put its new SHA-256 in scripts/check.py")
+    for pattern, why in [
+        (rb"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\.src\b|\.href\b|location|navigator|import|https?:", "it may not reach the network"),
+        (rb"cookie|localStorage|sessionStorage|indexedDB|caches", "it may keep nothing"),
+        (rb"eval|Function\(|innerHTML|outerHTML|insertAdjacentHTML|createElement|document\.write|setTimeout|setInterval", "it may not make anything or run code"),
+        (rb"(textContent|innerText|nodeValue)\s*=[^=]", "it may not change the page's words"),
+    ]:
+        if re.search(pattern, js):
+            problems.append(why)
+    if set(re.findall(rb"setAttribute\(\s*\"([^\"]*)\"", js)) - {b"data-shown"}:
+        problems.append("it may set only data-shown, the characters being shown")
     return problems
 
 
@@ -713,7 +764,7 @@ def check_ico(file):
 def check_svg(file):
     svg = file.read_text(encoding="utf-8")
     problems = []
-    if re.search(r"<script|<foreignObject|<image|<use|href=|\son\w+=|<style|<text|font|url\(", svg, re.IGNORECASE):
+    if re.search(r"<script|<foreignObject|<image|<use|href=|\son\w+=|<style|<text|font|url\((?!#[a-z]+\))", svg, re.IGNORECASE):
         problems.append("the picture may hold only shapes (no scripts, links, styles, or words set in a font)")
     problems += check_words(re.sub(r"<[^>]+>", " ", svg), a_page=False)
     return problems
@@ -797,16 +848,18 @@ GOOD_PAGE = """<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="referrer" content="no-referrer">
 <title>T</title><meta name="description" content="D">
-<link rel="canonical" href="https://stonefoldapp.com/"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script>{head}</head>
-<body><header><nav><a href="/">Home</a></nav><button type="button" id="theme-toggle" aria-label="Choose a theme" aria-controls="theme-menu" hidden></button><div id="theme-menu" hidden>{looks}</div></header>
-<main><h1>One</h1>{body}</main><footer>© 2026 Stonefold</footer></body></html>
+<link rel="canonical" href="https://stonefoldapp.com/"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script><script src="/backdrop.js"></script><script src="/headline.js"></script>{head}</head>
+<body><header><nav><a href="/">Home</a></nav><button type="button" id="theme-toggle" aria-label="Switch theme" hidden></button></header>
+<main><h1>One</h1>{body}</main><footer>© 2026 p3rk5</footer></body></html>
 """
 
 SEARCH_TAGS = '<script src="/guide/search-index.js"></script><script src="/guide/search.js"></script>'
 # A guide page for the self-test: the same page, with the guide's tree and article, and its search after the content.
 GUIDE_PAGE = (GOOD_PAGE.replace("<main><h1>One</h1>{body}</main>", "<main>{body}</main>").replace("</body>", "{scripts}</body>")
-              .replace('<link rel="canonical" href="https://stonefoldapp.com/">', "{canon}")
-              .replace('<button type="button" id="theme-toggle" aria-label="Choose a theme" aria-controls="theme-menu" hidden></button><div id="theme-menu" hidden>{looks}</div>', ""))
+              .replace('<script src="/headline.js"></script>', "")
+              .replace('<link rel="canonical" href="https://stonefoldapp.com/">', "{canon}"))
+# The theme key as GOOD_PAGE writes it: a page that only sends a reader on is made without it.
+KEY_TAG = '<button type="button" id="theme-toggle" aria-label="Switch theme" hidden></button>'
 GUIDE_HOME = ('<div class="wrap guide"><nav class="tree tree-d" aria-label="Guide"><a href="/guide/#a-b">B</a></nav>'
               '<article class="article"><div class="gsearch" id="guide-search" hidden></div><h1>Guide</h1>'
               '<h2 class="sec" id="a">A</h2>'
@@ -815,15 +868,13 @@ GUIDE_STUB = '<h1>B</h1><p>This page moved. It is now <a href="/guide/#a-b">A: B
 STUB_HEAD = '<meta http-equiv="refresh" content="0; url=/guide/#a-b">'
 GUIDE_CANON = '<link rel="canonical" href="https://stonefoldapp.com/guide/">'
 
-LOOK_BUTTONS = "".join(f'<button type="button" data-look="{name}"></button>' for name in LOOKS)
-
 BAD = [
     ("a script", "body", "<script>1</script>"),
     ("a second copy of the switch's script", "body", '<script src="/theme.js"></script>'),
     ("the switch's script, deferred to another file", "head", '<script src="/theme.js" integrity="x"></script>'),
     ("another button", "body", '<button type="button">Buy</button>'),
-    ("a ninth theme", "body", '<button type="button" data-look="neon"></button>'),
-    ("a look button that submits", "body", '<button data-look="sage"></button>'),
+    ("the old picker's button for a theme", "body", '<button type="button" data-look="frost"></button>'),
+    ("a second theme key", "body", '<button type="button" id="theme-toggle" aria-label="Switch theme" hidden></button>'),
     ("a script from elsewhere", "head", '<script src="https://example.com/a.js"></script>'),
     ("an event handler", "body", '<p onclick="x()">hi</p>'),
     ("an inline style", "body", '<p style="color:red">hi</p>'),
@@ -876,20 +927,24 @@ def self_test():
         (site / "mark.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>\n')
         theme = (SITE / "theme.js").read_bytes()
         (site / "theme.js").write_bytes(theme)
+        backdrop = (SITE / "backdrop.js").read_bytes()
+        (site / "backdrop.js").write_bytes(backdrop)
+        headline = (SITE / "headline.js").read_bytes()
+        (site / "headline.js").write_bytes(headline)
         page = site / "index.html"
 
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body='<img src="/mark.svg" alt="" width="1" height="1">'))
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body='<img src="/mark.svg" alt="" width="1" height="1">'))
         if check_site(site):
             print("self-test: a page with the mark was refused:", check_site(site))
             return 1
 
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body=""))
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=""))
         if check_site(site):
             print("self-test: the good page was refused:", check_site(site))
             return 1
 
         allowed = f"<p>The recovery sheet is a page you print. It costs $29.99, paid once.</p><p>Sync is end-to-end encrypted, through your own iCloud.</p><p>{FLOCK_LINE}</p>"
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body=allowed))
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=allowed))
         if check_site(site):
             print("self-test: the recovery sheet, the owner's price or the game's line was refused:", check_site(site))
             return 1
@@ -897,27 +952,41 @@ def self_test():
         for name, where, snippet in BAD:
             parts = {"head": "", "body": ""}
             parts[where] = snippet
-            page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, **parts))
+            page.write_text(GOOD_PAGE.format(csp=CSP, **parts))
             if not check_site(site):
                 missed.append(name)
 
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body="").replace("© 2026 Stonefold", "© 2026 Stonefold Labs LLC"))
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body="").replace("© 2026 p3rk5", "© 2026 p3rk5 Stonefold Labs LLC"))
         if not check_site(site):
             missed.append("a page that names the company")
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp="default-src *", head="", body=""))
+        page.write_text(GOOD_PAGE.format(csp="default-src *", head="", body=""))
         if not check_site(site):
             missed.append("a loosened content-security rule")
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body=""))
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body="").replace(KEY_TAG, ""))
+        if not check_site(site):
+            missed.append("a page without the theme key")
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body="").replace(KEY_TAG, KEY_TAG.replace(" hidden", "")))
+        if not check_site(site):
+            missed.append("a theme key that shows before its script runs")
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=""))
 
         for name, css in [("a css import", '@import "x.css";'), ("a css font", "@font-face { }"),
-                          ("a css url", "body { background: url(https://example.com/x.png) }")]:
+                          ("a css url", "body { background: url(https://example.com/x.png) }"),
+                          ("another animation beside the blink", BLINK + "\n.dot { animation: blink 1s infinite }"),
+                          ("a faster blink", BLINK.replace("1.1s", "0.2s")),
+                          ("a faster pulse", PULSE.replace("2.4s", "0.2s")),
+                          ("a pulse that ignores less motion", PULSE.split("\n\n@media")[0]),
+                          ("another animation beside the pulse", PULSE + "\n.mark { animation: pulse 1s infinite }"),
+                          ("a transition", "a { transition: color 1s }")]:
             (site / "styles.css").write_text(css)
             if not check_site(site):
                 missed.append(name)
         (site / "styles.css").write_text("body { margin: 0 }\n")
 
         for name, svg in [("words in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><text font-family="Avenir Next">HI</text></svg>'),
-                          ("a script in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>')]:
+                          ("a script in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>'),
+                          ("a picture that reaches out for its colour", '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="url(https://example.com/a.svg#b)"/></svg>'),
+                          ("a picture that takes its colour from another file", '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="url(/mark.svg#b)"/></svg>')]:
             (site / "mark.svg").write_text(svg)
             if not check_site(site):
                 missed.append(name)
@@ -928,12 +997,31 @@ def self_test():
             missed.append("a changed theme.js")
         (site / "theme.js").write_bytes(theme)
 
+        (site / "styles.css").write_text(BLINK + "\n" + PULSE + "\nbody { margin: 0 }\n")
+        if check_site(site):
+            print("self-test: the cursor's blink or the dot's pulse was refused:", check_site(site))
+            return 1
+        (site / "styles.css").write_text("body { margin: 0 }\n")
+
+        # The headline's script: pinned, on Home and only there, and it may not reach out, keep a word or change one.
+        for name, more in [("a changed headline.js", b"\n"), ("a headline that reaches the network", b'\nfetch("/log");\n'),
+                           ("a headline that keeps a word", b'\nlocalStorage.setItem("seen", "1");\n'),
+                           ("a headline that changes the page's words", b'\ndocument.querySelector("h1").textContent = "x";\n')]:
+            (site / "headline.js").write_bytes(headline + more)
+            if not check_site(site):
+                missed.append(name)
+        (site / "headline.js").write_bytes(headline)
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body="").replace('<script src="/headline.js"></script>', ""))
+        if not check_site(site):
+            missed.append("Home without the headline's script")
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=""))
+
         # A clean picture under /pictures/ passes; with Exif, or anywhere else, it doesn't.
         clean_jpg = b"\xff\xd8\xff\xe0\x00\x04JF\xff\xda\x00\x02\xff\xd9"
         exif_jpg = b"\xff\xd8\xff\xe1\x00\x08Exif\x00\x00\xff\xda\x00\x02\xff\xd9"
         (site / "pictures").mkdir()
         (site / "pictures" / "1.jpg").write_bytes(clean_jpg)
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body='<img src="/pictures/1.jpg" alt="" width="1" height="1">'))
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body='<img src="/pictures/1.jpg" alt="" width="1" height="1">'))
         if check_site(site):
             print("self-test: a clean screenshot was refused:", check_site(site))
             return 1
@@ -942,11 +1030,11 @@ def self_test():
             ("a .jpg outside /pictures/", "1.jpg", clean_jpg, '<img src="/1.jpg" alt="" width="1" height="1">'),
         ]:
             (site / where).write_bytes(data)
-            page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body=body))
+            page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=body))
             if not check_site(site):
                 missed.append(name)
             (site / where).unlink()
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body=""))
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=""))
 
         # A clean PNG and .ico pass; a PNG with Exif or text, or an .ico holding one, does not.
         def chunk(kind, body=b""):
@@ -977,6 +1065,19 @@ def self_test():
             missed.append("a .js file")
         (site / "tracker.js").unlink()
 
+        # The backdrop: pinned, on every page, and it may not reach out, keep a word or make anything but a canvas.
+        for name, more in [("a changed backdrop.js", b"\n"), ("a backdrop that reaches the network", b'\nfetch("/log");\n'),
+                           ("a backdrop that keeps a word", b'\nlocalStorage.setItem("seen", "1");\n'),
+                           ("a backdrop that makes a picture", b'\ndocument.createElement("img");\n')]:
+            (site / "backdrop.js").write_bytes(backdrop + more)
+            if not check_site(site):
+                missed.append(name)
+        (site / "backdrop.js").write_bytes(backdrop)
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body="").replace('<script src="/backdrop.js"></script>', ""))
+        if not check_site(site):
+            missed.append("a page without the backdrop")
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=""))
+
         font = (SITE / FONT_FILE).read_bytes()
         (site / "fonts").mkdir()
         (site / "fonts" / "stonefold-display.woff2").write_bytes(font)
@@ -1003,11 +1104,12 @@ def self_test():
         def guide(scripts=SEARCH_TAGS, home=GUIDE_HOME, stub=GUIDE_STUB, stub_head=STUB_HEAD, home_head="", stub_canon=GUIDE_CANON):
             for where, body, head, tags, canon in (("guide/index.html", home, home_head, scripts, GUIDE_CANON),
                                                    ("guide/a/b/index.html", stub, stub_head, "", stub_canon)):
-                (site / where).write_text(GUIDE_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head=head, body=body, scripts=tags, canon=canon))
+                text = GUIDE_PAGE.format(csp=CSP, head=head, body=body, scripts=tags, canon=canon)
+                (site / where).write_text(text if where == "guide/index.html" else text.replace(KEY_TAG, "", 1))
             (site / "guide" / "search.js").write_bytes(search)
             (site / "guide" / "search-index.js").write_text(guide_index_text(site), encoding="utf-8")
 
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body=""))
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=""))
         guide()
         if check_site(site):
             print("self-test: a guide with its search and an old address was refused:", check_site(site))
@@ -1015,11 +1117,14 @@ def self_test():
         guide(scripts="")
         if not check_site(site):
             missed.append("the guide without its search")
+        guide(scripts='<script src="/headline.js"></script>' + SEARCH_TAGS)
+        if not check_site(site):
+            missed.append("the headline's script on a page other than Home")
         guide()
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head=SEARCH_TAGS, body=""))
+        page.write_text(GOOD_PAGE.format(csp=CSP, head=SEARCH_TAGS, body=""))
         if not check_site(site):
             missed.append("the search on a page outside the guide")
-        page.write_text(GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body=""))
+        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=""))
         (site / "guide" / "search.js").write_bytes(search + b'\nfetch("/log");\n')
         if not check_site(site):
             missed.append("a changed search.js")
@@ -1036,8 +1141,11 @@ def self_test():
         guide(stub_canon="")
         if not check_site(site):
             missed.append("an old guide address without its canonical link")
+        guide(stub=GUIDE_STUB + KEY_TAG)
+        if not check_site(site):
+            missed.append("an old guide address with a theme key")
         guide()
-        no_canon = GOOD_PAGE.format(looks=LOOK_BUTTONS, csp=CSP, head="", body="")
+        no_canon = GOOD_PAGE.format(csp=CSP, head="", body="")
         for name, html in [("a page without its canonical link", no_canon.replace('<link rel="canonical" href="https://stonefoldapp.com/">', "")),
                            ("a canonical link to another site", no_canon.replace("https://stonefoldapp.com/", "https://example.com/")),
                            ("a canonical link to another page", no_canon.replace('href="https://stonefoldapp.com/"', 'href="https://stonefoldapp.com/guide/"')),
@@ -1068,7 +1176,7 @@ def self_test():
     if missed:
         print("self-test: these slipped through:", ", ".join(missed))
         return 1
-    print(f"self-test: all {len(BAD) + 35} planted faults were caught")
+    print(f"self-test: all {len(BAD) + 52} planted faults were caught")
     return 0
 
 

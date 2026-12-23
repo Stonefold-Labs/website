@@ -1,13 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 220 220" fill="none">
-  <rect x="18" y="18" width="220" height="220" rx="48" fill="#F2F0E8"/>
-  <g transform="translate(3 2)">
-    <rect x="64" y="38" width="56" height="28" rx="14" fill="#293B36"/>
-    <rect x="130" y="38" width="56" height="28" rx="14" fill="#293B36"/>
-    <rect x="37" y="65" width="28" height="56" rx="14" fill="#293B36"/>
-    <rect x="37" y="131" width="28" height="56" rx="14" fill="#293B36"/>
-    <rect x="185" y="65" width="28" height="56" rx="14" fill="#293B36"/>
-    <rect x="185" y="131" width="28" height="56" rx="14" fill="#293B36"/>
-    <rect x="64" y="186" width="45" height="28" rx="14" fill="#293B36"/>
-    <rect x="141" y="186" width="45" height="28" rx="14" fill="#293B36"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 16 220 220" fill="none">
+  <defs><linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="236"><stop offset="0" stop-color="#171C25"/><stop offset="1" stop-color="#090B0F"/></linearGradient><linearGradient id="stones" gradientUnits="userSpaceOnUse" x1="37" y1="38" x2="213" y2="214"><stop offset="0" stop-color="#6D9BFF"/><stop offset="1" stop-color="#4EE1C1"/></linearGradient></defs>
+  <rect x="15" y="16" width="220" height="220" rx="48" fill="url(#tile)"/>
+  <g fill="url(#stones)"><rect x="64" y="38" width="56" height="28" rx="14"/><rect x="130" y="38" width="56" height="28" rx="14"/><rect x="37" y="65" width="28" height="56" rx="14"/><rect x="37" y="131" width="28" height="56" rx="14"/><rect x="185" y="65" width="28" height="56" rx="14"/><rect x="185" y="131" width="28" height="56" rx="14"/><rect x="64" y="186" width="45" height="28" rx="14"/><rect x="141" y="186" width="45" height="28" rx="14"/></g>
 </svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">Stonefold Labs mark</title>
+  <title id="title">Stonefold mark</title>
   <desc id="desc">Eight stones in a square fold, evenly spaced, with an opening at the bottom.</desc>
   <g transform="translate(3 2)">
     <rect x="64" y="38" width="56" height="28" rx="14" fill="#A9B8A1"/>
