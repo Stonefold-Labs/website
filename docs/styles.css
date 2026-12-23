@@ -2902,6 +2902,20 @@ h3 {
   width: 1.875rem;
 }
 
+/* The App Store button, on Home only: the one filled key, in the theme's accent, ahead of the outlined Guide key. */
+.hero.twin .go .actions .button-store {
+  padding: 0.375rem 1.125rem;
+  background: var(--a1);
+  border-color: var(--a1);
+  border-radius: 0.625rem;
+  color: var(--on-fill);
+}
+
+.hero.twin .go .actions .button-store:hover {
+  background: color-mix(in srgb, var(--a1) 88%, var(--text));
+  border-color: color-mix(in srgb, var(--a1) 88%, var(--text));
+}
+
 @media (min-width: 60rem) {
   body:has(.twin) main {
     display: flex;
