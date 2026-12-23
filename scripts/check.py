@@ -35,6 +35,16 @@ ADDRESS = "https://stonefoldapp.com"
 
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
 
+# Apple's "Download on the App Store" badge (release day; the owner, 2026-12-23: "Yes, use the badge"): Apple's own black
+# US English artwork, from toolbox.marketingtools.apple.com, which Apple says may not be changed. So its exact bytes are
+# pinned, and its hidden title, which holds the word "download", is not read. It stands on Home, inside the one store
+# link, and nowhere else, with Apple's own words as its alt text.
+BADGE_FILE = "app-store-badge.svg"
+BADGE_SHA256 = "a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f"
+STORE_LINK = "https://apps.apple.com/app/id6840405495"
+BADGE_TAG = (f'<a class="store" href="{STORE_LINK}" rel="noreferrer">'
+             f'<img src="/{BADGE_FILE}" width="132" height="44" alt="Download on the App Store"></a>')
+
 # The one font file (the owner, 2026-11-21: "Draw our own heading font from the logo"): Stonefold Display, drawn from the
 # wordmark's own letters (scripts/build-font.py makes it), served from this site, and the only font file there is. Its
 # exact contents are pinned here like theme.js's: rebuild it, look at it, then put its SHA-256 here
@@ -133,7 +143,7 @@ OUTSIDE_LINKS = {
     "https://reportaproblem.apple.com/",
     # Every footer's "© 2026 p3rk5" links to the page listing the owner's projects (2026-12-18).
     "https://p3rk5.com",
-    # Release day: the one App Store link, Home's hero button only (LAUNCH-BRANCH.md, step 2).
+    # Release day: the one App Store link, on Home's badge only (STORE_LINK below holds it there).
     "https://apps.apple.com/app/id6840405495",
 }
 
@@ -494,6 +504,13 @@ def check_page(site, file):
         if landmark not in page.landmarks:
             problems.append(f"no <{landmark}>")
 
+    # The store link and Apple's badge come together, written one way, once, on Home.
+    rest = file.read_text(encoding="utf-8")
+    if on_home:
+        rest = rest.replace(BADGE_TAG, "", 1)
+    if STORE_LINK in rest or BADGE_FILE in rest:
+        problems.append("the App Store link and Apple's badge stand together, once, on Home only (BADGE_TAG)")
+
     for href, attrs in page.links:
         if href.startswith("mailto:"):
             if href != SUPPORT:
@@ -764,6 +781,10 @@ def check_ico(file):
 def check_svg(file):
     svg = file.read_text(encoding="utf-8")
     problems = []
+    if file.name == BADGE_FILE:
+        if hashlib.sha256(file.read_bytes()).hexdigest() != BADGE_SHA256:
+            problems.append("Apple's badge isn't the artwork Apple supplied: it may not be changed")
+        return problems
     if re.search(r"<script|<foreignObject|<image|<use|href=|\son\w+=|<style|<text|font|url\((?!#[a-z]+\))", svg, re.IGNORECASE):
         problems.append("the picture may hold only shapes (no scripts, links, styles, or words set in a font)")
     problems += check_words(re.sub(r"<[^>]+>", " ", svg), a_page=False)
@@ -983,6 +1004,24 @@ def self_test():
                 missed.append(name)
         (site / "styles.css").write_text("body { margin: 0 }\n")
 
+        badge = (SITE / BADGE_FILE).read_bytes()
+        (site / BADGE_FILE).write_bytes(badge)
+        home = page.read_text(encoding="utf-8")
+        page.write_text(home.replace("</h1>", "</h1>" + BADGE_TAG), encoding="utf-8")
+        if check_site(site):
+            missed.append("Apple's badge in the store link on Home should be clean")
+        for name, tags in [("two badges", BADGE_TAG * 2),
+                           ("the store link without the badge", f'<a href="{STORE_LINK}" rel="noreferrer">App Store</a>'),
+                           ("the badge without the store link", BADGE_TAG.replace(STORE_LINK, "/"))]:
+            page.write_text(home.replace("</h1>", "</h1>" + tags), encoding="utf-8")
+            if not check_site(site):
+                missed.append(name)
+        page.write_text(home, encoding="utf-8")
+        (site / BADGE_FILE).write_bytes(badge.replace(b"<g>", b"<g >", 1))
+        if not check_site(site):
+            missed.append("a changed badge")
+        (site / BADGE_FILE).unlink()
+
         for name, svg in [("words in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><text font-family="Avenir Next">HI</text></svg>'),
                           ("a script in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>'),
                           ("a picture that reaches out for its colour", '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="url(https://example.com/a.svg#b)"/></svg>'),
@@ -1176,7 +1215,7 @@ def self_test():
     if missed:
         print("self-test: these slipped through:", ", ".join(missed))
         return 1
-    print(f"self-test: all {len(BAD) + 52} planted faults were caught")
+    print(f"self-test: all {len(BAD) + 56} planted faults were caught")
     return 0
 
 

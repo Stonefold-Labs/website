@@ -2902,18 +2902,26 @@ h3 {
   width: 1.875rem;
 }
 
-/* The App Store button, on Home only: the one filled key, in the theme's accent, ahead of the outlined Guide key. */
-.hero.twin .go .actions .button-store {
-  padding: 0.375rem 1.125rem;
-  background: var(--a1);
-  border-color: var(--a1);
-  border-radius: 0.625rem;
-  color: var(--on-fill);
+/* Apple's own App Store badge, on Home only, ahead of the Guide key. Its artwork is Apple's and is not changed in any
+   way: shown whole, at least 40px tall, with a quarter of its height clear on every side (Apple's marketing
+   guidelines, read 2026-12-23). */
+.hero.twin .go .actions:has(.store) {
+  gap: 0.75rem;
 }
 
-.hero.twin .go .actions .button-store:hover {
-  background: color-mix(in srgb, var(--a1) 88%, var(--text));
-  border-color: color-mix(in srgb, var(--a1) 88%, var(--text));
+.store {
+  display: block;
+  flex: none;
+}
+
+.store:focus-visible {
+  border-radius: 0.5rem;
+}
+
+.store img {
+  display: block;
+  width: auto;
+  height: 2.75rem;
 }
 
 @media (min-width: 60rem) {
@@ -3405,6 +3413,15 @@ footer {
   margin-left: 0;
 }
 
+/* The one line crediting Apple's trademarks, which Apple asks for wherever its badge is used: once on the site, on Home. */
+.foot .credit {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--quiet);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
 /* ===== One frame with p3rk5.com (the owner, 2026-12-19: "Can we make both websites look more identical as far as
    layout? For example when I go back and forth between the two the upper section formatting changes. Also would be
    cool to have the bottom menu be the same on both", then "Build website preview" to the plan shown him).
@@ -3528,6 +3545,15 @@ footer {
 @media (min-width: 60rem) and (max-height: 45.625rem) {
   .foot {
     padding-top: 1.5rem;
+  }
+}
+
+/* Closer still on Home, whose footer also holds the line crediting Apple. */
+@media (min-width: 60rem) and (max-height: 48rem) {
+  .foot:has(.credit) {
+    row-gap: 0;
+    padding-top: 0.625rem;
+    padding-bottom: 0.5rem;
   }
 }
 
