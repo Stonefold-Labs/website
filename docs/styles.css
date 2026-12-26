@@ -2437,7 +2437,7 @@ h4 .wm {
    window. What stays Stonefold's: the mark, the drawn name, the sheep, the words, the pictures of the app, and
    every theme (each wears this shape in its own colours and its own face).
 
-   Four things move, as on p3rk5.com: the cursor blinks, the dot by the price pulses, the headline's "private"
+   Four things move, as on p3rk5.com: the cursor blinks, the dot by the price pulses, the headline's "subscription"
    unscrambles (headline.js), and the dots answer the pointer (backdrop.js). Every key is a plain link. ===== */
 
 /* The look's own roles, worked from each theme's colours, so every theme can wear the shape ... */
@@ -2473,6 +2473,10 @@ h4 .wm {
   --ripple: 44, 91, 220;
   --ripple-2: 10, 143, 121;
   --prompt: #9aa3b2;
+  --part-budget: #476e19;
+  --part-calendar: #b2306a;
+  --part-reminders: #9a520c;
+  --part-notes: #774bc1;
   --shadow: 0 1.375rem 3.125rem rgba(20, 32, 64, 0.13);
 }
 
@@ -2489,6 +2493,10 @@ h4 .wm {
     --ripple: 109, 155, 255;
     --ripple-2: 78, 225, 193;
     --prompt: #5c6b82;
+    --part-budget: #a8d672;
+    --part-calendar: #f58bb7;
+    --part-reminders: #f0a35e;
+    --part-notes: #b79cff;
     --shadow: 0 1.5rem 3.75rem rgba(0, 0, 0, 0.5);
   }
 }
@@ -2505,6 +2513,10 @@ h4 .wm {
   --ripple: 109, 155, 255;
   --ripple-2: 78, 225, 193;
   --prompt: #5c6b82;
+  --part-budget: #a8d672;
+  --part-calendar: #f58bb7;
+  --part-reminders: #f0a35e;
+  --part-notes: #b79cff;
   --shadow: 0 1.5rem 3.75rem rgba(0, 0, 0, 0.5);
 }
 
@@ -2870,6 +2882,25 @@ h3 {
   max-width: 76ch;
   margin: 1.5rem 0 0;
   color: var(--text);
+}
+
+/* The four parts Stonefold brings together, each in its own colour from the app's twelve (LookTheme.hue: green, pink,
+   orange, purple; the owner, 2026-12-26). Tide's are the app's own; Frost's are the app's a step deeper in the same
+   hue, so each reads at 4.5 to 1 or more, over the glow too. None is the blue of a link: these words lead nowhere. */
+.part-budget {
+  color: var(--part-budget);
+}
+
+.part-calendar {
+  color: var(--part-calendar);
+}
+
+.part-reminders {
+  color: var(--part-reminders);
+}
+
+.part-notes {
+  color: var(--part-notes);
 }
 
 .hero.twin .detail {
@@ -3514,6 +3545,14 @@ footer {
 @media (min-width: 60rem) and (max-height: 45.625rem) {
   .foot {
     padding-top: 1.5rem;
+  }
+
+  .hero.twin .pitch {
+    margin-top: 1rem;
+  }
+
+  .hero.twin .go {
+    margin-top: 1rem;
   }
 }
 
