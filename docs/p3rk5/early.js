@@ -4,7 +4,7 @@
    empty one. The address is put right at once, so the state isn't left there to be seen or linked to.
    (A browser's own history may still keep the link it came in.)
    The same page on Stonefold's site is marked data-guest. It is that site's Home, and with no state
-   it opens at Stonefold. It is also at /p3rk5/, where crossings used to lead: opened there with no
+   it opens with Stonefold printed. It is also at /p3rk5/, where crossings used to lead: opened there with no
    state, it goes to Home. */
 (() => {
   'use strict';

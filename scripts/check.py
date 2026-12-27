@@ -59,13 +59,13 @@ THEME_JS_SHA256 = "a9fc64a2a6b3bb51d5ec3db848c803f3453bf44ee06c66ce57a6358904bba
 BACKDROP_JS = "/backdrop.js"
 BACKDROP_JS_SHA256 = "e20b0500b11349d3837e36cb94f5c077dedb59c6586f5e5e1c200af1c2cc3f0a"
 PAGE_SCRIPTS = [THEME_JS, BACKDROP_JS]
-# What keeps Home's look and the other pages' the same (2026-12-27, when Home became p3rk5.com's page opened at
-# Stonefold, on the owner's "Opened at Stonefold"). That page keeps nothing, so this script of our own reads the word
+# What keeps Home's look and the other pages' the same (2026-12-27, when Home became p3rk5.com's page with
+# Stonefold printed on it). That page keeps nothing, so this script of our own reads the word
 # theme.js keeps and writes it when the reader changes the look on Home. It is on Home and nowhere else, pinned like
 # theme.js, and may keep that one word and nothing more. (The headline's word unscrambled by docs/headline.js until
 # then; the page's own script does it now, and that file is gone.)
 LOOK_JS = "/look.js"
-LOOK_JS_SHA256 = "a508d729f684d952a2d76b9cb7c9bf273b1d07a2f50351ecbcfa17f34dcaa58a"
+LOOK_JS_SHA256 = "1e299b0efb8f28b841d87279a49bfd3a6f90509c348828ee6e811380d5f8283c"
 # The cursor's blink in the stylesheet (the owner, the same message: "can you make the cursor thing after stonefold blink
 # like on p3rk5.com?"), word for word, with its stop for anyone who asks for less motion. Any animation but this
 # and PULSE is refused.
@@ -125,8 +125,8 @@ ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS)
 THEME_KEY = "theme-toggle"
 SUPPORT = "mailto:support@stonefoldapp.com"
 
-# Home is p3rk5.com's page, opened at Stonefold (the owner, 2026-12-27: "Opened at Stonefold / Same page and keys as
-# p3rk5.com; Stonefold shows first"). Choosing Stonefold on p3rk5.com comes to Home, which then draws that page again
+# Home is p3rk5.com's page, with Stonefold printed below its list (the owner, 2026-12-27: "the sites still look
+# different. They need to look the same", then "Same top, Stonefold below"). Choosing Stonefold on p3rk5.com comes to Home, which then draws that page again
 # just as it was, so that only the address changes (since 2026-12-26); choosing anything else on it goes back. It is
 # not written here: p3rk5.com's own repo makes it (python3 check.py --write-copy <this docs folder>), all but the lines
 # from its title to its canonical link, which are written here and left as they are. Its stylesheet and scripts are in
@@ -137,10 +137,10 @@ SUPPORT = "mailto:support@stonefoldapp.com"
 # for word, but for those lines and the one script above. scripts/check-live.sh compares the scripts with p3rk5.com's.
 COPY = "p3rk5"
 COPY_SHA256 = {
-    "index.html": "aa4ae8d9267d19a2f2f398c14fe40358a31f7e67e6acce02a8cad223784db9ce",
-    "styles.css": "bf6dd8967545aa368e77d92a93d65af93ba934357e199853c14f032d956bfb34",
-    "script.js": "29f0021d16714ff8a86ca643f6f7318ce38df638660b832e34b1f27f7adacc5d",
-    "early.js": "fe325b86b70ff28f13d4e0453c12d14dc7263e3870dc2c1968fa941afe2eed7f",
+    "index.html": "550bc047a17c19bab924dbcfb5dd5422f8aa3153d7c36dd6b34f0c2826b5a315",
+    "styles.css": "afe2cfeb88e28f9428d73710cfc715689b3f7b05b225f08da4b20df5cf797003",
+    "script.js": "5c07ebb11fd8499d3b29a7e690dfe71f771e57f8dc9a5c763161199ddb9dd33f",
+    "early.js": "a96379458bdab60340c74299b6111547a003aaa805cd37149464e16c9d4e6cc4",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
 }
 
@@ -839,7 +839,7 @@ COPY_LINES = """<title>Stonefold</title>
   <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>"""
 EARLY_TAG = '<script src="/p3rk5/early.js"></script>'
 # Where a link on Home may lead outside this site: p3rk5.com and its places. (The other is Home's own address in full.)
-HOME_LINKS = re.compile(r"https://p3rk5\.com(?:/#[a-z]+)?|https://stonefoldapp\.com")
+HOME_LINKS = re.compile(r"https://p3rk5\.com(?:/#[a-z]+)?|https://stonefoldapp\.com/#stonefold")
 
 
 def check_home(site, file):
@@ -864,11 +864,11 @@ def check_home(site, file):
         problems.append(f"its canonical link and its og:url are {ADDRESS}/")
     if head.refresh is not None or "robots" in own.group(0):
         problems.append("search may list Home, and it sends nobody elsewhere")
-    # Stonefold comes first, whole, and its headline is the page's one h1. (With scripts off, "hidden" keeps p3rk5.com's
-    # own first lines out of sight, and the places show in order.)
+    # Home opens as p3rk5.com does, with its first lines and the list on show (the owner, 2026-12-27: "They need to look
+    # the same"). Of the places Stonefold comes first, whole, and its headline is the page's one h1.
     section = re.search(r'<div id="shelf">\s*<section class="entry place wide" id="stonefold" data-place>(.*?)</section>', raw, re.S)
-    if not section or '<div id="intro" hidden>' not in raw:
-        return problems + ["Stonefold's section doesn't come first"]
+    if not section or '<div id="intro">' not in raw:
+        return problems + ["p3rk5.com's first lines aren't on show, or Stonefold isn't the first place after them"]
     if len(re.findall(r"<h1\b", raw)) != 1 or "<h1>" not in section.group(1):
         problems.append("the one <h1> is Stonefold's headline")
     problems += [f"Stonefold's section has no link to {path}" for path in ("/guide/", "/privacy/", "/support/") if f'href="{path}"' not in section.group(1)]
@@ -1355,7 +1355,7 @@ def self_test():
             ("Home with another page's canonical link", f'rel="canonical" href="{ADDRESS}/"', f'rel="canonical" href="{ADDRESS}/guide/"', False),
             ("Home without a description", '<meta name="description"', '<meta name="note"', False),
             ("Home whose description names the company", '<meta name="description" content="', '<meta name="description" content="Stonefold Labs. ', False),
-            ("Home that opens with p3rk5.com's own lines", '<div id="intro" hidden>', '<div id="intro">', True),
+            ("Home that hides p3rk5.com's first lines", '<div id="intro">', '<div id="intro" hidden>', True),
             ("Home with a second h1", '<h2 class="headline"', '<h1 class="headline"', True),
             ("Home whose headline is no h1", "<h1>", "<h2>", True),
             ("Home without its Support key", 'href="/support/"', 'href="/guide/"', True),

@@ -67,7 +67,7 @@ The words come from `SPEC.md`, from the builders' plans in `StonefoldApp/docs/pl
 
 ## Home changed under the launch-day branch (added 2026-12-27)
 
-Home is now p3rk5.com's page, opened at Stonefold (`CLAUDE.md`, last section), so launch-day edits prepared for the old `docs/index.html` don't fit it. Cut them again on top of `main`:
+Home is now p3rk5.com's page, with Stonefold printed below the list of apps (`CLAUDE.md`, last section), so launch-day edits prepared for the old `docs/index.html` don't fit it. Cut them again on top of `main`:
 
 - The App Store badge, the trademark line and any change to Home's words go in p3rk5.com's `index.html` (the `.sf` section), then are written here with that repo's `--write-copy`. They then show on both sites.
 - The Smart App Banner's `<meta>` goes among Home's own head lines, between `<title>` and the canonical link in `docs/index.html`. Those lines stay as they are when Home is written again.

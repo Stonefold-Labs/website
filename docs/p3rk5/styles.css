@@ -254,8 +254,7 @@ html:not(.js) .js-only { display: none !important; }
 .entry { max-width: 76ch; }
 .entry + .entry, #shelf .entry, #log .entry { margin-top: 30px; }
 
-/* With the first lines away (after clear, and on stonefoldapp.com, which opens at Stonefold), what is
-   printed first takes their place at the top. */
+/* With the first lines away (after clear), what is printed first takes their place at the top. */
 #intro[hidden] ~ :is(#shelf, #log) > .entry:first-child { margin-top: 0; }
 
 /* Two places printed by one command (projects) keep the same space between them. */
@@ -934,7 +933,7 @@ h2 {
     -webkit-user-select: text;
     user-select: text;
   }
-  .screen :is(p, h2, h3, .foot), .sf h1 { width: fit-content; }
+  .screen :is(p, h2:not(.headline), h3, .foot), .sf h1 { width: fit-content; }
   .row, .facts > div { justify-items: start; }
 
   /* Solid here, with no blur. Safari on an iPhone takes the colour behind the clock and behind its
