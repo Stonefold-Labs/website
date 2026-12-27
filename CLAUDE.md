@@ -182,3 +182,19 @@ The owner tried a trial of it in the chat "p3rk5.com — address-change trial, S
 - **It doesn't name the owner.** Otto's links and its one line of address do on p3rk5.com; here they lead back there and the line has a dot for each letter of the name, so that it wraps in the same place.
 - **When Home's first section changes,** `scripts/check.py` fails until the copy is brought along: change Home, bring p3rk5.com's page up to date, write the copy, pin it, publish this site, then p3rk5.com.
 - **The Privacy page** (27 December 2026) says what passes between the two sites (drafted by Sonnet from the facts, checked).
+
+## The guide in the site's colours, 2026-12-27
+The owner, with a picture of Home's words and one of the guide: "Can we incorporate the colors into the guide for stonefoldapp.com? Also, does everything have the same font on p3rk5.com and stonefoldapp.com? The guide font looks different." Where a line above says otherwise (the four colours in Home's first sentence only, the guide's 15px words), this holds.
+- **The title "Guide" is washed** blue to mint, as Home's one word is (`h1 .hl`). It stands still: `headline.js` is on Home only.
+- **A part's name wears its colour** (`.part-budget` and the other three, Home's own values) in four places: the guide's first line; the headings and sentences of What it does; the labels in How it works (the encrypted files, the file types); and an answer that goes through three or more of the parts one by one. Once for each part in such a passage. Everywhere else the words stay plain, or the page turns to confetti.
+- **Never in a link, and never in the list down the left,** whose rows are links. The search's results stay plain too: `_plain` in `scripts/check.py` reads a coloured word as the word, so the index doesn't change.
+- **The font was already the same** on every page of both sites (`--f-mono`; p3rk5.com's /koi/ page is the one that isn't). The guide looked different because its words were 15px on 22.5px lines, from before the code face. They are now `--body` on `--leading`, 15.5px on 26.35px (14.5px on a phone), as on Home, Privacy and Support. The list, the headings and the search keep their sizes.
+- **The face depends on the browser:** Safari draws `ui-monospace` as SF Mono, and Chrome on a Mac falls to Menlo.
+- The box round ".csv and .ics" is wide enough for its words again.
+
+**Three more places, the same day.** Asked for further ideas and shown three, the owner chose "Make all".
+- **"Privacy" and "Support" are washed** as "Guide" is, so the three titles match. The text of those pages stays plain.
+- **On Home the marked picture key wears its part's colour:** charts, expenses, register and comparison green; calendar and year pink (the year picture is the calendar's year view); reminders orange; notes purple. Home and trackers belong to none of the four and stay blue, and so does every key that isn't marked. It is stylesheet only (`--part`, in "The marked key wears the colour"). A new picture needs its key in that list.
+- **p3rk5.com shows the same section,** so its `styles.css` has the same list and `docs/p3rk5/` was written again and pinned. Publish this site first, then p3rk5.com.
+- **In the guide, the file cards and the file-type boxes have a thin edge** in their part's colour; the Calendar and Reminders card runs from pink to orange, since the two share a file.
+- **That is meant to be all of it.** Four colours, each standing for one part. Not on every mention, not in the guide's list, not in the Privacy page's text, and none of the app's other eight.

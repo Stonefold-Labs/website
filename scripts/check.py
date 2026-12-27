@@ -138,7 +138,7 @@ SUPPORT = "mailto:support@stonefoldapp.com"
 COPY = "p3rk5"
 COPY_SHA256 = {
     "index.html": "2b8f661fdf3bb7c50b82ac978c8d117f50851753cfbd154528266928a653234c",
-    "styles.css": "76c298200ac36864030c091078dd2c9c20249a209731927007d4fda586c766df",
+    "styles.css": "6511c3a706ff99cbb0b7fe689c2300b27dfbcd833a4f8cc22346348ea6ff9059",
     "script.js": "87d0c60172bd2898f3826e1347c98fe2cdf8f3727a762be2fcf6f45f629b5662",
     "early.js": "fe325b86b70ff28f13d4e0453c12d14dc7263e3870dc2c1968fa941afe2eed7f",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
@@ -708,8 +708,10 @@ class _Topics(HTMLParser):
 
 
 def _plain(source):
-    """The page as the words say it: the logo's <span class="wm"> around the name is only how it is set."""
-    return source.replace('<span class="wm">Stonefold</span>', "Stonefold")
+    """The page as the words say it: the logo's <span class="wm"> around the name is only how it is set, and so is
+    the colour a part's name wears (<span class="part-budget"> and the other three)."""
+    source = source.replace('<span class="wm">Stonefold</span>', "Stonefold")
+    return re.sub(r'<span class="part-(?:budget|calendar|reminders|notes)">([^<]*)</span>', r"\1", source)
 
 
 def _words(text):
