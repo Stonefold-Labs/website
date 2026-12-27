@@ -132,10 +132,10 @@ SUPPORT = "mailto:support@stonefoldapp.com"
 # new SHA-256s here (shasum -a 256 docs/p3rk5/*). scripts/check-live.sh compares the scripts with p3rk5.com's own.
 COPY = "p3rk5"
 COPY_SHA256 = {
-    "index.html": "0146b500a1753f4e5687aaa6e4736de9b8cfb25b1504d6cd68b07cecf9f0770d",
+    "index.html": "3209a3c0e87259962a58c4e80ad1ea145f065c02625e59cb6ac33c7f44e4bae4",
     "styles.css": "e7bcb8fa97e4bef61758a8356d9308ed82ea74810998f0a8e3a9aed8cb421010",
-    "script.js": "9395a9e373b8126426637f9fa98929c6baf9a00b4d648407ca66def618fd52af",
-    "early.js": "06c87dc380c7565616216ecbc936dbf4f5c36f47c4a21df74e4b350d8adf913c",
+    "script.js": "8742387168755d08eeb8a01bb4433cdeeb30fc6b0744c911280ed0b774d296b1",
+    "early.js": "03938ae5dd52e627efc14cfcf44bb13986d68c5415f8cee4948de7d5737858d2",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
 }
 
@@ -887,7 +887,9 @@ def check_copy(site, pins=None):
 
 def check_site(site):
     failures = {}
-    if (site / COPY).is_dir():
+    if site == SITE and not (site / COPY / "index.html").is_file():
+        failures[COPY + "/"] = ["the copy of p3rk5.com's page is missing, and choosing Stonefold there leads to it"]
+    elif (site / COPY).is_dir():
         problems = check_copy(site)
         if problems:
             failures[COPY + "/"] = problems
@@ -1273,7 +1275,7 @@ def self_test():
             ("a copy with a looser content rule", "p3rk5/index.html", "img-src 'self'", "img-src 'self' data:"),
             ("a copy that search can list", "p3rk5/index.html", '  <meta name="robots" content="noindex">\n', ""),
             ("a copy without its mark", "p3rk5/index.html", " data-guest", ""),
-            ("a copy that names the owner's page", "p3rk5/index.html", 'href="#otto"', 'href="https://github.com/x/otto"'),
+            ("a copy that names the owner's page", "p3rk5/index.html", 'href="https://p3rk5.com/#otto"', 'href="https://github.com/x/otto"'),
             ("a copy with a picture from elsewhere", "p3rk5/index.html", 'src="/pictures/', 'src="https://example.com/pictures/'),
             ("Home changed and the copy not", "index.html", "with a reminder to pay.</p>", "with a reminder.</p>"),
         ]:

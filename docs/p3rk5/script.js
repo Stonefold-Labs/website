@@ -52,7 +52,7 @@
     /* A page kept by the browser from before early.js was part of it can't take a crossing back, so it
        doesn't start one. */
     const on = CROSS && location.origin === SITES[side] && Boolean($('script[src$="early.js"]'));
-    const LONGEST = 40000;
+    const LONGEST = 40000, MOST = 48;   /* letters in a state, and places printed in it */
 
     const encode = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text)))
       .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -82,6 +82,8 @@
       };
       try {
         const s = JSON.parse(decode(code));
+        /* No page is this long by hand, and one made to be would stall a phone. */
+        if (list(s.log, 40).flatMap((n) => n[1]).filter((n) => n[0] === 'print').length > MOST) no();
         return {
           at: num(s.at, 0, 1e14),
           run: words(s.run),
@@ -92,7 +94,7 @@
           keys: num(s.keys, 0, FAR),
           log: list(s.log, 40).map((n) => {
             const [said, parts] = list(n, 2, 2);
-            return [said === '' ? '' : words(said), list(parts, 8).map(part)];
+            return [said === '' ? '' : words(said), list(parts, 4).map(part)];
           }),
           past: list(s.past, 30).map(words),
           beats: nums(s.beats, 100, 0, -1, 1e9),
@@ -137,7 +139,9 @@
       if (going) window.stop();
       going = false;
     }
-    return { side, read, since, leads, go, stay };
+    /* A place's address, for a link opened in a new tab: on the copy only "/" is Stonefold's own. */
+    const home = (name) => (side === 0 ? '#' + name : name === 'stonefold' ? '/' : SITES[0] + '/#' + name);
+    return { side, most: MOST, home, read, since, leads, go, stay };
   })();
   const round = (v, k = 100) => Math.round(v * k) / k;
 
@@ -1950,7 +1954,7 @@
     const [first, ...rest] = text.toLowerCase().split(/ +/), name = tidy(first);
     if (placeCalled(text)) return true;
     if (!rest.length) return MORE.includes(name) || EXTRAS.some(([word]) => word === name);
-    return ['open', 'cd', 'cat'].includes(name) && Boolean(placeCalled(rest.join(' ')));
+    return ['open', 'cd', 'cat'].includes(name) && (['~', '/'].includes(rest.join(' ')) || Boolean(placeCalled(rest.join(' '))));
   }
   /* The same words if they are known, else the first of them if that is, else nothing. */
   const plain = (text) => [text, text.split(/\s+/)[0]].find(known) || '';
@@ -1995,7 +1999,7 @@
     function row(name, note) {
       const line = el('div', 'row');
       const a = el('a', '', name);
-      a.href = '#' + name;
+      a.href = crossing.home(name);
       a.dataset.cmd = name;
       line.append(a, el('span', 'dim', note));
       return entry.appendChild(line);
@@ -2192,14 +2196,17 @@
     /* All the page shows, for the other site to draw again, and the words that lead there. */
     function pack(text, atOnce) {
       const row = $('.keys-in');
+      let places = 0;   /* the newest entries, up to as many places as a state may hold */
+      const entries = Array.from(log.children).filter((n) => made.has(n)).slice(-40).reverse()
+        .filter((n) => (places += made.get(n).parts.filter(([kind]) => kind === 'print').length) <= crossing.most).reverse();
       return {
-        run: plain(text) || headedFor(text) || 'home',
+        run: known(text) ? text : headedFor(text) || (tidy(plain(text)) === 'clear' ? 'clear' : 'home'),
         once: atOnce ? 1 : 0,
         intro: intro.hidden ? 0 : 1,
         focus: document.activeElement === input ? 1 : 0,
         top: round(form.getBoundingClientRect().top),
         keys: row ? Math.round(row.scrollLeft) : 0,
-        log: Array.from(log.children).filter((n) => made.has(n)).slice(-40).map((n) => {
+        log: entries.map((n) => {
           const { text: said, parts } = made.get(n), prints = $$('.printout', n);
           return [plain(said), parts.map((part) => {
             if (part[0] !== 'print') return part;
@@ -2514,6 +2521,12 @@
     else begin(null);
   } else if (sheet.sheet) redraw(from);
   /* After a crossing, the page is drawn once the stylesheet is here: Safari can run this before it
-     has come, and then every measure is wrong. */
-  else sheet.addEventListener('load', () => redraw(from), { once: true });
+     has come, and then every measure is wrong. Should it fail, the page is drawn without it when all
+     the rest has loaded. */
+  else {
+    let drawn = false;
+    const draw = () => { if (!drawn) { drawn = true; redraw(from); } };
+    sheet.addEventListener('load', draw);
+    window.addEventListener('load', draw);
+  }
 })();

@@ -1,7 +1,8 @@
 /* Crossing between p3rk5.com and stonefoldapp.com: the part that runs before anything is painted.
    A page that is about to be drawn again from the state in its address (see "Crossing" in script.js)
    stays unpainted until script.js has drawn it, so the page before it stays on screen instead of an
-   empty one. The address is put right at once, so the state is never seen, saved or linked to.
+   empty one. The address is put right at once, so the state isn't left there to be seen or linked to.
+   (A browser's own history may still keep the link it came in.)
    The copy of this page on Stonefold's site is marked data-guest. It is only for someone who comes
    from p3rk5.com: opened in any other way, it goes to that site's own Home. */
 (() => {
