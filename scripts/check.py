@@ -1275,7 +1275,7 @@ def self_test():
             ("a copy without its mark", "p3rk5/index.html", " data-guest", ""),
             ("a copy that names the owner's page", "p3rk5/index.html", 'href="#otto"', 'href="https://github.com/x/otto"'),
             ("a copy with a picture from elsewhere", "p3rk5/index.html", 'src="/pictures/', 'src="https://example.com/pictures/'),
-            ("Home changed and the copy not", "index.html", "each bill appears", "every bill appears"),
+            ("Home changed and the copy not", "index.html", "with a reminder to pay.</p>", "with a reminder.</p>"),
         ]:
             before = (site / where).read_text(encoding="utf-8")
             after = before.replace(old, new, 1)
