@@ -49,7 +49,9 @@
   const crossing = (() => {
     const SITES = ['https://p3rk5.com', 'https://stonefoldapp.com'];
     const side = root.hasAttribute('data-guest') ? 1 : 0;
-    const on = CROSS && location.origin === SITES[side];
+    /* A page kept by the browser from before early.js was part of it can't take a crossing back, so it
+       doesn't start one. */
+    const on = CROSS && location.origin === SITES[side] && Boolean($('script[src$="early.js"]'));
     const LONGEST = 40000;
 
     const encode = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text)))

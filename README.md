@@ -2,7 +2,7 @@
 
 > **The launch version (written 2026-11-21) is live for the owner's review, at his word that day.** It describes the app on launch day, sync included, so it is not to be announced or linked until the app ships. The old site is tagged `pre-launch-site-2026-11-21`. See `LAUNCH-BRANCH.md`.
 
-The public site for stonefoldapp.com (before 2026-11-18, stonefoldlabs.com, which now redirects here): a home page that presents Stonefold, the company's one app, a privacy page and a support page. Hand-written HTML and one stylesheet. No build step, no cookies, no analytics, nothing loaded from anyone else. One small script of our own, the theme picker.
+The public site for stonefoldapp.com (before 2026-11-18, stonefoldlabs.com, which now redirects here): a home page that presents Stonefold, the company's one app, a privacy page and a support page. Hand-written HTML and one stylesheet. No build step, no cookies, no analytics, nothing loaded from anyone else. A few small scripts of our own.
 
 It exists for three reasons, in order: Apple requires an organization to have a public website and an e-mail address on its own domain before it can enroll in the Developer Program; the app's App Store listing needs a privacy policy URL and a support URL; and people should be able to see what Stonefold Labs makes.
 
@@ -17,6 +17,7 @@ docs/              the published pages (GitHub Pages only publishes a folder wit
   pictures/          pictures of the app: 9 Mac and 7 iPhone shots, each in the site's 2 looks, tide and frost (since 2026-12-19)
   privacy/index.html https://stonefoldapp.com/privacy/
   support/index.html https://stonefoldapp.com/support/
+  p3rk5/             a copy of p3rk5.com's page, for people who choose Stonefold there (2026-12-26); made in p3rk5.com's repo, never edited here (`CLAUDE.md`, last section)
   404.html           shown for any address that doesn't exist
   styles.css
   theme.js           the theme key: Tide or Frost (the picker's menu went on 2026-12-19; flip.js, the tilting row of pictures, on 2026-12-18)

@@ -1,3 +1,24 @@
-# Address change with p3rk5.com (being built, branch `address-change`)
+# Address change with p3rk5.com (branch `address-change`)
 
-Choosing Stonefold on p3rk5.com makes the address bar show stonefoldapp.com while the page looks as if nothing happened, and choosing anything else there brings p3rk5.com back the same way. This note is filled in as it is built.
+Choosing Stonefold on p3rk5.com makes the address bar show stonefoldapp.com while the page looks as if nothing happened, and choosing anything else there brings p3rk5.com back the same way.
+
+## How it works
+1. p3rk5.com's script packs what the page shows (look, printed commands, scroll, koi, pictures by name) into the part of a link after the `#`, and opens `stonefoldapp.com/p3rk5/#...`.
+2. The browser keeps the old page on screen until the new one is ready to paint. `docs/p3rk5/early.js` hides the new page, takes the state out of the address (it becomes plain `/`), and `script.js` draws the page as it was and shows it.
+3. The way back is the same, to `p3rk5.com/#...`.
+
+`early.js` stands after the stylesheet in the head on purpose: ahead of it, Safari ran the script before the stylesheet was in and showed an empty page for about 30 ms in 5 of 25 first switches. After the move, 0 of 60.
+
+## What the browser's own keys do
+- **Reload** at stonefoldapp.com: Stonefold's own Home. At p3rk5.com: the place its address names.
+- **Back and Forward:** between the two sites, each page as it was left. If the browser has let go of the page: Stonefold's Home, or the place p3rk5.com's address names.
+- **A direct link to p3rk5.com/#stonefold** arrives here and leaves no extra step for Back.
+- **No network:** nothing is opened; Stonefold shows in place on p3rk5.com.
+
+## Changing it
+- Off: in p3rk5.com's `script.js`, `const CROSS = true;` becomes `false`. Publish p3rk5.com. This site can stay as it is: nobody is sent to the copy any more. (`check-live.sh` then says the two scripts differ until the copy is written again.)
+- After any change to p3rk5.com's page, or to Home's first section: in p3rk5.com's repo run `python3 check.py --write-copy <this docs folder>`, put the new SHA-256s into `COPY_SHA256` in `scripts/check.py`, run it and its `--self-test`, publish this site, wait until it is live, then publish p3rk5.com.
+- Order matters: p3rk5.com published first would send people to a page that isn't there yet.
+
+## Wording
+Two pages' privacy words changed: `docs/privacy/index.html` here (one new paragraph, two half sentences, the date) and the privacy section of p3rk5.com.

@@ -43,6 +43,16 @@ while IFS= read -r file; do
   fi
 done < <(find docs -type f ! -name '.DS_Store' | sort)
 
+# The copy of p3rk5.com's page runs the scripts p3rk5.com runs. (They differ while only this site has been published:
+# p3rk5.com goes second.)
+for name in script.js early.js; do
+  if curl -sSf --max-time 20 -o "$tmp/theirs" "https://p3rk5.com/$name" && cmp -s "$tmp/theirs" "docs/p3rk5/$name"; then
+    say_ok "https://p3rk5.com/$name is exactly docs/p3rk5/$name"
+  else
+    say_bad "https://p3rk5.com/$name is not docs/p3rk5/$name (publish p3rk5.com too, or write the copy again)"
+  fi
+done
+
 # 2. A page that doesn't exist gets the 404 page.
 code="$(curl -sS --max-time 20 -o "$tmp/missing" -w '%{http_code}' "$SITE/no-such-page-$$")"
 if [ "$code" = "404" ] && cmp -s "$tmp/missing" docs/404.html; then
