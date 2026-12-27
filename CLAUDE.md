@@ -179,6 +179,6 @@ The owner tried a trial of it in the chat "p3rk5.com — address-change trial, S
 - **Nobody lands on it by accident.** Opened without a state from p3rk5.com, or with one that isn't right in every part, or with scripts off, it leads to Home. Home and every other page are as they were.
 - **The state comes in a link that anyone can write,** so the page shows nothing out of it: only command words and lines the script already knows, and numbers. Never loosen that (`read` in `script.js`).
 - **Reload shows Home.** The address is plain `/` once the page is drawn.
-- **It doesn't name the owner.** Otto's links and its one line of address do on p3rk5.com; here they lead back there and the line reads "github.com/…/otto.git".
+- **It doesn't name the owner.** Otto's links and its one line of address do on p3rk5.com; here they lead back there and the line has a dot for each letter of the name, so that it wraps in the same place.
 - **When Home's first section changes,** `scripts/check.py` fails until the copy is brought along: change Home, bring p3rk5.com's page up to date, write the copy, pin it, publish this site, then p3rk5.com.
 - **The Privacy page** (27 December 2026) says what passes between the two sites (drafted by Sonnet from the facts, checked).
