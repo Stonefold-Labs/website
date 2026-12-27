@@ -35,9 +35,10 @@
 
   /* ── Crossing ───────────────────────────────────────────────────
      Choosing Stonefold here really goes to stonefoldapp.com, and choosing anything else there really
-     comes back, while the page looks as if nothing happened. Both sites serve this same page (the
-     copy there is /p3rk5/, marked data-guest). All the page shows is packed in the link's # part,
-     which a browser never sends to a server, and the page over there draws itself from that.
+     comes back, while the page looks as if nothing happened. Both sites serve this same page (there
+     it is the Home, marked data-guest). All the page shows is packed in the link's # part, which a
+     browser never sends to a server, and the page over there draws itself from that. With no state,
+     this page opens with the list of places, and the one there opens with Stonefold printed.
 
      To turn it all off, put false here: Stonefold then shows in place, on p3rk5.com.
 
@@ -135,7 +136,7 @@
        (The "?" makes it a load, not a jump within the page. early.js takes it out again.) */
     function go(state, pictures, here) {
       const to = here ? side : 1 - side;
-      const url = SITES[to] + (to ? '/p3rk5/' : here ? '/?' : '/') + '#p1=' + (root.dataset.theme || 'auto') + '=' +
+      const url = SITES[to] + (here ? '/?' : '/') + '#p1=' + (root.dataset.theme || 'auto') + '=' +
         pictures.join('.') + '=' + encode(JSON.stringify({ ...state, at: Date.now() }));
       going = true;
       location.replace(url);
@@ -146,7 +147,7 @@
       if (going) window.stop();
       going = false;
     }
-    /* A place's address, for a link opened in a new tab: on the copy only "/" is Stonefold's own. */
+    /* A place's address, for a link opened in a new tab: on Stonefold's site only "/" is its own. */
     const home = (name) => (side === 0 ? '#' + name : name === 'stonefold' ? '/' : SITES[0] + '/#' + name);
     return { side, most: MOST, home, read, since, leads, leaving, go, stay };
   })();
@@ -2500,11 +2501,34 @@
     };
     window.addEventListener('hashchange', () => {
       const name = asked();
-      if (!name) return;
-      run(name);
+      if (name) run(name);
+      else pictured();
     });
+    /* Stonefold's own site opens with Stonefold printed, as if its name had just been typed. */
+    function openAtStonefold() {
+      intro.hidden = true;
+      begin('stonefold', 'entry printed still');
+      print('stonefold');
+      log.appendChild(entry);
+      past.push('stonefold');
+      at = past.length;
+      pictured();
+      if (!asked() || asked() === 'stonefold') address('');
+    }
+    /* An old link there to one of the pictures (/#picture-mac-3) shows that picture. */
+    function pictured() {
+      const win = $$('.win', log).pop(), key = win && $$('.set a', win).find((n) => n.getAttribute('href') === location.hash);
+      if (crossing.side === 0 || !key) return;
+      const see = () => { if (win.getBoundingClientRect().bottom > inSight()) show(win, true); };
+      pick(key, true);
+      see();
+      /* Again once the stylesheet is surely here (see below). */
+      if (document.readyState !== 'complete') window.addEventListener('load', see, { once: true });
+      address('');
+    }
     if (from) unpack(from);
-    else if (asked()) {
+    else if (crossing.side === 1) openAtStonefold();
+    if (!from && asked()) {
       run(asked(), true);
       /* Safari can run this script before the stylesheet has arrived, so the place was just put
          in sight by measures that were not yet true (a long place ended up scrolled past its own
@@ -2563,16 +2587,12 @@
   }
   /* Should anything go wrong while it is drawn, the page is asked for afresh, with no state. */
   function redraw(from) {
-    try { begin(from); } catch (err) {
-      if (crossing.side === 1) location.replace('/');
-      else location.reload();
-    }
+    try { begin(from); } catch (err) { location.reload(); }
   }
   const from = crossing.read(), sheet = $('link[rel="stylesheet"]');
   if (!from) {
-    /* The copy on Stonefold's site is only for someone who came with a state this page made. */
-    if (crossing.side === 1) location.replace('/');
-    else begin(null);
+    /* At /p3rk5/ on Stonefold's site early.js has just asked for its Home: nothing to draw. */
+    if (crossing.side === 0 || location.pathname === '/') begin(null);
   } else if (sheet.sheet) redraw(from);
   /* After a crossing, the page is drawn once the stylesheet is here: Safari can run this before it
      has come, and then every measure is wrong. Should it fail, the page is drawn without it when all

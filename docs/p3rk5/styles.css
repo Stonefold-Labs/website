@@ -252,6 +252,10 @@ html:not(.js) .js-only { display: none !important; }
 .entry { max-width: 76ch; }
 .entry + .entry, #shelf .entry, #log .entry { margin-top: 30px; }
 
+/* With the first lines away (after clear, and on stonefoldapp.com, which opens at Stonefold), what is
+   printed first takes their place at the top. */
+#intro[hidden] ~ :is(#shelf, #log) > .entry:first-child { margin-top: 0; }
+
 /* Two places printed by one command (projects) keep the same space between them. */
 .printout + .printout { margin-top: 30px; }
 
@@ -534,11 +538,9 @@ h2 {
 }
 
 /* ───────── Stonefold's Home ─────────
-   Stonefold's section is the Home of its own site, stonefoldapp.com, and is to look here exactly as
-   it does there: the same sizes, spaces and colours, in Tide and in Frost. So the rules below are
-   that site's own (the end of its styles.css), written with this page's colours, which are the
-   same ones. If that site's Home changes its look, these change with it. The words and pictures
-   are compared by check.py; the look is not, so compare the two pages side by side.
+   Stonefold's section is also the Home of its own site, stonefoldapp.com, which serves this page and
+   this stylesheet. There its headline is the page's first heading (h1), here it is an h2. The sizes,
+   spaces and colours are the ones the rest of that site has.
    Widths: two columns from 960px, the Mac's pictures from 720px, the iPhone's alone below that. */
 .sf {
   display: grid;
@@ -550,7 +552,7 @@ h2 {
 .sf .words { min-width: 0; }
 .sf img, .sf svg { display: block; }
 
-.sf h2 {
+.sf :is(h1, h2) {
   font: 700 clamp(24px, 6vw, 30px)/1.16 var(--mono);
   letter-spacing: -.045em;
   text-wrap: balance;
@@ -612,9 +614,10 @@ h2 {
   mask: var(--sf-name) 0 0 / 100% 100% no-repeat;
 }
 
-/* The Guide button, with the bellwether. It leads to the guide on Stonefold's own site. */
+/* The Guide button, with the bellwether, and beside it two small keys: Stonefold's own Privacy page and
+   its Support page. All three are pages of Stonefold's site. */
 .sf .go { display: flex; margin-top: 22px; }
-.sf .actions { display: flex; gap: 10px; }
+.sf .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .sf .button {
   display: inline-flex;
   align-items: center;
@@ -714,7 +717,7 @@ h2 {
 
 /* The keys under the pictures. */
 .sf .chips { display: flex; align-items: flex-start; gap: 8px; padding-top: 12px; }
-.sf .chips a {
+.sf .chips a, .sf .small {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -727,7 +730,7 @@ h2 {
   font: 500 13px/1.4 var(--mono);
   text-decoration: none;
 }
-.sf .chips a:hover { border-color: var(--line-strong); }
+.sf .chips a:hover, .sf .small:hover { border-color: var(--line-strong); }
 .sf .chips .set { display: flex; flex: 1 1 0; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .sf .chips .devs { display: flex; flex: none; gap: 8px; }
 .sf .chips .dev { color: var(--muted); }
@@ -786,13 +789,13 @@ h2 {
 #picture-iphone-7:target ~ .win-bar .win-title::before { content: "notes"; }
 
 @media (max-width: 719.98px) {
-  .sf .chips a { min-height: 36px; }
+  .sf .chips a, .sf .small { min-height: 36px; }
   .sf .chips .set-mac, .sf .chips .devs { display: none; }
   .sf .chips .set-phone { display: flex; }
 }
 @media (min-width: 960px) {
   .sf { grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); gap: 44px; }
-  .sf h2 { font-size: clamp(24px, 2.36vw, 34px); line-height: 1.12; }
+  .sf :is(h1, h2) { font-size: clamp(24px, 2.36vw, 34px); line-height: 1.12; }
 }
 /* In a short window on a computer, as there: a little less room over the second paragraph and the button. */
 @media (min-width: 960px) and (max-height: 730px) {
@@ -919,11 +922,11 @@ h2 {
    because Safari won't type into one that can't be selected.) */
 @media (pointer: coarse) {
   body, .screen .headline, .screen .grad-line { -webkit-user-select: none; user-select: none; }
-  .screen :is(p, h2, h3, a, dt, dd, pre, .dim, .foot):not(.headline), .headline span, #cmd {
+  .screen :is(p, h2, h3, a, dt, dd, pre, .dim, .foot):not(.headline), .headline span, .sf h1, #cmd {
     -webkit-user-select: text;
     user-select: text;
   }
-  .screen :is(p, h2, h3, .foot) { width: fit-content; }
+  .screen :is(p, h2, h3, .foot), .sf h1 { width: fit-content; }
   .row, .facts > div { justify-items: start; }
 
   /* Solid here, with no blur. Safari on an iPhone takes the colour behind the clock and behind its
