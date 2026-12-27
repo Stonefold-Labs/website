@@ -30,7 +30,7 @@ In p3rk5.com, so on both sites:
 Here:
 - `docs/app-store-badge.svg`, the same file, served from this site.
 - `docs/index.html` and `docs/p3rk5/`, written again from that branch.
-- The Smart App Banner tag (`apple-itunes-app`, app id 6840405495) on Home, Guide, Privacy and Support (the owner, 2026-12-15). On Home it is among the head lines that are this repo's. It is not on p3rk5.com.
+- The Smart App Banner tag (`apple-itunes-app`, app id 6840405495) on Guide, Privacy and Support (the owner, 2026-12-15). **Not on Home** (the owner, 2026-12-27: "Leave it off Home"): p3rk5.com has no banner, so one here could move the page as someone crosses between the sites on an iPhone, and the badge is there already.
 - The guide: the answer "When is Stonefold out?" and its two list entries (down the left, and in "Browse the guide" on a phone) are gone; the search index is rebuilt.
 - `scripts/check.py`: the badge is pinned (`BADGE_SHA256`); it and the credit line stand once each in Stonefold's section on Home, word for word (`BADGE_TAG`, `CREDIT`), and nowhere else. "App Store" and "download" are still refused everywhere else. Nine more planted faults in the self-test.
 
@@ -42,7 +42,7 @@ Until launch, when either `main` moves, merge it into its launch branch (never r
 
 1. In p3rk5.com's launch worktree: `git merge origin/main`.
 2. In this repo's launch worktree: `git merge origin/main`. Clashes to expect, and what to do:
-   - `docs/index.html` and `docs/p3rk5/`: take `main`'s, put the banner line back just above Home's canonical link, and go on to step 3, which makes the rest.
+   - `docs/index.html` and `docs/p3rk5/`: take `main`'s, and go on to step 3, which makes the rest.
    - `COPY_SHA256` in `scripts/check.py`: take either; step 3 replaces them. Elsewhere in that file keep every rule and pin `main` has and add back only what is listed above.
    - `docs/guide/index.html`: take `main`'s text and take out "When is Stonefold out?" and its two list entries again, then rebuild the search index with `check.guide_index_text` (never by hand).
 3. Write Home again (`--write-copy`, above), read the difference, and put in the new SHA-256s (`shasum -a 256 docs/p3rk5/*`).
@@ -59,7 +59,7 @@ Until launch, when either `main` moves, merge it into its launch branch (never r
 6. **Then p3rk5.com,** as soon as step 5 passes. Between the two pushes only this site has the badge, so the crossing jumps a little: keep it short. In that repo run `python3 check.py` (now without `--there`: it reads the live stonefoldapp.com and must be all ok), merge its launch branch into `main` with `--no-ff`, and push, on his yes.
 7. Wait a minute or two, then `python3 check.py --live` there, and `scripts/check-live.sh` here once more. Browsers keep the old files for up to 10 minutes.
 8. Look at both live sites, wide and at phone width, in Tide and in Frost (the "theme" key): the badge opens the store page from both; crossing by `stonefold` and back moves nothing; the guide has no "When is Stonefold out?" in the page, down the left, or in "Browse the guide".
-9. **On an iPhone, in Safari:** the banner shows at the top of stonefoldapp.com. It could not be tried before: Apple says banners don't appear in the simulator, nor for an app that isn't available. p3rk5.com has none, so see whether it moves the page as you cross. If it does, take the banner line off Home only (the badge is there already) and leave it on Guide, Privacy and Support.
+9. **On an iPhone, in Safari:** the banner shows at the top of Guide, Privacy and Support, and not on Home. It could not be tried before: Apple says banners don't appear in the simulator, nor for an app that isn't available. Cross between the two sites there too: nothing should move.
 10. Privacy page: its date is 27 December 2026. This branch changes nothing a reader of it sees, so the date stays.
 11. **Family Sharing.** On the store page's "Supports" section, see whether Family Sharing is listed. Read it there and nowhere else: never install the App Store version on the owner's devices to find out. They run newer TestFlight builds, and 1.0 refuses the notes file those builds have written. Only then change the guide's "Does one purchase cover my family?" (`#decide-does-one-purchase-cover-my-family`). It says "Each person buys it for their own devices" today and may be wrong. Leave it alone until you have seen the page. Rebuild the search index and run `scripts/check.py` after any guide change.
 12. Update `CLAUDE.md` and `README.md` here, which still say the app is not available, and this file (delete it once launch is done), only with the owner's word.
