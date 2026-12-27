@@ -13,6 +13,7 @@ something the house rules (../Stonefold/HOUSE-RULES.md §4) don't allow yet.
 import hashlib
 import json
 import re
+import shutil
 import sys
 import tempfile
 from html.parser import HTMLParser
@@ -37,13 +38,17 @@ CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; 
 
 # Apple's "Download on the App Store" badge (release day; the owner, 2026-12-23: "Yes, use the badge"): Apple's own black
 # US English artwork, from toolbox.marketingtools.apple.com, which Apple says may not be changed. So its exact bytes are
-# pinned, and its hidden title, which holds the word "download", is not read. It stands on Home, inside the one store
-# link, and nowhere else, with Apple's own words as its alt text.
+# pinned, and its hidden title, which holds the word "download", is not read. It stands in Stonefold's section on Home,
+# inside the one store link, and nowhere else, with Apple's own words as its alt text; and the line crediting Apple's
+# trademarks, which Apple asks for with it, stands once in the same section. Both are written in p3rk5.com's repo, like
+# the rest of that section. "App Store" and "download" are still refused everywhere else.
 BADGE_FILE = "app-store-badge.svg"
 BADGE_SHA256 = "a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f"
 STORE_LINK = "https://apps.apple.com/app/id6840405495"
-BADGE_TAG = (f'<a class="store" href="{STORE_LINK}" rel="noreferrer">'
-             f'<img src="/{BADGE_FILE}" width="132" height="44" alt="Download on the App Store"></a>')
+BADGE_TAG = (f'<a class="store" href="{STORE_LINK}" rel="noopener noreferrer">'
+             f'<img fetchpriority="high" decoding="sync" src="/{BADGE_FILE}" width="132" height="44" alt="Download on the App Store"></a>')
+CREDIT = ('<p class="credit">Apple, the Apple logo, App Store, Face ID, iCloud, iCloud Keychain, iPad, '
+          'iPadOS, iPhone, Mac, macOS, Swift, Touch ID, and Xcode are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>')
 
 # The one font file (the owner, 2026-11-21: "Draw our own heading font from the logo"): Stonefold Display, drawn from the
 # wordmark's own letters (scripts/build-font.py makes it), served from this site, and the only font file there is. Its
@@ -68,12 +73,13 @@ THEME_JS_SHA256 = "a9fc64a2a6b3bb51d5ec3db848c803f3453bf44ee06c66ce57a6358904bba
 BACKDROP_JS = "/backdrop.js"
 BACKDROP_JS_SHA256 = "e20b0500b11349d3837e36cb94f5c077dedb59c6586f5e5e1c200af1c2cc3f0a"
 PAGE_SCRIPTS = [THEME_JS, BACKDROP_JS]
-# The word that unscrambles in Home's headline (the owner, 2026-12-18: "can you make the "private" do the same animation
-# as the "minds it own business" on p3rk5.com?"): a script on Home only. It is pinned like theme.js, and may reach no
-# network, keep nothing, make nothing, and set nothing on the page but the characters being shown.
-HEADLINE_JS = "/headline.js"
-HEADLINE_JS_SHA256 = "aba7c8ecd4df8cc2ab096c600c469ad05e70f21acbda4bbff6b632c7caee89b8"
-HOME_SCRIPTS = PAGE_SCRIPTS + [HEADLINE_JS]
+# What keeps Home's look and the other pages' the same (2026-12-27, when Home became p3rk5.com's page opened at
+# Stonefold, on the owner's "Opened at Stonefold"). That page keeps nothing, so this script of our own reads the word
+# theme.js keeps and writes it when the reader changes the look on Home. It is on Home and nowhere else, pinned like
+# theme.js, and may keep that one word and nothing more. (The headline's word unscrambled by docs/headline.js until
+# then; the page's own script does it now, and that file is gone.)
+LOOK_JS = "/look.js"
+LOOK_JS_SHA256 = "a508d729f684d952a2d76b9cb7c9bf273b1d07a2f50351ecbcfa17f34dcaa58a"
 # The cursor's blink in the stylesheet (the owner, the same message: "can you make the cursor thing after stonefold blink
 # like on p3rk5.com?"), word for word, with its stop for anyone who asks for less motion. Any animation but this
 # and PULSE is refused.
@@ -123,7 +129,7 @@ MOVED_TO_GUIDE = {"how-it-works", "questions"}
 # An old page whose section has since left Home too (About, the owner, 2026-11-25: "get rid of this"): its address
 # leads to the top of Home.
 GONE_SECTIONS = {"about", "why"}  # Why Stonefold went too, the same day ("remove this section")
-ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS + HOME_SCRIPTS)
+ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS)
 # The theme key (the owner, 2026-12-19, to the plan that matched this site's frame to p3rk5.com's: "Build website
 # preview"). The site has two themes, Tide and Frost, since 2026-12-18 ("we are just going to have tide and frost as
 # themes from here on out"), so the picker, one button that opened a menu with a button for each theme, on Home only
@@ -132,6 +138,25 @@ ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS + HOME_SCRIPTS)
 # sends a reader on has no key.
 THEME_KEY = "theme-toggle"
 SUPPORT = "mailto:support@stonefoldapp.com"
+
+# Home is p3rk5.com's page, opened at Stonefold (the owner, 2026-12-27: "Opened at Stonefold / Same page and keys as
+# p3rk5.com; Stonefold shows first"). Choosing Stonefold on p3rk5.com comes to Home, which then draws that page again
+# just as it was, so that only the address changes (since 2026-12-26); choosing anything else on it goes back. It is
+# not written here: p3rk5.com's own repo makes it (python3 check.py --write-copy <this docs folder>), all but the lines
+# from its title to its canonical link, which are written here and left as they are. Its stylesheet and scripts are in
+# docs/p3rk5/, with the same page once more, for links made before Home was that page: opened there with nothing
+# to draw, it leads to Home. So Home and that folder are held to rules of their own, in check_home and check_copy,
+# instead of a page's. Every file is pinned: after p3rk5.com's page changes, write it again, read the difference, and
+# put the new SHA-256s here (shasum -a 256 docs/p3rk5/*). Home itself needs no pin: it must be the pinned page, word
+# for word, but for those lines and the one script above. scripts/check-live.sh compares the scripts with p3rk5.com's.
+COPY = "p3rk5"
+COPY_SHA256 = {
+    "index.html": "6e7693ce1d26cf6d7152c920df46e8f7a73c5ac1b3e4a548307d82cae7103024",
+    "styles.css": "c9266544105a76615ea3dd6536aa783fa0a92175525e26303f289b6edc5b7c24",
+    "script.js": "29f0021d16714ff8a86ca643f6f7318ce38df638660b832e34b1f27f7adacc5d",
+    "early.js": "fe325b86b70ff28f13d4e0453c12d14dc7263e3870dc2c1968fa941afe2eed7f",
+    "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
+}
 
 # Every link that leaves the site is listed here, so a new one is a decision.
 OUTSIDE_LINKS = {
@@ -143,8 +168,6 @@ OUTSIDE_LINKS = {
     "https://reportaproblem.apple.com/",
     # Every footer's "© 2026 p3rk5" links to the page listing the owner's projects (2026-12-18).
     "https://p3rk5.com",
-    # Release day: the one App Store link, on Home's badge only (STORE_LINK below holds it there).
-    "https://apps.apple.com/app/id6840405495",
 }
 
 # The only files that may be published. A .jpg is a picture of the app (the owner, 2026-11-13),
@@ -180,7 +203,7 @@ NOT_YET = [
     (r"\bsharing\b", "house rules §4: sharing wording waits until it ships"),
     (r"data not collected", "house rules §4: waits until a privacy label is live"),
     # The app is not released.
-    (r"download|available (on|now|in|for)|testflight|\bbuy\b|\bget it\b|pre.?order|coming soon", "the app is not released; nothing may read as available"),
+    (r"download|available (on|now|in|for)|app store|testflight|\bbuy\b|\bget it\b|pre.?order|coming soon", "the app is not released; nothing may read as available"),
     # The one price is the owner's, 2026-11-25 ("Yes, $29.99", after the price research; $24.99 from 2026-11-18 until then):
     # $29.99, paid once, for iPhone, iPad and Mac together.
     (r"\$(?!29\.99(?!\d))\s?\d|[€£]\s?\d", "no price on the site but the owner's one: $29.99"),
@@ -280,7 +303,7 @@ class Page(HTMLParser):
             self.scripts += 1
             self.script_srcs.append(a.get("src"))
             if attrs != [("src", a.get("src"))] or a.get("src") not in ALLOWED_SCRIPTS:
-                self.problems.append(f"<script>: the only scripts are <script src=\"{THEME_JS}\"></script>, <script src=\"{BACKDROP_JS}\"></script>, on Home <script src=\"{HEADLINE_JS}\"></script> and, on the guide's pages, its search")
+                self.problems.append(f"<script>: the only scripts are <script src=\"{THEME_JS}\"></script>, <script src=\"{BACKDROP_JS}\"></script>, and, on the guide's pages, its search")
         elif tag == "button":
             self.buttons += 1
             if a.get("id") != THEME_KEY:
@@ -401,7 +424,7 @@ def sitemap_text(site):
     paths = []
     for file in sorted(site.rglob("*.html")):
         parts = file.relative_to(site).parts
-        if file.name != "index.html" or (parts[:1] == ("guide",) and len(parts) == 4) or parts[:1] in OLD_PAGES:
+        if parts[:1] == (COPY,) or file.name != "index.html" or (parts[:1] == ("guide",) and len(parts) == 4) or parts[:1] in OLD_PAGES:
             continue
         paths.append(own_path(parts))
     paths.sort(key=lambda path: (path != "/", path))
@@ -450,10 +473,9 @@ def check_page(site, file):
     in_guide = parts[:1] == ("guide",) and not stub
     # The theme key is on every page a person reads, once (THEME_KEY above). A page that only sends a reader on has none.
     # Every page loads theme.js, so the theme chosen on one is worn on all.
-    on_home = parts == ("index.html",)
-    expected = GUIDE_SCRIPTS if in_guide else HOME_SCRIPTS if on_home else PAGE_SCRIPTS
+    expected = GUIDE_SCRIPTS if in_guide else PAGE_SCRIPTS
     if page.script_srcs != expected:
-        problems.append(f"scripts {page.script_srcs}; a page loads the theme script and the backdrop, in that order, then Home the headline's script and the guide's page its search")
+        problems.append(f"scripts {page.script_srcs}; a page loads the theme script and the backdrop, in that order, then the guide's page its search")
     if (stub or old_page) and page.buttons:
         problems.append("an old address that only sends a reader on has no theme key")
     if not (stub or old_page) and page.buttons != 1:
@@ -504,12 +526,8 @@ def check_page(site, file):
         if landmark not in page.landmarks:
             problems.append(f"no <{landmark}>")
 
-    # The store link and Apple's badge come together, written one way, once, on Home.
-    rest = file.read_text(encoding="utf-8")
-    if on_home:
-        rest = rest.replace(BADGE_TAG, "", 1)
-    if STORE_LINK in rest or BADGE_FILE in rest:
-        problems.append("the App Store link and Apple's badge stand together, once, on Home only (BADGE_TAG)")
+    if STORE_LINK in raw or BADGE_FILE in raw:
+        problems.append("the App Store link and Apple's badge stand on Home only")
 
     for href, attrs in page.links:
         if href.startswith("mailto:"):
@@ -562,10 +580,10 @@ def check_js(site, file):
         return check_search_index(site, file)
     if name == BACKDROP_JS:
         return check_backdrop_js(file)
-    if name == HEADLINE_JS:
-        return check_headline_js(file)
+    if name == LOOK_JS:
+        return check_look_js(file)
     if name != THEME_JS:
-        return ["the only scripts are the theme key's, the backdrop, the headline's, the guide's search and its index"]
+        return ["the only scripts are the theme key's, the backdrop, Home's look, the guide's search and its index"]
     js = file.read_bytes()
     problems = []
     if hashlib.sha256(js).hexdigest() != THEME_JS_SHA256:
@@ -602,21 +620,24 @@ def check_backdrop_js(file):
     return problems
 
 
-def check_headline_js(file):
+def check_look_js(file):
     js = file.read_bytes()
     problems = []
-    if hashlib.sha256(js).hexdigest() != HEADLINE_JS_SHA256:
+    if hashlib.sha256(js).hexdigest() != LOOK_JS_SHA256:
         problems.append("it changed. Read it, and if it is right, put its new SHA-256 in scripts/check.py")
+    # It asks the browser one thing: whether the reader has pressed or typed anything on this page yet.
+    js = js.replace(b"window.navigator.userActivation", b"")
     for pattern, why in [
         (rb"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\.src\b|\.href\b|location|navigator|import|https?:", "it may not reach the network"),
-        (rb"cookie|localStorage|sessionStorage|indexedDB|caches", "it may keep nothing"),
-        (rb"eval|Function\(|innerHTML|outerHTML|insertAdjacentHTML|createElement|document\.write|setTimeout|setInterval", "it may not make anything or run code"),
-        (rb"(textContent|innerText|nodeValue)\s*=[^=]", "it may not change the page's words"),
+        (rb"cookie|indexedDB|sessionStorage|caches", "it may keep nothing but the one word in localStorage"),
+        (rb"eval|Function\(|innerHTML|outerHTML|insertAdjacentHTML|createElement|document\.write|setTimeout|setInterval", "it may not make or run code"),
     ]:
         if re.search(pattern, js):
             problems.append(why)
-    if set(re.findall(rb"setAttribute\(\s*\"([^\"]*)\"", js)) - {b"data-shown"}:
-        problems.append("it may set only data-shown, the characters being shown")
+    if len(re.findall(rb"localStorage", js)) != len(re.findall(rb"localStorage\.(?:get|set)Item\(\"theme\"", js)):
+        problems.append("it may remember only \"theme\"")
+    if set(re.findall(rb"setAttribute\(\s*\"([^\"]*)\"", js)) - {b"data-theme"}:
+        problems.append("it may set only the look")
     return problems
 
 
@@ -704,8 +725,10 @@ class _Topics(HTMLParser):
 
 
 def _plain(source):
-    """The page as the words say it: the logo's <span class="wm"> around the name is only how it is set."""
-    return source.replace('<span class="wm">Stonefold</span>', "Stonefold")
+    """The page as the words say it: the logo's <span class="wm"> around the name is only how it is set, and so is
+    the colour a part's name wears (<span class="part-budget"> and the other three)."""
+    source = source.replace('<span class="wm">Stonefold</span>', "Stonefold")
+    return re.sub(r'<span class="part-(?:budget|calendar|reminders|notes)">([^<]*)</span>', r"\1", source)
 
 
 def _words(text):
@@ -779,12 +802,14 @@ def check_ico(file):
 
 
 def check_svg(file):
-    svg = file.read_text(encoding="utf-8")
-    problems = []
     if file.name == BADGE_FILE:
-        if hashlib.sha256(file.read_bytes()).hexdigest() != BADGE_SHA256:
-            problems.append("Apple's badge isn't the artwork Apple supplied: it may not be changed")
-        return problems
+        whole = hashlib.sha256(file.read_bytes()).hexdigest() == BADGE_SHA256
+        return [] if whole else ["Apple's badge isn't the artwork Apple supplied: it may not be changed"]
+    return svg_problems(file.read_text(encoding="utf-8"))
+
+
+def svg_problems(svg):
+    problems = []
     if re.search(r"<script|<foreignObject|<image|<use|href=|\son\w+=|<style|<text|font|url\((?!#[a-z]+\))", svg, re.IGNORECASE):
         problems.append("the picture may hold only shapes (no scripts, links, styles, or words set in a font)")
     problems += check_words(re.sub(r"<[^>]+>", " ", svg), a_page=False)
@@ -827,19 +852,145 @@ def check_jpg(site, file):
     return ["a damaged JPEG"]
 
 
+# Home's own lines, from its title to its canonical link, and what stands in their place on the page in docs/p3rk5/.
+OWN_LINES = re.compile(r'<title>.*?<link rel="canonical"[^>]*>', re.S)
+COPY_LINES = """<title>Stonefold</title>
+  <meta name="robots" content="noindex">
+  <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>"""
+EARLY_TAG = '<script src="/p3rk5/early.js"></script>'
+# Where a link on Home may lead outside this site: p3rk5.com and its places. (The other is Home's own address in full.)
+HOME_LINKS = re.compile(r"https://p3rk5\.com(?:/#[a-z]+)?|https://stonefoldapp\.com")
+
+
+def check_home(site, file):
+    """Home: the pinned page in docs/p3rk5/, word for word, with its own first lines and the script that keeps the look."""
+    raw, problems = file.read_text(encoding="utf-8"), []
+    own = OWN_LINES.search(raw)
+    if not own:
+        return ["it has no title, or no canonical link after it"]
+    made = ((site / COPY / "index.html").read_text(encoding="utf-8").replace(COPY_LINES, own.group(0))
+            .replace(EARLY_TAG, f'{EARLY_TAG}\n  <script src="{LOOK_JS}"></script>'))
+    if raw != made:
+        problems.append("it is not p3rk5.com's page as docs/p3rk5/ has it: change that page in its own repo and write it here again (python3 check.py --write-copy there)")
+    # Its own lines say what the page is, to a search engine and in a link preview, and do nothing else.
+    head = Page()
+    head.feed("<head>" + own.group(0))
+    problems += head.problems
+    if set(re.findall(r"<(\w+)", own.group(0))) - {"title", "meta", "link"} or len(re.findall("<link", own.group(0))) != 1:
+        problems.append("its own lines hold a title, meta lines and the canonical link, and nothing else")
+    if not head.title.strip() or not head.description:
+        problems.append("no <title>, or no description")
+    if head.canonical != ADDRESS + "/" or f'property="og:url" content="{ADDRESS}/"' not in own.group(0):
+        problems.append(f"its canonical link and its og:url are {ADDRESS}/")
+    if head.refresh is not None or "robots" in own.group(0):
+        problems.append("search may list Home, and it sends nobody elsewhere")
+    # Stonefold comes first, whole, and its headline is the page's one h1. (With scripts off, "hidden" keeps p3rk5.com's
+    # own first lines out of sight, and the places show in order.)
+    section = re.search(r'<div id="shelf">\s*<section class="entry place wide" id="stonefold" data-place>(.*?)</section>', raw, re.S)
+    if not section or '<div id="intro" hidden>' not in raw:
+        return problems + ["Stonefold's section doesn't come first"]
+    if len(re.findall(r"<h1\b", raw)) != 1 or "<h1>" not in section.group(1):
+        problems.append("the one <h1> is Stonefold's headline")
+    problems += [f"Stonefold's section has no link to {path}" for path in ("/guide/", "/privacy/", "/support/") if f'href="{path}"' not in section.group(1)]
+    # Apple's badge in the store link, and the line crediting Apple, once each, in that section. They alone may say
+    # "App Store", so they are taken out before the words and the links are read.
+    told = section.group(1)
+    for tag, what in ((BADGE_TAG, "Apple's badge in the App Store link (BADGE_TAG)"), (CREDIT, "the line crediting Apple's trademarks (CREDIT)")):
+        if told.count(tag) != 1 or raw.count(tag) != 1:
+            problems.append(f"Stonefold's section has {what} once, word for word")
+        told, raw = told.replace(tag, "", 1), raw.replace(tag, "", 1)
+    if BADGE_FILE in raw or STORE_LINK in raw:
+        problems.append("the App Store link and Apple's badge stand together, once")
+    page = Page()
+    page.feed(told)
+    content = " ".join(re.findall(r'content="([^"]*)"', own.group(0)))
+    words = " ".join([head.title, content, *page.words])
+    problems += check_words(words, a_page=False)
+    found = re.search(NO_COMPANY_NAME, words)
+    if found:
+        problems.append(f"says {found.group(0)!r}: the site names no company (decision 73)")
+    ids = ids_of(site, "/")
+    for href in re.findall(r'<a\b[^>]*?\shref="([^"]*)"', raw):
+        if href.startswith("#"):
+            good = href[1:] in ids
+        elif href.startswith("/") and not href.startswith("//"):
+            good = resolves(site, href)
+        else:
+            good = HOME_LINKS.fullmatch(href)
+        if not good:
+            problems.append(f"{href}: the link goes nowhere, or not to a page Home may lead to")
+    return problems
+
+
+def check_copy(site, pins=None):
+    """p3rk5.com's page and its files, as made for this site: whole, unchanged, and as private as every other page."""
+    folder, pins, problems = site / COPY, pins or COPY_SHA256, []
+    names = sorted(p.name for p in folder.iterdir() if p.name != ".DS_Store")
+    if names != sorted(pins):
+        return [f"it holds {', '.join(names)}; it should hold {', '.join(sorted(pins))}"]
+    text = {name: (folder / name).read_text(encoding="utf-8") for name in names}
+    for name in names:
+        if hashlib.sha256(text[name].encode("utf-8")).hexdigest() != pins[name]:
+            problems.append(f"{name} changed. It is made from p3rk5.com's page (python3 check.py --write-copy there): read it, and if it is right, put its new SHA-256 in scripts/check.py")
+    page = text["index.html"]
+    if re.findall(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">', page) != [CSP]:
+        problems.append("the content-security rule is missing or changed")
+    for line, why in [
+        ('<html lang="en" data-guest>', "the mark its scripts go by on this site is missing"),
+        ('<meta name="referrer" content="no-referrer">', "<meta name=referrer content=no-referrer> is missing"),
+        ('<meta name="robots" content="noindex">', "it must stay out of search"),
+        ('<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>', "with scripts off it must lead to Home"),
+    ]:
+        if line not in page:
+            problems.append(why)
+    for pattern, why in [
+        (r"<!--", "an HTML comment (published pages carry none)"),
+        (r"<(?:iframe|frame|object|embed|video|audio|base|style)\b", "nothing is embedded, and no styles are written in"),
+        (r"\s(?:style|on\w+|action|poster|ping)=", "no inline styles, no event handlers, and nothing is posted"),
+        (r"github\.com/\w", "Otto's links lead back to p3rk5.com: this site doesn't name the owner"),
+    ]:
+        if re.search(pattern, page):
+            problems.append(why)
+    loads = re.findall(r'<(?:script|img)\b[^>]*?\ssrc="([^"]*)"', page) + re.findall(r'<link\b[^>]*?\shref="([^"]*)"', page)
+    loads += [part.split()[0] for found in re.findall(r'\ssrcset="([^"]*)"', page) for part in found.split(",")]
+    problems += [f"{file}: not a file of this site" for file in loads if not file.startswith("/") or file.startswith("//") or not resolves(site, file)]
+    if re.findall(r"url\(([^)]*)\)", text["styles.css"]) != ['"/p3rk5/name.svg"'] or "@import" in text["styles.css"]:
+        problems.append("its stylesheet loads one thing, name.svg")
+    # The drawing uses one of its own shapes twice ("#o"), which draws nothing from anywhere else.
+    problems += svg_problems(re.sub(r"<use href='#[a-z]+'", "<g", text["name.svg"]))
+    for name in ("script.js", "early.js"):
+        for pattern, why in [
+            (r"\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import)\s*\(", "it may not reach the network"),
+            (r"\bcookie\s*=|document\.cookie|localStorage|sessionStorage|indexedDB|\bcaches\b", "it may keep nothing"),
+            (r"\beval\b|Function\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write", "it may not make code or markup out of words"),
+        ]:
+            if re.search(pattern, text[name]):
+                problems.append(f"{name}: {why}")
+    return problems
+
+
 def check_site(site):
     failures = {}
+    if site == SITE and not (site / COPY / "index.html").is_file():
+        failures[COPY + "/"] = ["p3rk5.com's page is missing: Home runs its scripts and wears its stylesheet"]
+    elif (site / COPY).is_dir():
+        problems = check_copy(site)
+        if problems:
+            failures[COPY + "/"] = problems
     files = sorted(p for p in site.rglob("*") if p.is_file())
     if not any(p.suffix == ".html" for p in files):
         failures[str(site)] = ["no pages found"]
     for file in files:
         name = str(file.relative_to(site))
+        if name.startswith(COPY + "/"):
+            continue        # check_copy has read it
         if file.name in ALLOWED_NAMES:
             problems = []
         elif file.suffix not in ALLOWED_FILES:
             problems = ["this kind of file is not published"]
         elif file.suffix == ".html":
-            problems = check_page(site, file)
+            # Home is p3rk5.com's page. (The self-test's small site has no such page, and its index.html is a plain one.)
+            problems = check_home(site, file) if name == "index.html" and (site / COPY).is_dir() else check_page(site, file)
         elif file.suffix == ".css":
             problems = check_css(file)
         elif file.suffix == ".svg":
@@ -869,7 +1020,7 @@ GOOD_PAGE = """<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="referrer" content="no-referrer">
 <title>T</title><meta name="description" content="D">
-<link rel="canonical" href="https://stonefoldapp.com/"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script><script src="/backdrop.js"></script><script src="/headline.js"></script>{head}</head>
+<link rel="canonical" href="https://stonefoldapp.com/"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script><script src="/backdrop.js"></script>{head}</head>
 <body><header><nav><a href="/">Home</a></nav><button type="button" id="theme-toggle" aria-label="Switch theme" hidden></button></header>
 <main><h1>One</h1>{body}</main><footer>© 2026 p3rk5</footer></body></html>
 """
@@ -877,7 +1028,6 @@ GOOD_PAGE = """<!doctype html>
 SEARCH_TAGS = '<script src="/guide/search-index.js"></script><script src="/guide/search.js"></script>'
 # A guide page for the self-test: the same page, with the guide's tree and article, and its search after the content.
 GUIDE_PAGE = (GOOD_PAGE.replace("<main><h1>One</h1>{body}</main>", "<main>{body}</main>").replace("</body>", "{scripts}</body>")
-              .replace('<script src="/headline.js"></script>', "")
               .replace('<link rel="canonical" href="https://stonefoldapp.com/">', "{canon}"))
 # The theme key as GOOD_PAGE writes it: a page that only sends a reader on is made without it.
 KEY_TAG = '<button type="button" id="theme-toggle" aria-label="Switch theme" hidden></button>'
@@ -922,7 +1072,7 @@ BAD = [
     ("military-grade", "body", "<p>Military-grade encryption.</p>"),
     ("the label", "body", "<p>Data Not Collected.</p>"),
     ("download", "body", "<p>Download it today.</p>"),
-    ("coming soon", "body", "<p>Coming soon.</p>"),
+    ("the store", "body", "<p>Soon on the App Store.</p>"),
     ("a price", "body", "<p>$9.99 once.</p>"),
     ("a price that only starts like the owner's", "body", "<p>$29.995 once.</p>"),
     ("the owner's price in euros", "body", "<p>€29.99 once.</p>"),
@@ -950,8 +1100,8 @@ def self_test():
         (site / "theme.js").write_bytes(theme)
         backdrop = (SITE / "backdrop.js").read_bytes()
         (site / "backdrop.js").write_bytes(backdrop)
-        headline = (SITE / "headline.js").read_bytes()
-        (site / "headline.js").write_bytes(headline)
+        look = (SITE / "look.js").read_bytes()
+        (site / "look.js").write_bytes(look)
         page = site / "index.html"
 
         page.write_text(GOOD_PAGE.format(csp=CSP, head="", body='<img src="/mark.svg" alt="" width="1" height="1">'))
@@ -1004,22 +1154,22 @@ def self_test():
                 missed.append(name)
         (site / "styles.css").write_text("body { margin: 0 }\n")
 
+        # Apple's badge: its exact bytes pass, changed ones don't, and no page but the real Home may show it.
         badge = (SITE / BADGE_FILE).read_bytes()
         (site / BADGE_FILE).write_bytes(badge)
-        home = page.read_text(encoding="utf-8")
-        page.write_text(home.replace("</h1>", "</h1>" + BADGE_TAG), encoding="utf-8")
         if check_site(site):
-            missed.append("Apple's badge in the store link on Home should be clean")
-        for name, tags in [("two badges", BADGE_TAG * 2),
-                           ("the store link without the badge", f'<a href="{STORE_LINK}" rel="noreferrer">App Store</a>'),
-                           ("the badge without the store link", BADGE_TAG.replace(STORE_LINK, "/"))]:
-            page.write_text(home.replace("</h1>", "</h1>" + tags), encoding="utf-8")
-            if not check_site(site):
-                missed.append(name)
-        page.write_text(home, encoding="utf-8")
+            missed.append("Apple's own badge should be clean")
         (site / BADGE_FILE).write_bytes(badge.replace(b"<g>", b"<g >", 1))
         if not check_site(site):
             missed.append("a changed badge")
+        (site / BADGE_FILE).write_bytes(badge)
+        plain = page.read_text(encoding="utf-8")
+        for name, tag in [("the badge on a page other than Home", BADGE_TAG.replace(STORE_LINK, "/")),
+                          ("the store link on a page other than Home", f'<a href="{STORE_LINK}" rel="noreferrer">Here</a>')]:
+            page.write_text(plain.replace("</h1>", "</h1>" + tag), encoding="utf-8")
+            if not check_site(site):
+                missed.append(name)
+        page.write_text(plain, encoding="utf-8")
         (site / BADGE_FILE).unlink()
 
         for name, svg in [("words in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><text font-family="Avenir Next">HI</text></svg>'),
@@ -1042,19 +1192,15 @@ def self_test():
             return 1
         (site / "styles.css").write_text("body { margin: 0 }\n")
 
-        # The headline's script: pinned, on Home and only there, and it may not reach out, keep a word or change one.
-        for name, more in [("a changed headline.js", b"\n"), ("a headline that reaches the network", b'\nfetch("/log");\n'),
-                           ("a headline that keeps a word", b'\nlocalStorage.setItem("seen", "1");\n'),
-                           ("a headline that changes the page's words", b'\ndocument.querySelector("h1").textContent = "x";\n')]:
-            (site / "headline.js").write_bytes(headline + more)
-            if not check_site(site):
+        # Home's look: pinned, on Home and only there, and it may not reach out or keep anything but the one word.
+        for name, more in [("a changed look.js", b"\n"), ("a look that reaches the network", b'\nfetch("/log");\n'),
+                           ("a look that asks the browser more", b"\nwindow.navigator.sendBeacon;\n"),
+                           ("a look that keeps another word", b'\nlocalStorage.setItem("seen", "1");\n'),
+                           ("a look that makes something", b'\ndocument.createElement("img");\n')]:
+            (site / "look.js").write_bytes(look + more)
+            if len(check_look_js(site / "look.js")) < (1 if name.startswith("a changed") else 2) or not check_site(site):
                 missed.append(name)
-        (site / "headline.js").write_bytes(headline)
-        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body="").replace('<script src="/headline.js"></script>', ""))
-        if not check_site(site):
-            missed.append("Home without the headline's script")
-        page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=""))
-
+        (site / "look.js").write_bytes(look)
         # A clean picture under /pictures/ passes; with Exif, or anywhere else, it doesn't.
         clean_jpg = b"\xff\xd8\xff\xe0\x00\x04JF\xff\xda\x00\x02\xff\xd9"
         exif_jpg = b"\xff\xd8\xff\xe1\x00\x08Exif\x00\x00\xff\xda\x00\x02\xff\xd9"
@@ -1156,9 +1302,9 @@ def self_test():
         guide(scripts="")
         if not check_site(site):
             missed.append("the guide without its search")
-        guide(scripts='<script src="/headline.js"></script>' + SEARCH_TAGS)
+        guide(scripts='<script src="/look.js"></script>' + SEARCH_TAGS)
         if not check_site(site):
-            missed.append("the headline's script on a page other than Home")
+            missed.append("Home's look script on a page other than Home")
         guide()
         page.write_text(GOOD_PAGE.format(csp=CSP, head=SEARCH_TAGS, body=""))
         if not check_site(site):
@@ -1212,10 +1358,84 @@ def self_test():
         if not check_site(site):
             missed.append("a link to a place that is not on the page")
 
+    # Home, and p3rk5.com's page behind it: the real ones pass, and each of these changes to them is caught.
+    planted = 0
+    with tempfile.TemporaryDirectory() as folder:
+        site = Path(folder) / "docs"
+        shutil.copytree(SITE, site)
+        home = site / "index.html"
+
+        def pinned():
+            return {n: hashlib.sha256((site / COPY / n).read_bytes()).hexdigest() for n in COPY_SHA256}
+
+        if check_copy(site) or check_home(site, home):
+            print("self-test: Home or p3rk5.com's page was refused:", check_copy(site), check_home(site, home))
+            return 1
+        for name, where, old, new in [
+            ("a changed script in the copy", "p3rk5/script.js", "'use strict';", "'use strict'; "),
+            ("a copy whose script reaches the network", "p3rk5/script.js", "'use strict';", "'use strict'; fetch('/log');"),
+            ("a copy whose script keeps a word", "p3rk5/early.js", "'use strict';", "'use strict'; localStorage.x = 1;"),
+            ("a copy with a looser content rule", "p3rk5/index.html", "img-src 'self'", "img-src 'self' data:"),
+            ("a copy that search can list", "p3rk5/index.html", '  <meta name="robots" content="noindex">\n', ""),
+            ("a copy without its mark", "p3rk5/index.html", " data-guest", ""),
+            ("a copy that names the owner's page", "p3rk5/index.html", 'href="https://p3rk5.com/#otto"', 'href="https://github.com/x/otto"'),
+            ("a copy with a picture from elsewhere", "p3rk5/index.html", 'src="/pictures/', 'src="https://example.com/pictures/'),
+        ]:
+            before = (site / where).read_text(encoding="utf-8")
+            after = before.replace(old, new, 1)
+            (site / where).write_text(after, encoding="utf-8")
+            planted += 1
+            # Each is caught by its own rule, not only because the file no longer matches its pin.
+            if after == before or not check_copy(site, None if name.startswith("a changed") else pinned()):
+                missed.append(name)
+            (site / where).write_text(before, encoding="utf-8")
+        # Home: a change to it alone is caught by the comparison. The rest are made in both pages at once, so that only
+        # the rule in question can catch them.
+        copy = site / COPY / "index.html"
+        for name, old, new, both in [
+            ("Home changed by hand", "with a reminder to pay.</p>", "with a reminder.</p>", False),
+            ("Home without the script that keeps the look", f'\n  <script src="{LOOK_JS}"></script>', "", False),
+            ("Home with a looser content rule", "img-src 'self'", "img-src 'self' data:", False),
+            ("Home kept out of search", '<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', False),
+            ("Home with a script among its own lines", '<link rel="canonical"', '<script src="/theme.js"></script><link rel="canonical"', False),
+            ("Home that sends readers elsewhere", '<link rel="canonical"', '<meta http-equiv="refresh" content="0; url=/guide/"><link rel="canonical"', False),
+            ("Home with another page's canonical link", f'rel="canonical" href="{ADDRESS}/"', f'rel="canonical" href="{ADDRESS}/guide/"', False),
+            ("Home without a description", '<meta name="description"', '<meta name="note"', False),
+            ("Home whose description names the company", '<meta name="description" content="', '<meta name="description" content="Stonefold Labs. ', False),
+            ("Home that opens with p3rk5.com's own lines", '<div id="intro" hidden>', '<div id="intro">', True),
+            ("Home with a second h1", '<h2 class="headline"', '<h1 class="headline"', True),
+            ("Home whose headline is no h1", "<h1>", "<h2>", True),
+            ("Home without its Support key", 'href="/support/"', 'href="/guide/"', True),
+            ("Home that promises what the rules forbid", "with a reminder to pay.</p>", "with a reminder to pay. Your data never leaves your device.</p>", True),
+            ("Home without Apple's badge", BADGE_TAG, "", True),
+            ("Home with two badges", BADGE_TAG, BADGE_TAG * 2, True),
+            ("Home's badge leading elsewhere", BADGE_TAG, BADGE_TAG.replace(STORE_LINK, "/guide/"), True),
+            ("Home with a second store link", "</h1>", f'</h1><a href="{STORE_LINK}" rel="noopener noreferrer">Here</a>', True),
+            ("Home without the line crediting Apple", CREDIT, "", True),
+            ("Home that names the store in its own words", "with a reminder to pay.</p>", "with a reminder to pay. On the App Store.</p>", True),
+            ("Home with a link that goes nowhere", 'href="/pictures/mac-2-expenses-tide.jpg"', 'href="/pictures/nope.jpg"', True),
+            ("Home with a link to an unlisted site", 'href="https://p3rk5.com/#otto"', 'href="https://example.com/"', True),
+        ]:
+            was = [(p, p.read_text(encoding="utf-8")) for p in (home, copy)[:2 if both else 1]]
+            planted += 1
+            for p, text in was:
+                p.write_text(text.replace(old, new, 1), encoding="utf-8")
+            _IDS.clear()
+            told = check_home(site, home)
+            if any(old not in text for _, text in was) or not told or (both and any("is not p3rk5.com's page" in line for line in told)):
+                missed.append(name)
+            for p, text in was:
+                p.write_text(text, encoding="utf-8")
+        _IDS.clear()
+        (site / COPY / "more.js").write_text("1")
+        planted += 1
+        if not check_copy(site):
+            missed.append("another file beside the copy")
+
     if missed:
         print("self-test: these slipped through:", ", ".join(missed))
         return 1
-    print(f"self-test: all {len(BAD) + 56} planted faults were caught")
+    print(f"self-test: all {len(BAD) + 55 + planted} planted faults were caught")
     return 0
 
 

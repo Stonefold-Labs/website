@@ -1959,7 +1959,7 @@ h4 .wm {
   white-space: nowrap;
 }
 
-.file-types span {
+.file-types li > span {
   color: var(--quiet);
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -2933,28 +2933,6 @@ h3 {
   width: 1.875rem;
 }
 
-/* Apple's own App Store badge, on Home only, ahead of the Guide key. Its artwork is Apple's and is not changed in any
-   way: shown whole, at least 40px tall, with a quarter of its height clear on every side (Apple's marketing
-   guidelines, read 2026-12-23). */
-.hero.twin .go .actions:has(.store) {
-  gap: 0.75rem;
-}
-
-.store {
-  display: block;
-  flex: none;
-}
-
-.store:focus-visible {
-  border-radius: 0.5rem;
-}
-
-.store img {
-  display: block;
-  width: auto;
-  height: 2.75rem;
-}
-
 @media (min-width: 60rem) {
   body:has(.twin) main {
     display: flex;
@@ -3202,9 +3180,28 @@ h3 {
 #picture-iphone-5:target ~ .chips .set a[href="#picture-iphone-5"],
 #picture-iphone-6:target ~ .chips .set a[href="#picture-iphone-6"],
 #picture-iphone-7:target ~ .chips .set a[href="#picture-iphone-7"] {
-  background: color-mix(in srgb, var(--a1) 14%, transparent);
-  border-color: var(--a1);
+  background: color-mix(in srgb, var(--part, var(--a1)) 14%, transparent);
+  border-color: var(--part, var(--a1));
   color: var(--text);
+}
+
+/* The marked key wears the colour of the part its picture shows (2026-12-27). Home and trackers belong to none of the
+   four, and stay the accent. */
+.chips .set a:is([href="#picture-mac-1"], [href="#picture-mac-2"], [href="#picture-mac-5"]),
+.chips .set a:is([href="#picture-iphone-1"], [href="#picture-iphone-5"], [href="#picture-iphone-6"]) {
+  --part: var(--part-budget);
+}
+
+.chips .set a:is([href="#picture-mac-3"], [href="#picture-mac-9"], [href="#picture-iphone-3"]) {
+  --part: var(--part-calendar);
+}
+
+.chips .set a:is([href="#picture-mac-6"], [href="#picture-iphone-4"]) {
+  --part: var(--part-reminders);
+}
+
+.chips .set a:is([href="#picture-mac-7"], [href="#picture-iphone-7"]) {
+  --part: var(--part-notes);
 }
 
 .win .card:target ~ .chips .set-mac a:first-child,
@@ -3444,15 +3441,6 @@ footer {
   margin-left: 0;
 }
 
-/* The one line crediting Apple's trademarks, which Apple asks for wherever its badge is used: once on the site, on Home. */
-.foot .credit {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--quiet);
-  font-size: 0.6875rem;
-  line-height: 1.5;
-}
-
 /* ===== One frame with p3rk5.com (the owner, 2026-12-19: "Can we make both websites look more identical as far as
    layout? For example when I go back and forth between the two the upper section formatting changes. Also would be
    cool to have the bottom menu be the same on both", then "Build website preview" to the plan shown him).
@@ -3587,15 +3575,6 @@ footer {
   }
 }
 
-/* Closer still on Home, whose footer also holds the line crediting Apple. */
-@media (min-width: 60rem) and (max-height: 48rem) {
-  .foot:has(.credit) {
-    row-gap: 0;
-    padding-top: 0.625rem;
-    padding-bottom: 0.5rem;
-  }
-}
-
 /* The bar of keys: the pages on the left, and "theme" last on the right on every page, a plain key that changes
    Tide for Frost and back (theme.js). */
 .keys-in {
@@ -3653,4 +3632,51 @@ footer {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+/* ===== The guide's words like every other page's (the owner, 2026-12-27: "does everything have the same font ... The
+   guide font looks different"). The face was the same; the guide set it at 15px with tight lines, from before the code
+   face. Its words now take the size and the line of Home, Privacy and Support, which are p3rk5.com's. The list down the
+   left, the headings and the search keep theirs. ===== */
+.article .sec-lede,
+.article .topic p,
+.article .topic li,
+.article .file-types li > span {
+  font-size: var(--body);
+  line-height: var(--leading);
+}
+
+/* In the code face ".csv and .ics" is wider than the box it was given. */
+.file-types li {
+  grid-template-columns: 7.75rem minmax(0, 1fr);
+}
+
+/* The guide's file cards and file types have a thin edge in their part's colour (2026-12-27). Calendar and Reminders
+   share one file, so that card's edge runs from the one colour to the other. */
+:is(.vault-files, .file-types) li:has(.part-budget) {
+  --edge: var(--part-budget);
+}
+
+:is(.vault-files, .file-types) li:has(.part-notes) {
+  --edge: var(--part-notes);
+}
+
+:is(.vault-files, .file-types) li:has(.part-reminders) {
+  --edge: var(--part-reminders);
+  --edge-end: var(--part-reminders);
+}
+
+:is(.vault-files, .file-types) li:has(.part-calendar) {
+  --edge: var(--part-calendar);
+}
+
+.vault-files li {
+  background:
+    linear-gradient(var(--raised), var(--raised)) padding-box,
+    linear-gradient(90deg, var(--edge), var(--edge-end, var(--edge))) border-box;
+  border-color: transparent;
+}
+
+.file-types code {
+  border-color: var(--edge);
 }
