@@ -10,7 +10,7 @@ It exists for three reasons, in order: Apple requires an organization to have a 
 
 ```
 docs/              the published pages (GitHub Pages only publishes a folder with this name)
-  index.html         Home: p3rk5.com's page, opened at Stonefold (2026-12-27). Written by p3rk5.com's repo, but for the lines from the title to the canonical link (`CLAUDE.md`, last section)
+  index.html         Home: p3rk5.com's page, with Stonefold printed below the list (2026-12-27). Written by p3rk5.com's repo, but for the lines from the title to the canonical link (`CLAUDE.md`, last section)
   how-it-works/      forwards to the guide's first chapter, How it works (2026-11-25)
   questions/         forwards to the guide's last chapter, Questions (2026-11-25)
   guide/             the guide: one short page, How it works and the questions people ask before they decide, with its search (since 2026-12-04; the app's own Help teaches each part). There is no features/ since 2026-11-21.

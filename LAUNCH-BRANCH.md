@@ -1,13 +1,13 @@
 # Launch day: the launch branches
 
-Rewritten 2026-12-27, when stonefoldapp.com's Home became p3rk5.com's page. The live sites say nothing of the App Store; two branches, one in each repo, hold only what changes on the day Apple releases the app. **Neither has been pushed.** Nothing goes public until the App Store page is live and the owner says yes in the chat that pushes.
+Rewritten 2026-12-27, when stonefoldapp.com's Home became p3rk5.com's page (its first lines and list of apps, with Stonefold printed below them). The live sites say nothing of the App Store; two branches, one in each repo, hold only what changes on the day Apple releases the app. **Neither has been pushed.** Nothing goes public until the App Store page is live and the owner says yes in the chat that pushes.
 
 ## Which branches
 
 | Repo | Folder | Launch branch | Cut from |
 |---|---|---|---|
-| Website (stonefoldapp.com) | `~/Desktop/01.SDrive/Website` | `claude/launch-day-new-home-6e0e00` | `main` `634c88f`, by a merge on 2026-12-27 |
-| p3rk5.com | `~/Desktop/p3rk5.com` | `claude/launch-day` | `main` `8b522ee`, on 2026-12-27 |
+| Website (stonefoldapp.com) | `~/Desktop/01.SDrive/Website` | `claude/launch-day-new-home-6e0e00` | `main` `f80cf15`, by a merge on 2026-12-27 |
+| p3rk5.com | `~/Desktop/p3rk5.com` | `claude/launch-day` | `main` `b50bb0b`, by a merge on 2026-12-27 |
 
 They go together: the Website's Home is made from the p3rk5.com branch's files, so publish both or neither.
 
@@ -22,7 +22,7 @@ The one exception is the lines of `docs/index.html` from `<title>` to the canoni
 ## What the branches change
 
 In p3rk5.com, so on both sites:
-- Apple's own black "Download on the App Store" badge, `app-store-badge.svg`, a link to `https://apps.apple.com/app/id6840405495`, ahead of the Guide button. It is 44px tall with 12px between it and the next button (Apple asks for at least 40px, and a quarter of the height clear on every side). The other three buttons are 12px apart too; they were 10.
+- Apple's own black "Download on the App Store" badge, `app-store-badge.svg`, a link to `https://apps.apple.com/app/id6840405495`, ahead of the Guide button. It is 44px tall with 12px between it and the next button (Apple asks for at least 40px, and a quarter of the height clear on every side). The other three buttons are 12px apart too; they were 10. On a computer the words' column is at least 480px wide, so the badge and the buttons stay on one line.
 - One line crediting Apple's trademarks, which Apple asks for wherever its badge is used: at the foot of the words' column on a wide page, after the pictures on a narrow one. It lists the Apple names the two sites' pages use (Swift and Xcode are in Otto's section). If a page starts using another, add it, in that `index.html` and in `CREDIT` here.
 - `check.py`: the badge and the store link stand together, once (`BADGE_TAG`), the badge is Apple's file, byte for byte, on both sites, and `--write-copy` gives it this site's address.
 - `README.md`: a line on the badge.

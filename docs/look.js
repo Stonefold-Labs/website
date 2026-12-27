@@ -1,6 +1,6 @@
 /* Home remembers the look. One of the site's small scripts; it reaches no network.
 
-   Home is p3rk5.com's page, opened at Stonefold, and that page keeps nothing in the browser. The rest of this site
+   Home is p3rk5.com's page, with Stonefold printed, and that page keeps nothing in the browser. The rest of this site
    does keep one word, "tide" or "frost", and only after the reader has changed the look (see theme.js). So that Home
    and the other pages always agree, this script reads that word when Home opens, and writes it when the reader changes
    the look there, with the theme key or by typing. Until then Home follows the device, as every page here does.

@@ -38,7 +38,7 @@
      comes back, while the page looks as if nothing happened. Both sites serve this same page (there
      it is the Home, marked data-guest). All the page shows is packed in the link's # part, which a
      browser never sends to a server, and the page over there draws itself from that. With no state,
-     this page opens with the list of places, and the one there opens with Stonefold printed.
+     this page opens with the list of places, and so does the one there, with Stonefold printed below it.
 
      To turn it all off, put false here: Stonefold then shows in place, on p3rk5.com.
 
@@ -2504,30 +2504,34 @@
       if (name) run(name);
       else pictured();
     });
-    /* Stonefold's own site opens with Stonefold printed, as if its name had just been typed. */
-    function openAtStonefold() {
-      intro.hidden = true;
+    /* Stonefold's own site opens as this one does, with Stonefold printed below the list, as if its name
+       had just been typed. It opens at the top. Only a link to Stonefold itself, to its price or to one
+       of its pictures brings that into sight. */
+    function openWithStonefold() {
       begin('stonefold', 'entry printed still');
       print('stonefold');
       log.appendChild(entry);
       past.push('stonefold');
       at = past.length;
-      pictured();
+      if (/^#(stonefold|price)$/.test(location.hash)) settle(() => show(entry, true));
+      else pictured();
       if (!asked() || asked() === 'stonefold') address('');
     }
     /* An old link there to one of the pictures (/#picture-mac-3) shows that picture. */
     function pictured() {
       const win = $$('.win', log).pop(), key = win && $$('.set a', win).find((n) => n.getAttribute('href') === location.hash);
       if (crossing.side === 0 || !key) return;
-      const see = () => { if (win.getBoundingClientRect().bottom > inSight()) show(win, true); };
       pick(key, true);
-      see();
-      /* Again once the stylesheet is surely here (see below). */
-      if (document.readyState !== 'complete') window.addEventListener('load', see, { once: true });
+      settle(() => { if (win.getBoundingClientRect().bottom > inSight()) show(win, true); });
       address('');
     }
+    /* Now, and again once the stylesheet is surely here (see below). */
+    function settle(see) {
+      see();
+      if (document.readyState !== 'complete') window.addEventListener('load', see, { once: true });
+    }
     if (from) unpack(from);
-    else if (crossing.side === 1) openAtStonefold();
+    else if (crossing.side === 1) openWithStonefold();
     if (!from && asked()) {
       run(asked(), true);
       /* Safari can run this script before the stylesheet has arrived, so the place was just put
