@@ -13,6 +13,7 @@ something the house rules (../Stonefold/HOUSE-RULES.md §4) don't allow yet.
 import hashlib
 import json
 import re
+import shutil
 import sys
 import tempfile
 from html.parser import HTMLParser
@@ -122,6 +123,21 @@ ALLOWED_SCRIPTS = set(GUIDE_SCRIPTS + HOME_SCRIPTS)
 # sends a reader on has no key.
 THEME_KEY = "theme-toggle"
 SUPPORT = "mailto:support@stonefoldapp.com"
+
+# The copy of p3rk5.com's page (2026-12-26, the address change). Choosing Stonefold on p3rk5.com comes here, to
+# /p3rk5/, which draws that page again just as it was, so that only the address changes; choosing anything else on it
+# goes back. Opened in any other way it leads to Home. It is not written here: p3rk5.com's own repo makes it
+# (python3 check.py --write-copy <this docs folder>), so it is held to rules of its own, in check_copy, instead of a
+# page's. Every file is pinned: after p3rk5.com's page changes, write the copy again, read the difference, and put the
+# new SHA-256s here (shasum -a 256 docs/p3rk5/*). scripts/check-live.sh compares the scripts with p3rk5.com's own.
+COPY = "p3rk5"
+COPY_SHA256 = {
+    "index.html": "0146b500a1753f4e5687aaa6e4736de9b8cfb25b1504d6cd68b07cecf9f0770d",
+    "styles.css": "e7bcb8fa97e4bef61758a8356d9308ed82ea74810998f0a8e3a9aed8cb421010",
+    "script.js": "8d69a3c1e65517aa85e7179befbdf326c24e197309810cf9e07525efb33b8a97",
+    "early.js": "06c87dc380c7565616216ecbc936dbf4f5c36f47c4a21df74e4b350d8adf913c",
+    "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
+}
 
 # Every link that leaves the site is listed here, so a new one is a decision.
 OUTSIDE_LINKS = {
@@ -389,7 +405,7 @@ def sitemap_text(site):
     paths = []
     for file in sorted(site.rglob("*.html")):
         parts = file.relative_to(site).parts
-        if file.name != "index.html" or (parts[:1] == ("guide",) and len(parts) == 4) or parts[:1] in OLD_PAGES:
+        if parts[:1] == (COPY,) or file.name != "index.html" or (parts[:1] == ("guide",) and len(parts) == 4) or parts[:1] in OLD_PAGES:
             continue
         paths.append(own_path(parts))
     paths.sort(key=lambda path: (path != "/", path))
@@ -760,7 +776,10 @@ def check_ico(file):
 
 
 def check_svg(file):
-    svg = file.read_text(encoding="utf-8")
+    return svg_problems(file.read_text(encoding="utf-8"))
+
+
+def svg_problems(svg):
     problems = []
     if re.search(r"<script|<foreignObject|<image|<use|href=|\son\w+=|<style|<text|font|url\((?!#[a-z]+\))", svg, re.IGNORECASE):
         problems.append("the picture may hold only shapes (no scripts, links, styles, or words set in a font)")
@@ -804,13 +823,81 @@ def check_jpg(site, file):
     return ["a damaged JPEG"]
 
 
+def home_in_copy(home):
+    """Home's first section as p3rk5.com's page sets it down: the same lines with four changes, each for a reason
+    given in that repo's check.py (STONEFOLD_SWAPS)."""
+    found = re.search(r'<section class="wrap hero twin">\n(.*?)\n</section>', home, re.S)
+    text = found.group(1) if found else ""
+    for old, new in (("<h1>", "<h2>"), ("</h1>", "</h2>"), ('<div class="copy">', '<div class="words">'),
+                     ('href="/guide/"', f'href="{ADDRESS}/guide/" rel="noopener noreferrer"')):
+        text = text.replace(old, new)
+    return [line.strip() for line in text.splitlines() if line.strip()]
+
+
+def check_copy(site, pins=None):
+    """The copy of p3rk5.com's page: whole, unchanged, up to date with Home, and as private as every other page."""
+    folder, pins, problems = site / COPY, pins or COPY_SHA256, []
+    names = sorted(p.name for p in folder.iterdir() if p.name != ".DS_Store")
+    if names != sorted(pins):
+        return [f"it holds {', '.join(names)}; it should hold {', '.join(sorted(pins))}"]
+    text = {name: (folder / name).read_text(encoding="utf-8") for name in names}
+    for name in names:
+        if hashlib.sha256(text[name].encode("utf-8")).hexdigest() != pins[name]:
+            problems.append(f"{name} changed. It is made from p3rk5.com's page (python3 check.py --write-copy there): read it, and if it is right, put its new SHA-256 in scripts/check.py")
+    page = text["index.html"]
+    if re.findall(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">', page) != [CSP]:
+        problems.append("the content-security rule is missing or changed")
+    for line, why in [
+        ('<html lang="en" data-guest>', "the mark that sends a stranger to Home is missing"),
+        ('<meta name="referrer" content="no-referrer">', "<meta name=referrer content=no-referrer> is missing"),
+        ('<meta name="robots" content="noindex">', "it must stay out of search"),
+        ('<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>', "with scripts off it must lead to Home"),
+    ]:
+        if line not in page:
+            problems.append(why)
+    for pattern, why in [
+        (r"<!--", "an HTML comment (published pages carry none)"),
+        (r"<(?:iframe|frame|object|embed|video|audio|base|style)\b", "nothing is embedded, and no styles are written in"),
+        (r"\s(?:style|on\w+|action|poster|ping)=", "no inline styles, no event handlers, and nothing is posted"),
+        (r"github\.com/\w", "Otto's links lead back to p3rk5.com: this site doesn't name the owner"),
+    ]:
+        if re.search(pattern, page):
+            problems.append(why)
+    loads = re.findall(r'<(?:script|img)\b[^>]*?\ssrc="([^"]*)"', page) + re.findall(r'<link\b[^>]*?\shref="([^"]*)"', page)
+    loads += [part.split()[0] for found in re.findall(r'\ssrcset="([^"]*)"', page) for part in found.split(",")]
+    problems += [f"{file}: not a file of this site" for file in loads if not file.startswith("/") or file.startswith("//") or not resolves(site, file)]
+    if re.findall(r"url\(([^)]*)\)", text["styles.css"]) != ['"/p3rk5/name.svg"'] or "@import" in text["styles.css"]:
+        problems.append("its stylesheet loads one thing, name.svg")
+    # The drawing uses one of its own shapes twice ("#o"), which draws nothing from anywhere else.
+    problems += svg_problems(re.sub(r"<use href='#[a-z]+'", "<g", text["name.svg"]))
+    for name in ("script.js", "early.js"):
+        for pattern, why in [
+            (r"\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import)\s*\(", "it may not reach the network"),
+            (r"\bcookie\s*=|document\.cookie|localStorage|sessionStorage|indexedDB|\bcaches\b", "it may keep nothing"),
+            (r"\beval\b|Function\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write", "it may not make code or markup out of words"),
+        ]:
+            if re.search(pattern, text[name]):
+                problems.append(f"{name}: {why}")
+    home = home_in_copy((site / "index.html").read_text(encoding="utf-8"))
+    found = re.search(r'<div class="sf">\n(.*?)\n\s*</div>\s*</section>', page, re.S)
+    if not home or not found or [line.strip() for line in found.group(1).splitlines() if line.strip()] != home:
+        problems.append("Stonefold's section in it is not what Home says now: bring p3rk5.com's page up to date, then write the copy again")
+    return problems
+
+
 def check_site(site):
     failures = {}
+    if (site / COPY).is_dir():
+        problems = check_copy(site)
+        if problems:
+            failures[COPY + "/"] = problems
     files = sorted(p for p in site.rglob("*") if p.is_file())
     if not any(p.suffix == ".html" for p in files):
         failures[str(site)] = ["no pages found"]
     for file in files:
         name = str(file.relative_to(site))
+        if name.startswith(COPY + "/"):
+            continue        # check_copy has read it
         if file.name in ALLOWED_NAMES:
             problems = []
         elif file.suffix not in ALLOWED_FILES:
@@ -1171,10 +1258,43 @@ def self_test():
         if not check_site(site):
             missed.append("a link to a place that is not on the page")
 
+    # The copy of p3rk5.com's page: the real one passes, and each of these changes to it is caught.
+    planted = 0
+    with tempfile.TemporaryDirectory() as folder:
+        site = Path(folder) / "docs"
+        shutil.copytree(SITE, site)
+        if check_copy(site):
+            print("self-test: the copy of p3rk5.com's page was refused:", check_copy(site))
+            return 1
+        for name, where, old, new in [
+            ("a changed script in the copy", "p3rk5/script.js", "'use strict';", "'use strict'; "),
+            ("a copy whose script reaches the network", "p3rk5/script.js", "'use strict';", "'use strict'; fetch('/log');"),
+            ("a copy whose script keeps a word", "p3rk5/early.js", "'use strict';", "'use strict'; localStorage.x = 1;"),
+            ("a copy with a looser content rule", "p3rk5/index.html", "img-src 'self'", "img-src 'self' data:"),
+            ("a copy that search can list", "p3rk5/index.html", '  <meta name="robots" content="noindex">\n', ""),
+            ("a copy without its mark", "p3rk5/index.html", " data-guest", ""),
+            ("a copy that names the owner's page", "p3rk5/index.html", 'href="#otto"', 'href="https://github.com/x/otto"'),
+            ("a copy with a picture from elsewhere", "p3rk5/index.html", 'src="/pictures/', 'src="https://example.com/pictures/'),
+            ("Home changed and the copy not", "index.html", "each bill appears", "every bill appears"),
+        ]:
+            before = (site / where).read_text(encoding="utf-8")
+            after = before.replace(old, new, 1)
+            (site / where).write_text(after, encoding="utf-8")
+            planted += 1
+            # Each is caught by its own rule, not only because the file no longer matches its pin.
+            pins = {n: hashlib.sha256((site / COPY / n).read_bytes()).hexdigest() for n in COPY_SHA256}
+            if after == before or not check_copy(site, None if name.startswith("a changed") else pins):
+                missed.append(name)
+            (site / where).write_text(before, encoding="utf-8")
+        (site / COPY / "more.js").write_text("1")
+        planted += 1
+        if not check_copy(site):
+            missed.append("another file beside the copy")
+
     if missed:
         print("self-test: these slipped through:", ", ".join(missed))
         return 1
-    print(f"self-test: all {len(BAD) + 52} planted faults were caught")
+    print(f"self-test: all {len(BAD) + 52 + planted} planted faults were caught")
     return 0
 
 
