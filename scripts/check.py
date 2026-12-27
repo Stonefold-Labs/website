@@ -65,7 +65,7 @@ PAGE_SCRIPTS = [THEME_JS, BACKDROP_JS]
 # theme.js, and may keep that one word and nothing more. (The headline's word unscrambled by docs/headline.js until
 # then; the page's own script does it now, and that file is gone.)
 LOOK_JS = "/look.js"
-LOOK_JS_SHA256 = "6c2cfda113ef91bfa5c4dffeec133aa06ddc9be471e1391be03e2b8ecddf5711"
+LOOK_JS_SHA256 = "a508d729f684d952a2d76b9cb7c9bf273b1d07a2f50351ecbcfa17f34dcaa58a"
 # The cursor's blink in the stylesheet (the owner, the same message: "can you make the cursor thing after stonefold blink
 # like on p3rk5.com?"), word for word, with its stop for anyone who asks for less motion. Any animation but this
 # and PULSE is refused.
@@ -137,9 +137,9 @@ SUPPORT = "mailto:support@stonefoldapp.com"
 # for word, but for those lines and the one script above. scripts/check-live.sh compares the scripts with p3rk5.com's.
 COPY = "p3rk5"
 COPY_SHA256 = {
-    "index.html": "2b8f661fdf3bb7c50b82ac978c8d117f50851753cfbd154528266928a653234c",
-    "styles.css": "6511c3a706ff99cbb0b7fe689c2300b27dfbcd833a4f8cc22346348ea6ff9059",
-    "script.js": "87d0c60172bd2898f3826e1347c98fe2cdf8f3727a762be2fcf6f45f629b5662",
+    "index.html": "aa4ae8d9267d19a2f2f398c14fe40358a31f7e67e6acce02a8cad223784db9ce",
+    "styles.css": "bf6dd8967545aa368e77d92a93d65af93ba934357e199853c14f032d956bfb34",
+    "script.js": "29f0021d16714ff8a86ca643f6f7318ce38df638660b832e34b1f27f7adacc5d",
     "early.js": "fe325b86b70ff28f13d4e0453c12d14dc7263e3870dc2c1968fa941afe2eed7f",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
 }

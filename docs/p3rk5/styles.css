@@ -204,6 +204,8 @@ a {
 }
 a:hover { text-decoration-thickness: 2px; }
 
+/* A link, a key or the prompt reached with Tab stops clear of the bar along the foot of the window. */
+main :is(a, button, input):focus-visible { scroll-margin-bottom: 80px; }
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

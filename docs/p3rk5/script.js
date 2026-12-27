@@ -2575,7 +2575,7 @@
   /* ── Go ─────────────────────────────────────────────────────── */
   function begin(from) {
     root.classList.remove('crossing');
-    if (themeMeta && root.dataset.theme) themeMeta.content = currentTheme() === 'light' ? '#f4f6f9' : '#090b0f';
+    if (themeMeta) themeMeta.content = currentTheme() === 'light' ? '#f4f6f9' : '#090b0f';
     const seconds = from ? crossing.since(from.at) : 0;
     backdrop.start(from && from.ptr);
     if (from ? from.koi : !lessMotion.matches) pond.arrive(from && from.koi, seconds);   /* anyone who asks for less motion gets no koi until they type it */
@@ -2589,8 +2589,10 @@
   function redraw(from) {
     try { begin(from); } catch (err) { location.reload(); }
   }
-  const from = crossing.read(), sheet = $('link[rel="stylesheet"]');
-  if (!from) {
+  const sent = 'crossed' in window, from = crossing.read(), sheet = $('link[rel="stylesheet"]');
+  /* A state that wasn't right leaves nothing behind, its look included: the page is asked for afresh. */
+  if (sent && !from && !location.hash) location.reload();
+  else if (!from) {
     /* At /p3rk5/ on Stonefold's site early.js has just asked for its Home: nothing to draw. */
     if (crossing.side === 0 || location.pathname === '/') begin(null);
   } else if (sheet.sheet) redraw(from);
