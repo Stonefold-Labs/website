@@ -1959,7 +1959,7 @@ h4 .wm {
   white-space: nowrap;
 }
 
-.file-types span {
+.file-types li > span {
   color: var(--quiet);
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -3622,7 +3622,12 @@ footer {
 .article .sec-lede,
 .article .topic p,
 .article .topic li,
-.article .file-types span {
+.article .file-types li > span {
   font-size: var(--body);
   line-height: var(--leading);
+}
+
+/* In the code face ".csv and .ics" is wider than the box it was given. */
+.file-types li {
+  grid-template-columns: 7.75rem minmax(0, 1fr);
 }

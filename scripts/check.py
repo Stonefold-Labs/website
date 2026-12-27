@@ -701,8 +701,10 @@ class _Topics(HTMLParser):
 
 
 def _plain(source):
-    """The page as the words say it: the logo's <span class="wm"> around the name is only how it is set."""
-    return source.replace('<span class="wm">Stonefold</span>', "Stonefold")
+    """The page as the words say it: the logo's <span class="wm"> around the name is only how it is set, and so is
+    the colour a part's name wears (<span class="part-budget"> and the other three)."""
+    source = source.replace('<span class="wm">Stonefold</span>', "Stonefold")
+    return re.sub(r'<span class="part-(?:budget|calendar|reminders|notes)">([^<]*)</span>', r"\1", source)
 
 
 def _words(text):
