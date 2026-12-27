@@ -64,3 +64,12 @@ The words come from `SPEC.md`, from the builders' plans in `StonefoldApp/docs/pl
 
 - Home's line under the headline (`p.soon#price`) now reads "One-time purchase of $29.99 includes iPhone, iPad, and Mac." (the owner, 2026-11-27); it can stay on launch day, beside the store link.
 - Take out or rewrite the Questions answer "When is Stonefold out?" in "Before you decide" (since 2026-11-25 in the guide's Questions chapter, `/guide/#decide-when-is-stonefold-out`).
+
+## Home changed under the launch-day branch (added 2026-12-27)
+
+Home is now p3rk5.com's page, opened at Stonefold (`CLAUDE.md`, last section), so launch-day edits prepared for the old `docs/index.html` don't fit it. Cut them again on top of `main`:
+
+- The App Store badge, the trademark line and any change to Home's words go in p3rk5.com's `index.html` (the `.sf` section), then are written here with that repo's `--write-copy`. They then show on both sites.
+- The Smart App Banner's `<meta>` goes among Home's own head lines, between `<title>` and the canonical link in `docs/index.html`. Those lines stay as they are when Home is written again.
+- `scripts/check.py`: loosen the store wording in the rules for Home (`check_home`), and p3rk5.com's `check.py` where it refuses the badge.
+- Publish this site first, then p3rk5.com.

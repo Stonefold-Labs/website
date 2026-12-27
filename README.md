@@ -10,14 +10,15 @@ It exists for three reasons, in order: Apple requires an organization to have a 
 
 ```
 docs/              the published pages (GitHub Pages only publishes a folder with this name)
-  index.html         Home: Stonefold, the app
+  index.html         Home: p3rk5.com's page, opened at Stonefold (2026-12-27). Written by p3rk5.com's repo, but for the lines from the title to the canonical link (`CLAUDE.md`, last section)
   how-it-works/      forwards to the guide's first chapter, How it works (2026-11-25)
   questions/         forwards to the guide's last chapter, Questions (2026-11-25)
   guide/             the guide: one short page, How it works and the questions people ask before they decide, with its search (since 2026-12-04; the app's own Help teaches each part). There is no features/ since 2026-11-21.
   pictures/          pictures of the app: 9 Mac and 7 iPhone shots, each in the site's 2 looks, tide and frost (since 2026-12-19)
   privacy/index.html https://stonefoldapp.com/privacy/
   support/index.html https://stonefoldapp.com/support/
-  p3rk5/             a copy of p3rk5.com's page, for people who choose Stonefold there (2026-12-26); made in p3rk5.com's repo, never edited here (`CLAUDE.md`, last section)
+  p3rk5/             Home's stylesheet and scripts, and the page once more for old links; made in p3rk5.com's repo, never edited here (`CLAUDE.md`, last section)
+  look.js            keeps the look on Home, as theme.js does on every other page (2026-12-27); pinned in scripts/check.py
   404.html           shown for any address that doesn't exist
   styles.css
   theme.js           the theme key: Tide or Frost (the picker's menu went on 2026-12-19; flip.js, the tilting row of pictures, on 2026-12-18)
@@ -53,7 +54,7 @@ Then open http://localhost:4731 in a browser. Stop it with Control-C. Opening th
 python3 -I scripts/check.py
 ```
 
-It must say `clean`. It fails on any script but `theme.js` and, on the guide's pages, `guide/search.js` and its index (each pinned or checked in the check), anything loaded from another site, a dead link, a retired app name, or a claim the house rules (`../Stonefold/HOUSE-RULES.md` §4) don't allow yet. `python3 -I scripts/check.py --self-test` proves each rule can fail.
+It must say `clean`. It fails on any script but `theme.js`, `backdrop.js`, Home's own (`p3rk5/early.js`, `p3rk5/script.js`, `look.js`) and, on the guide's pages, `guide/search.js` and its index (each pinned or checked in the check), anything loaded from another site, a dead link, a retired app name, or a claim the house rules (`../Stonefold/HOUSE-RULES.md` §4) don't allow yet. `python3 -I scripts/check.py --self-test` proves each rule can fail.
 
 ## Where it stands (2026-11-15)
 

@@ -43,7 +43,7 @@ while IFS= read -r file; do
   fi
 done < <(find docs -type f ! -name '.DS_Store' | sort)
 
-# The copy of p3rk5.com's page runs the scripts p3rk5.com runs. (They differ while only this site has been published:
+# Home is p3rk5.com's page and runs the scripts p3rk5.com runs. (They differ while only this site has been published:
 # p3rk5.com goes second.)
 for name in script.js early.js; do
   if curl -sSf --max-time 20 -o "$tmp/theirs" "https://p3rk5.com/$name" && cmp -s "$tmp/theirs" "docs/p3rk5/$name"; then
