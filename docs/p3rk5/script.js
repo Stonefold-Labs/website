@@ -130,21 +130,25 @@
     const leads = (place) => on && place != null && (place === 'stonefold' ? 1 : 0) !== side && navigator.onLine !== false;
     let going = false;
     /* Go there. It leaves no step for the Back button, as no command here ever has: Back leaves the
-       page as if there were one address. */
-    function go(state, pictures) {
-      const url = SITES[1 - side] + (side ? '/' : '/p3rk5/') + '#p1=' + (root.dataset.theme || 'auto') + '=' +
+       page as if there were one address. With "here", ask for this site's own page instead: the way
+       to call off a load that is under way, as Safari lets nothing else stop one to another site.
+       (The "?" makes it a load, not a jump within the page. early.js takes it out again.) */
+    function go(state, pictures, here) {
+      const to = here ? side : 1 - side;
+      const url = SITES[to] + (to ? '/p3rk5/' : here ? '/?' : '/') + '#p1=' + (root.dataset.theme || 'auto') + '=' +
         pictures.join('.') + '=' + encode(JSON.stringify({ ...state, at: Date.now() }));
       going = true;
       location.replace(url);
     }
-    /* What was asked for since then belongs here: stay after all. */
+    /* Whether a load is under way that can still be called off by another. */
+    const leaving = () => going && navigator.onLine !== false;
     function stay() {
       if (going) window.stop();
       going = false;
     }
     /* A place's address, for a link opened in a new tab: on the copy only "/" is Stonefold's own. */
     const home = (name) => (side === 0 ? '#' + name : name === 'stonefold' ? '/' : SITES[0] + '/#' + name);
-    return { side, most: MOST, home, read, since, leads, go, stay };
+    return { side, most: MOST, home, read, since, leads, leaving, go, stay };
   })();
   const round = (v, k = 100) => Math.round(v * k) / k;
 
@@ -2229,7 +2233,7 @@
         .filter((n) => (places += made.get(n).parts.filter(([kind]) => kind === 'print').length) <= crossing.most).reverse();
       return {
         run: waiting.map(crossed),
-        begun: input.value,
+        begun: begins(input.value) ? input.value : '',
         once: atOnce ? 1 : 0,
         intro: intro.hidden ? 0 : 1,
         focus: document.activeElement === input ? 1 : 0,
@@ -2321,13 +2325,17 @@
       waiting.push(text);
       again(atOnce);
     }
-    /* Go where the last of them that names a place belongs, with the page as it is now. If that is
-       here, or if something can't cross, run them all here. */
+    /* Go where the last of them that names a place belongs, with the page as it is now. */
     function again(atOnce) {
       if (!waiting.length) return;
+      waiting = waiting.slice(-8);
       const place = waiting.map(headedFor).filter((name) => name !== null).pop();
-      if (crossing.leads(place) && waiting.length <= 8 && begins(input.value)) {
+      if (crossing.leads(place)) {
         crossing.go(pack(atOnce), pictures());
+        return;
+      }
+      if (crossing.leaving()) {
+        crossing.go(pack(atOnce), pictures(), true);
         return;
       }
       crossing.stay();
