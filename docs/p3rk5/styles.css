@@ -752,10 +752,16 @@ h2 {
 #picture-iphone-5:target ~ .chips .set a[href="#picture-iphone-5"],
 #picture-iphone-6:target ~ .chips .set a[href="#picture-iphone-6"],
 #picture-iphone-7:target ~ .chips .set a[href="#picture-iphone-7"] {
-  border-color: var(--accent);
-  background: rgba(var(--ripple), .14);
+  border-color: var(--part, var(--accent));
+  background: color-mix(in srgb, var(--part, var(--accent)) 14%, transparent);
   color: var(--text);
 }
+/* It wears the colour of the part its picture shows. Home and trackers belong to none of the four. */
+.sf .set a:is([href="#picture-mac-1"], [href="#picture-mac-2"], [href="#picture-mac-5"]),
+.sf .set a:is([href="#picture-iphone-1"], [href="#picture-iphone-5"], [href="#picture-iphone-6"]) { --part: var(--part-budget); }
+.sf .set a:is([href="#picture-mac-3"], [href="#picture-mac-9"], [href="#picture-iphone-3"]) { --part: var(--part-calendar); }
+.sf .set a:is([href="#picture-mac-6"], [href="#picture-iphone-4"]) { --part: var(--part-reminders); }
+.sf .set a:is([href="#picture-mac-7"], [href="#picture-iphone-7"]) { --part: var(--part-notes); }
 .sf .card:is(:target, .on) ~ .chips .set-mac a:first-child:not(.on),
 .sf .card.phone:is(:target, .on) ~ .chips .set-phone a:first-child:not(.on) {
   border-color: var(--line);

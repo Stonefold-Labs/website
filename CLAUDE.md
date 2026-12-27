@@ -191,3 +191,10 @@ The owner, with a picture of Home's words and one of the guide: "Can we incorpor
 - **The font was already the same** on every page of both sites (`--f-mono`; p3rk5.com's /koi/ page is the one that isn't). The guide looked different because its words were 15px on 22.5px lines, from before the code face. They are now `--body` on `--leading`, 15.5px on 26.35px (14.5px on a phone), as on Home, Privacy and Support. The list, the headings and the search keep their sizes.
 - **The face depends on the browser:** Safari draws `ui-monospace` as SF Mono, and Chrome on a Mac falls to Menlo.
 - The box round ".csv and .ics" is wide enough for its words again.
+
+**Three more places, the same day.** Asked for further ideas and shown three, the owner chose "Make all".
+- **"Privacy" and "Support" are washed** as "Guide" is, so the three titles match. The text of those pages stays plain.
+- **On Home the marked picture key wears its part's colour:** charts, expenses, register and comparison green; calendar and year pink (the year picture is the calendar's year view); reminders orange; notes purple. Home and trackers belong to none of the four and stay blue, and so does every key that isn't marked. It is stylesheet only (`--part`, in "The marked key wears the colour"). A new picture needs its key in that list.
+- **p3rk5.com shows the same section,** so its `styles.css` has the same list and `docs/p3rk5/` was written again and pinned. Publish this site first, then p3rk5.com.
+- **In the guide, the file cards and the file-type boxes have a thin edge** in their part's colour; the Calendar and Reminders card runs from pink to orange, since the two share a file.
+- **That is meant to be all of it.** Four colours, each standing for one part. Not on every mention, not in the guide's list, not in the Privacy page's text, and none of the app's other eight.

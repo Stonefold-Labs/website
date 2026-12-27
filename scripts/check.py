@@ -133,7 +133,7 @@ SUPPORT = "mailto:support@stonefoldapp.com"
 COPY = "p3rk5"
 COPY_SHA256 = {
     "index.html": "4adc2dc34dc09890061c0f3bc1105246bf52628b58b14f07934ba135b2da5766",
-    "styles.css": "e7bcb8fa97e4bef61758a8356d9308ed82ea74810998f0a8e3a9aed8cb421010",
+    "styles.css": "3ca489cd135b36a9b8ee138e7f6f9460efcd32099eb0fc8facaf45e57dfef196",
     "script.js": "81f225a1cc8d0fa46eea53b9121002a37f53ed412854f67312986fda2bd38453",
     "early.js": "03938ae5dd52e627efc14cfcf44bb13986d68c5415f8cee4948de7d5737858d2",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
