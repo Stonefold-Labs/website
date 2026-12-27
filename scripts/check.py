@@ -132,9 +132,9 @@ SUPPORT = "mailto:support@stonefoldapp.com"
 # new SHA-256s here (shasum -a 256 docs/p3rk5/*). scripts/check-live.sh compares the scripts with p3rk5.com's own.
 COPY = "p3rk5"
 COPY_SHA256 = {
-    "index.html": "3209a3c0e87259962a58c4e80ad1ea145f065c02625e59cb6ac33c7f44e4bae4",
+    "index.html": "f42bd27f82530625b8fc5afb3d9ef41056e438c367ddc0c8a9793159909de0d7",
     "styles.css": "e7bcb8fa97e4bef61758a8356d9308ed82ea74810998f0a8e3a9aed8cb421010",
-    "script.js": "8742387168755d08eeb8a01bb4433cdeeb30fc6b0744c911280ed0b774d296b1",
+    "script.js": "759c3989f831e50b8d9024f09eb9989e94ed02f5fbf1f705aec80c379270d419",
     "early.js": "03938ae5dd52e627efc14cfcf44bb13986d68c5415f8cee4948de7d5737858d2",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
 }

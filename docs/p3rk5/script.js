@@ -44,7 +44,10 @@
      Anyone can write a link, so nothing in the state is ever shown as it came. It holds command
      words and lines this script already knows, and numbers. Each is checked (see read), and a state
      that isn't right in every part is thrown away whole. Words of the visitor's own stay behind: an
-     entry made of them reads "…" on the other side. */
+     entry made of them reads "…" on the other side.
+
+     The page is still in use until the other site answers. Whatever is done in that moment (another
+     command, letters in the prompt) is packed again with the rest, and the other site asked again. */
   const CROSS = true;
   const crossing = (() => {
     const SITES = ['https://p3rk5.com', 'https://stonefoldapp.com'];
@@ -86,7 +89,8 @@
         if (list(s.log, 40).flatMap((n) => n[1]).filter((n) => n[0] === 'print').length > MOST) no();
         return {
           at: num(s.at, 0, 1e14),
-          run: words(s.run),
+          run: list(s.run, 8, 1).map((v) => (v === '' ? '' : words(v))),
+          begun: typeof s.begun === 'string' && begins(s.begun) ? s.begun : no(),
           once: s.once === 1,
           intro: s.intro === 1,
           focus: s.focus === 1,
@@ -125,16 +129,15 @@
        null is for words that leave the address as it is. With no network, everything stays here. */
     const leads = (place) => on && place != null && (place === 'stonefold' ? 1 : 0) !== side && navigator.onLine !== false;
     let going = false;
-    window.addEventListener('pageshow', () => { going = false; });   /* back here with the Back button */
-    /* Go there. "instead" leaves no step for the Back button. */
-    function go(state, pictures, instead) {
+    /* Go there. It leaves no step for the Back button, as no command here ever has: Back leaves the
+       page as if there were one address. */
+    function go(state, pictures) {
       const url = SITES[1 - side] + (side ? '/' : '/p3rk5/') + '#p1=' + (root.dataset.theme || 'auto') + '=' +
         pictures.join('.') + '=' + encode(JSON.stringify({ ...state, at: Date.now() }));
       going = true;
-      if (instead) location.replace(url);
-      else location.assign(url);
+      location.replace(url);
     }
-    /* Something else was asked for before the other site had answered: stay here after all. */
+    /* What was asked for since then belongs here: stay after all. */
     function stay() {
       if (going) window.stop();
       going = false;
@@ -1959,6 +1962,15 @@
   /* The same words if they are known, else the first of them if that is, else nothing. */
   const plain = (text) => [text, text.split(/\s+/)[0]].find(known) || '';
 
+  /* Whether these letters begin one of the page's own words. What is being typed crosses only if they do. */
+  function begins(text) {
+    if (text === '') return true;
+    if (!/^[ -~]{1,60}$/.test(text)) return false;
+    const start = text.toLowerCase(), places = [...PLACES.map(([name]) => name), ...ALSO.keys()];
+    return [...places, ...EXTRAS.map(([name]) => name), ...MORE, ...['open', 'cd', 'cat'].flatMap((first) => places.map((name) => first + ' ' + name))]
+      .some((name) => name.startsWith(start));
+  }
+
   function terminal(from) {
     const intro = $('#intro'), log = $('#log'), form = $('#prompt'), input = $('#cmd'), keys = $('.keys');
     if (!log || !form || !input) return;
@@ -2160,11 +2172,21 @@
     }
     /* The address follows the place on show, so the page can be linked to with it open.
        Nothing is stored: the address is all there is. */
+    let waits = Boolean(from), due = null;
     function address(place) {
+      /* Just after a crossing it waits until the page has loaded: a browser still loading looks for
+         the part the address names, and would take the cursor out of the prompt. */
+      if (waits) { due = place; return; }
       try {
         if (place === 'stonefold' && crossing.side === 1) place = '';   /* the whole of that address is Stonefold's */
         history.replaceState(null, '', place ? '#' + place : location.pathname + location.search);
       } catch (err) { /* A browser that won't: the address just stays as it was. */ }
+    }
+
+    if (waits) {
+      const loaded = () => setTimeout(() => { waits = false; if (due !== null) address(due); }, 0);
+      if (document.readyState === 'complete') loaded();
+      else window.addEventListener('load', loaded, { once: true });
     }
 
     /* A new entry, with the command that made it. */
@@ -2193,14 +2215,21 @@
     }
     /* The things that beat in time: the dots and the cursor. */
     const beats = () => [$('#top .pulse'), cursor, ...$$('.pulse, .sf .counts .dot', log)];
+    /* A command as it crosses: as typed if its words are all the page's own, else what it comes to. */
+    function crossed(text) {
+      if (known(text)) return text;
+      const own = plain(text), place = headedFor(text);
+      return place || (place === '' && tidy(own) !== 'clear' ? 'home' : own);
+    }
     /* All the page shows, for the other site to draw again, and the words that lead there. */
-    function pack(text, atOnce) {
+    function pack(atOnce) {
       const row = $('.keys-in');
       let places = 0;   /* the newest entries, up to as many places as a state may hold */
       const entries = Array.from(log.children).filter((n) => made.has(n)).slice(-40).reverse()
         .filter((n) => (places += made.get(n).parts.filter(([kind]) => kind === 'print').length) <= crossing.most).reverse();
       return {
-        run: known(text) ? text : headedFor(text) || (tidy(plain(text)) === 'clear' ? 'clear' : 'home'),
+        run: waiting.map(crossed),
+        begun: input.value,
         once: atOnce ? 1 : 0,
         intro: intro.hidden ? 0 : 1,
         focus: document.activeElement === input ? 1 : 0,
@@ -2267,6 +2296,7 @@
       quiet = false;
       past.push(...from.past);
       at = past.length;
+      input.value = from.begun;
       const row = $('.keys-in');
       if (row) row.scrollLeft = from.keys;
       if (from.focus && finePointer.matches) input.focus({ preventScroll: true });
@@ -2279,19 +2309,36 @@
         const beat = n && n.getAnimations()[0];
         if (beat && from.beats[i] >= 0) beat.currentTime = from.beats[i] + late;
       });
-      run(from.run, from.once);
+      from.run.forEach((text) => perform(text, from.once));
     }
 
+    /* The commands given since the other site was asked for. Until it answers, this page is still the
+       one on the screen, so whatever is done to it then has to go along (see again). */
+    let waiting = [];
     function run(raw, atOnce) {
       const text = raw.trim().slice(0, 60);
       if (!text) return;
-      crossing.stay();
-      if (crossing.leads(headedFor(text))) {
-        crossing.go(pack(text, atOnce), pictures(), atOnce);
+      waiting.push(text);
+      again(atOnce);
+    }
+    /* Go where the last of them that names a place belongs, with the page as it is now. If that is
+       here, or if something can't cross, run them all here. */
+    function again(atOnce) {
+      if (!waiting.length) return;
+      const place = waiting.map(headedFor).filter((name) => name !== null).pop();
+      if (crossing.leads(place) && waiting.length <= 8 && begins(input.value)) {
+        crossing.go(pack(atOnce), pictures());
         return;
       }
+      crossing.stay();
+      waiting.splice(0).forEach((text) => perform(text, atOnce));
+    }
+    /* Back on this page after all (it was kept by the browser): nothing waits any more. */
+    window.addEventListener('pageshow', (e) => { if (e.persisted) { crossing.stay(); waiting = []; } });
+
+    function perform(text, atOnce) {
       begin(text, 'entry printed');
-      if (past[past.length - 1] !== text) past.push(text);
+      if (text && past[past.length - 1] !== text) past.push(text);
       at = past.length;
       shown = '';
 
@@ -2301,7 +2348,7 @@
       if (place) print(place);
       else if (Object.prototype.hasOwnProperty.call(commands, name)) wiped = commands[name](...rest) === 'wiped';
       else {
-        say('lost', first);
+        say('lost', first || undefined);
         say('tryhelp');
       }
       if (!wiped) {
@@ -2333,7 +2380,7 @@
     async function tap(text) {
       if (tapping) return;
       if (crossing.side === 0 && crossing.leads(headedFor(text))) fetchFirst();
-      if (lessMotion.matches) { run(text); return; }
+      if (lessMotion.matches || waiting.length) { input.value = ''; sync(); run(text); return; }
       tapping = true;
       input.value = '';
       for (const letter of text) {
@@ -2359,6 +2406,7 @@
     input.addEventListener('input', () => {
       sync(true);
       showPrompt(true);   /* typing with the prompt out of sight brings it back */
+      again();
     });
     /* A phone's keyboard comes up over the page, and Safari leaves the prompt behind it until a
        letter is typed. So when a keyboard's worth of the page goes out of sight while the prompt is
@@ -2399,19 +2447,20 @@
       if (key) {
         e.preventDefault();
         pick(key);
+        again();
         return;
       }
       const named = target.closest('[data-cmd]');
       if (named) {
         e.preventDefault();
-        tap(named.dataset.cmd);
         if (finePointer.matches) input.focus({ preventScroll: true });
+        tap(named.dataset.cmd);
         return;
       }
       if (target.closest('a, button, input, pre') || String(window.getSelection())) return;
       /* A click or tap on empty screen drops a pellet for the koi, if they are there. On ice or
          among lily pads it does a little more (see cover). */
-      if (!target.closest('.keys')) cover.tap(e.clientX, e.clientY);
+      if (!target.closest('.keys')) { cover.tap(e.clientX, e.clientY); again(); }
       /* With a mouse it also puts the cursor in the prompt, as a terminal would. Not on a phone,
          where it would throw the keyboard up at every touch. */
       if (finePointer.matches) input.focus({ preventScroll: true });
@@ -2444,9 +2493,6 @@
     window.addEventListener('hashchange', () => {
       const name = asked();
       if (!name) return;
-      /* A name that leads to the other site doesn't stay in this address, or the Back button would
-         only lead there again. */
-      if (crossing.leads(name)) address('');
       run(name);
     });
     if (from) unpack(from);

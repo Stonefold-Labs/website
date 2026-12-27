@@ -11,9 +11,10 @@ Choosing Stonefold on p3rk5.com makes the address bar show stonefoldapp.com whil
 
 ## What the browser's own keys do
 - **Reload** at stonefoldapp.com: Stonefold's own Home. At p3rk5.com: the place its address names.
-- **Back and Forward:** between the two sites, each page as it was left. If the browser has let go of the page: Stonefold's Home, or the place p3rk5.com's address names.
-- **A direct link to p3rk5.com/#stonefold** arrives here and leaves no extra step for Back.
+- **Back:** leaves the page, as it did when p3rk5.com was one address. A crossing takes the last one's place in the browser's history and adds no step. (Until late on 2026-12-26 each crossing was a step of its own. Where the browser had let go of the page before, Back then lost everything printed and the look.)
+- **A direct link to p3rk5.com/#stonefold** arrives here, and Back leaves again.
 - **No network:** nothing is opened; Stonefold shows in place on p3rk5.com.
+- **Something done while the other site still loads** (a second command, letters in the prompt) goes along: the page is packed again and the site asked again. If it can't go along, both commands show in place.
 
 ## Changing it
 - Off: in p3rk5.com's `script.js`, `const CROSS = true;` becomes `false`. Publish p3rk5.com. This site can stay as it is: nobody is sent to the copy any more. (`check-live.sh` then says the two scripts differ until the copy is written again.)
