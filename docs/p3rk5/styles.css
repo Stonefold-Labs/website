@@ -33,8 +33,11 @@
   --icon-tile-a: #171c25;
   --icon-tile-b: #090b0f;
   --icon-rim: rgba(255, 255, 255, .09);
-  /* Stonefold's Home (see .sf), in that site's own values: a colour for each of its four parts,
+  /* What the marked word in the headline of The Books I Keep and of Time to Sip is washed to, from the
+     app's own colour (see .sf--books). Then Stonefold's Home (see .sf), in that site's own values: a colour for each of its four parts,
      the shadow under a phone's picture, and which copy of a picture shows, Tide's or Frost's. */
+  --books-2: #f8cd93;
+  --sip-2: #aee6fb;
   --part-budget: #a8d672;
   --part-calendar: #f58bb7;
   --part-reminders: #f0a35e;
@@ -76,6 +79,8 @@
     --icon-tile-a: #ffffff;
     --icon-tile-b: #e9edf3;
     --icon-rim: rgba(12, 22, 44, .08);
+    --books-2: #c8741c;
+    --sip-2: #1593bf;
     --part-budget: #476e19;
     --part-calendar: #b2306a;
     --part-reminders: #9a520c;
@@ -112,6 +117,8 @@
   --icon-tile-a: #ffffff;
   --icon-tile-b: #e9edf3;
   --icon-rim: rgba(12, 22, 44, .08);
+  --books-2: #c8741c;
+  --sip-2: #1593bf;
   --part-budget: #476e19;
   --part-calendar: #b2306a;
   --part-reminders: #9a520c;
@@ -569,7 +576,7 @@ h2 {
    unscrambles (script.js) the word keeps its place unseen and the characters are drawn over it,
    so no line can move and a screen reader always has the real word. */
 .sf .hl, .sf .hl[data-busy]::after {
-  background: linear-gradient(92deg, var(--accent) 10%, var(--accent-2) 90%);
+  background: linear-gradient(92deg, var(--accent) 10%, var(--wash, var(--accent-2)) 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -815,6 +822,72 @@ h2 {
 @media (min-width: 960px) and (max-height: 730px) {
   .sf .pitch, .sf .go { margin-top: 12px; }
 }
+
+/* ───────── The Homes of The Books I Keep and Time to Sip ─────────
+   Built as Stonefold's is, above. What differs: each wears its own colour, has a small drawing under
+   its words, and has pictures of its own. */
+.sf--books { --accent: var(--books); --wash: var(--books-2); }
+.sf--sip { --accent: var(--sip); --wash: var(--sip-2); }
+
+/* A few cloth covers on a board, in the app's own cloth colours, with its gold frame. */
+.covers { width: min(100%, 336px); height: auto; margin-top: 28px; overflow: visible; }
+.covers .gold { fill: none; stroke: #ebc982; stroke-width: 1; }
+.covers .c1 { fill: #7b3f3a; }
+.covers .c2 { fill: #33485f; }
+.covers .c3 { fill: #7a5c20; }
+.covers .c4 { fill: #2c666a; }
+.covers .c5 { fill: #5b4a68; }
+.covers .spine { fill: #000; opacity: .22; }
+.covers .board { fill: #6b462a; }
+.covers .edge { fill: #4c301b; }
+.covers .gap { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; }
+/* The icon's eight drops, in the app's own colour. */
+.ring { width: 144px; height: auto; margin-top: 28px; }
+.water-ink-a { stop-color: var(--sip-2); }
+.water-ink-b { stop-color: var(--sip); }
+
+/* The Mac's pictures of The Books I Keep are a little taller than Stonefold's. */
+@media (min-width: 720px) {
+  .sf--books .card.phone { aspect-ratio: 1600 / 1166; }
+}
+/* Time to Sip has no Mac pictures: a whole iPhone stands in the card, at one height for every picture. */
+.sf--sip .chips .set-phone { display: flex; }
+@media (min-width: 720px) {
+  .sf--sip .card.first-phone { display: block; }
+  .sf--sip .card.phone:is(:target, .on) ~ .card.first-phone:not(.on) { display: none; }
+  .sf--sip .card.phone { height: clamp(384px, 100vh - 260px, 640px); padding: 18px 0; aspect-ratio: auto; }
+  .sf--sip .card.phone .shot { position: static; height: 100%; }
+  .sf--sip .card.phone img { width: auto; height: 100%; border-radius: 12% / 5.5%; }
+  .sf--sip .card.phone:is(:target, .on) ~ .win-bar .win-title::after { content: none; }
+}
+
+/* The name of the picture on show, and with scripts off its key, as for Stonefold's above. */
+.sf--books .win-title::before { content: "shelf"; }
+.sf--sip .win-title::before { content: "today"; }
+#picture-books-mac-book:target ~ .win-bar .win-title::before,
+#picture-books-iphone-book:target ~ .win-bar .win-title::before { content: "book"; }
+#picture-books-mac-list:target ~ .win-bar .win-title::before,
+#picture-books-iphone-list:target ~ .win-bar .win-title::before { content: "list"; }
+#picture-books-iphone-filters:target ~ .win-bar .win-title::before { content: "filters"; }
+#picture-sip-iphone-reminder:target ~ .win-bar .win-title::before { content: "reminder"; }
+#picture-sip-iphone-history:target ~ .win-bar .win-title::before { content: "history"; }
+#picture-sip-iphone-schedule:target ~ .win-bar .win-title::before { content: "schedule"; }
+#picture-books-mac-shelf:target ~ .chips .set a[href="#picture-books-mac-shelf"],
+#picture-books-mac-book:target ~ .chips .set a[href="#picture-books-mac-book"],
+#picture-books-mac-list:target ~ .chips .set a[href="#picture-books-mac-list"],
+#picture-books-iphone-shelf:target ~ .chips .set a[href="#picture-books-iphone-shelf"],
+#picture-books-iphone-book:target ~ .chips .set a[href="#picture-books-iphone-book"],
+#picture-books-iphone-list:target ~ .chips .set a[href="#picture-books-iphone-list"],
+#picture-books-iphone-filters:target ~ .chips .set a[href="#picture-books-iphone-filters"],
+#picture-sip-iphone-today:target ~ .chips .set a[href="#picture-sip-iphone-today"],
+#picture-sip-iphone-reminder:target ~ .chips .set a[href="#picture-sip-iphone-reminder"],
+#picture-sip-iphone-history:target ~ .chips .set a[href="#picture-sip-iphone-history"],
+#picture-sip-iphone-schedule:target ~ .chips .set a[href="#picture-sip-iphone-schedule"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}
+
 /* For a device that uses its own colours, the word and the name stand as plain text. */
 @media (forced-colors: active) {
   .sf .hl { background: none; color: inherit; }

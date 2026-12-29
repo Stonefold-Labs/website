@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-guest>
+<html lang="en" data-guest="stonefold">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,6 +30,17 @@
       </g>
       <linearGradient id="icon-tile" x1="0" y1="0" x2="0" y2="1"><stop class="icon-tile-a" offset="0"/><stop class="icon-tile-b" offset="1"/></linearGradient>
       <linearGradient id="sf-g" gradientUnits="userSpaceOnUse" x1="48" y1="49" x2="202" y2="203"><stop class="icon-ink-a" offset="0"/><stop class="icon-ink-b" offset="1"/></linearGradient>
+      <linearGradient id="water-ink" gradientUnits="userSpaceOnUse" x1="260" y1="160" x2="764" y2="864"><stop class="water-ink-a" offset="0"/><stop class="water-ink-b" offset="1"/></linearGradient>
+      <g id="drops">
+        <path d="M512 333C503.4 333 499 325.2 494.7 315.7C478.5 286 458 254.5 458 221A54 54 0 0 1 566 221C566 254.5 545.5 286 529.3 315.7C525 325.2 520.6 333 512 333Z"/>
+        <path d="M638.6 385.4C632.5 379.3 634.9 370.7 638.6 361C648.1 328.5 655.9 291.7 679.6 268.1A54 54 0 0 1 755.9 344.4C732.3 368.1 695.5 375.9 663 385.4C653.3 389.1 644.7 391.5 638.6 385.4Z"/>
+        <path d="M691 512C691 503.4 698.8 499 708.3 494.7C738 478.5 769.5 458 803 458A54 54 0 0 1 803 566C769.5 566 738 545.5 708.3 529.3C698.8 525 691 520.6 691 512Z"/>
+        <path d="M638.6 638.6C644.7 632.5 653.3 634.9 663 638.6C695.5 648.1 732.3 655.9 755.9 679.6A54 54 0 0 1 679.6 755.9C655.9 732.3 648.1 695.5 638.6 663C634.9 653.3 632.5 644.7 638.6 638.6Z"/>
+        <path d="M512 691C520.6 691 525 698.8 529.3 708.3C545.5 738 566 769.5 566 803A54 54 0 0 1 458 803C458 769.5 478.5 738 494.7 708.3C499 698.8 503.4 691 512 691Z"/>
+        <path d="M385.4 638.6C391.5 644.7 389.1 653.3 385.4 663C375.9 695.5 368.1 732.3 344.4 755.9A54 54 0 0 1 268.1 679.6C291.7 655.9 328.5 648.1 361 638.6C370.7 634.9 379.3 632.5 385.4 638.6Z"/>
+        <path d="M333 512C333 520.6 325.2 525 315.7 529.3C286 545.5 254.5 566 221 566A54 54 0 0 1 221 458C254.5 458 286 478.5 315.7 494.7C325.2 499 333 503.4 333 512Z"/>
+        <path d="M385.4 385.4C379.3 391.5 370.7 389.1 361 385.4C328.5 375.9 291.7 368.1 268.1 344.4A54 54 0 0 1 344.4 268.1C368.1 291.7 375.9 328.5 385.4 361C389.1 370.7 391.5 379.3 385.4 385.4Z"/>
+      </g>
       <linearGradient id="icon-ink" gradientUnits="userSpaceOnUse" x1="205" y1="205" x2="819" y2="819"><stop class="icon-ink-a" offset="0"/><stop class="icon-ink-b" offset="1"/></linearGradient>
 
       <symbol id="icon-stonefold" viewBox="0 0 256 256">
@@ -112,16 +123,7 @@
       <symbol id="icon-sip" viewBox="0 0 1024 1024">
         <rect width="1024" height="1024" rx="232" fill="url(#icon-tile)"/>
         <rect class="icon-rim" x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke-width="12"/>
-        <g fill="url(#icon-ink)">
-          <path d="M512 333C503.4 333 499 325.2 494.7 315.7C478.5 286 458 254.5 458 221A54 54 0 0 1 566 221C566 254.5 545.5 286 529.3 315.7C525 325.2 520.6 333 512 333Z"/>
-          <path d="M638.6 385.4C632.5 379.3 634.9 370.7 638.6 361C648.1 328.5 655.9 291.7 679.6 268.1A54 54 0 0 1 755.9 344.4C732.3 368.1 695.5 375.9 663 385.4C653.3 389.1 644.7 391.5 638.6 385.4Z"/>
-          <path d="M691 512C691 503.4 698.8 499 708.3 494.7C738 478.5 769.5 458 803 458A54 54 0 0 1 803 566C769.5 566 738 545.5 708.3 529.3C698.8 525 691 520.6 691 512Z"/>
-          <path d="M638.6 638.6C644.7 632.5 653.3 634.9 663 638.6C695.5 648.1 732.3 655.9 755.9 679.6A54 54 0 0 1 679.6 755.9C655.9 732.3 648.1 695.5 638.6 663C634.9 653.3 632.5 644.7 638.6 638.6Z"/>
-          <path d="M512 691C520.6 691 525 698.8 529.3 708.3C545.5 738 566 769.5 566 803A54 54 0 0 1 458 803C458 769.5 478.5 738 494.7 708.3C499 698.8 503.4 691 512 691Z"/>
-          <path d="M385.4 638.6C391.5 644.7 389.1 653.3 385.4 663C375.9 695.5 368.1 732.3 344.4 755.9A54 54 0 0 1 268.1 679.6C291.7 655.9 328.5 648.1 361 638.6C370.7 634.9 379.3 632.5 385.4 638.6Z"/>
-          <path d="M333 512C333 520.6 325.2 525 315.7 529.3C286 545.5 254.5 566 221 566A54 54 0 0 1 221 458C254.5 458 286 478.5 315.7 494.7C325.2 499 333 503.4 333 512Z"/>
-          <path d="M385.4 385.4C379.3 391.5 370.7 389.1 361 385.4C328.5 375.9 291.7 368.1 268.1 344.4A54 54 0 0 1 344.4 268.1C368.1 291.7 375.9 328.5 385.4 361C389.1 370.7 391.5 379.3 385.4 385.4Z"/>
-        </g>
+        <use href="#drops" fill="url(#icon-ink)"/>
       </symbol>
     </defs>
   </svg>
@@ -153,11 +155,11 @@
             <a class="row-name" href="https://p3rk5.com/#otto" rel="noopener noreferrer" data-cmd="otto">Otto</a><span class="dim">Mac window layouts</span>
           </div>
           <div class="row app--books">
-            <a class="row-logo" href="https://p3rk5.com/#books" rel="noopener noreferrer" data-cmd="books" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-books"/></svg></a>
+            <a class="row-logo" href="https://thebooksikeep.com/#books" rel="noopener noreferrer" aria-label="The Books I Keep's website, thebooksikeep.com"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-books"/></svg></a>
             <a class="row-name" href="https://p3rk5.com/#books" rel="noopener noreferrer" data-cmd="books">The Books I Keep</a><span class="dim">your own book catalog</span>
           </div>
           <div class="row app--sip">
-            <a class="row-logo" href="https://p3rk5.com/#sip" rel="noopener noreferrer" data-cmd="sip" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-sip"/></svg></a>
+            <a class="row-logo" href="https://timetosip.com/#sip" rel="noopener noreferrer" aria-label="Time to Sip's website, timetosip.com"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-sip"/></svg></a>
             <a class="row-name" href="https://p3rk5.com/#sip" rel="noopener noreferrer" data-cmd="sip">Time to Sip</a><span class="dim">water reminders</span>
           </div>
           <div class="row row--plain"><a class="row-name" href="https://p3rk5.com/#privacy" rel="noopener noreferrer" data-cmd="privacy">privacy/</a><span class="dim">what this site keeps</span></div>
@@ -251,29 +253,66 @@
         </div>
       </section>
 
-      <section class="entry place" id="books" data-place>
+      <section class="entry place wide" id="books" data-place>
         <p class="cmdline"><svg class="logo logo--sm" viewBox="8 -146.32 541.6 192.63" aria-hidden="true"><use href="#logo-name"/></svg> books</p>
-        <div class="app app--books">
-          <svg class="app-icon app-logo" viewBox="0 0 1024 1024" role="img" aria-label="The Books I Keep's icon: a row of books in an arched window, shading from blue to green"><use href="#icon-books"/></svg>
-          <h2 class="app-head">The Books I Keep <span class="status"><i aria-hidden="true"></i>In development</span></h2>
-          <p class="lead">The Books I Keep is a catalog of the books you have and the ones you want.</p>
-          <p class="body">Note which formats a book comes in, where to find it, and whether you bought or borrowed it. It is one shelf on your iPhone and your Mac, through your own iCloud. No reviews, ratings, or followers.</p>
-          <dl class="facts">
-            <div><dt>runs on</dt><dd>iPhone · Mac</dd></div>
-          </dl>
+        <div class="sf sf--books">
+<div class="words">
+<h2>A <span class="hl">bookshelf</span>, not a social network<span class="caret">.</span></h2>
+<p class="counts"><span class="dot" aria-hidden="true"></span>For iPhone and Mac.</p>
+<p class="pitch">The Books I Keep is a catalog of the books you want, the ones you’re reading, and the ones you’ve read.</p>
+<p class="detail">Note the formats each book comes in, where to find them, and what you’ve already bought or borrowed. Your iPhone and your Mac show the same shelf, through your own iCloud. No reviews or followers. Your star ratings are only for you. No account to make, no ads, and no tracking.</p>
+<svg class="covers" viewBox="0 0 440 150" width="440" height="150" aria-hidden="true" focusable="false"><g><rect class="c1" x="12" y="26" width="74" height="112" rx="2.5"/><rect class="spine" x="12" y="26" width="5" height="112" rx="2"/><rect class="gold" x="22" y="32" width="58" height="100"/><rect class="gold" x="25" y="35" width="52" height="94" opacity=".6"/><path class="gold" d="M32 50H64M32 57H52M32 67H46" opacity=".8"/></g><g><rect class="c2" x="92" y="14" width="80" height="124" rx="2.5"/><rect class="spine" x="92" y="14" width="5" height="124" rx="2"/><rect class="gold" x="102" y="20" width="64" height="112"/><rect class="gold" x="105" y="23" width="58" height="106" opacity=".6"/><path class="gold" d="M112 38H150M112 45H138M112 55H132" opacity=".8"/></g><g><rect class="c3" x="178" y="34" width="68" height="104" rx="2.5"/><rect class="spine" x="178" y="34" width="5" height="104" rx="2"/><rect class="gold" x="188" y="40" width="52" height="92"/><rect class="gold" x="191" y="43" width="46" height="86" opacity=".6"/><path class="gold" d="M198 58H224M198 65H212M198 75H206" opacity=".8"/></g><g><rect class="c4" x="252" y="20" width="76" height="118" rx="2.5"/><rect class="spine" x="252" y="20" width="5" height="118" rx="2"/><rect class="gold" x="262" y="26" width="60" height="106"/><rect class="gold" x="265" y="29" width="54" height="100" opacity=".6"/><path class="gold" d="M272 44H306M272 51H294M272 61H288" opacity=".8"/></g><g transform="translate(349.6 38.4) rotate(-10.5)"><rect class="c5" x="0" y="0" width="68" height="104" rx="2.5"/><rect class="spine" x="0" y="0" width="5" height="104" rx="2"/><rect class="gold" x="10" y="6" width="52" height="92"/><rect class="gold" x="13" y="9" width="46" height="86" opacity=".6"/><path class="gold" d="M20 24H46M20 31H34M20 41H28" opacity=".8"/></g><rect class="board" x="0" y="138" width="440" height="8"/><rect class="edge" x="0" y="146" width="440" height="4"/></svg>
+<div class="go">
+<div class="actions">
+<a class="small" href="https://thebooksikeep.com/privacy/" rel="noopener noreferrer">app privacy</a>
+<a class="small" href="https://thebooksikeep.com/support/" rel="noopener noreferrer">support</a>
+</div>
+</div>
+</div>
+<figure class="win">
+<figure class="card mac" id="picture-books-mac-book"><a class="shot shot-tide" href="/pictures/books/mac-book-tide.jpg"><img loading="lazy" decoding="async" sizes="(min-width: 60rem) 36rem, 100vw" srcset="/pictures/books/mac-book-tide-1000.jpg 1000w, /pictures/books/mac-book-tide.jpg 1600w" src="/pictures/books/mac-book-tide.jpg" width="1600" height="1166" alt="One book open on the Mac: its cover, author, series and reading status, and where to find it, with a purchased hardcover at a bookshop and a borrowed audiobook at a library."></a><a class="shot shot-frost" href="/pictures/books/mac-book-frost.jpg"><img loading="lazy" decoding="async" sizes="(min-width: 60rem) 36rem, 100vw" srcset="/pictures/books/mac-book-frost-1000.jpg 1000w, /pictures/books/mac-book-frost.jpg 1600w" src="/pictures/books/mac-book-frost.jpg" width="1600" height="1166" alt="One book open on the Mac: its cover, author, series and reading status, and where to find it, with a purchased hardcover at a bookshop and a borrowed audiobook at a library."></a></figure>
+<figure class="card mac" id="picture-books-mac-list"><a class="shot shot-tide" href="/pictures/books/mac-list-tide.jpg"><img loading="lazy" decoding="async" sizes="(min-width: 60rem) 36rem, 100vw" srcset="/pictures/books/mac-list-tide-1000.jpg 1000w, /pictures/books/mac-list-tide.jpg 1600w" src="/pictures/books/mac-list-tide.jpg" width="1600" height="1166" alt="The compact list on the Mac: each book on one line with its number in the series, its reading status, and what is purchased or borrowed and where."></a><a class="shot shot-frost" href="/pictures/books/mac-list-frost.jpg"><img loading="lazy" decoding="async" sizes="(min-width: 60rem) 36rem, 100vw" srcset="/pictures/books/mac-list-frost-1000.jpg 1000w, /pictures/books/mac-list-frost.jpg 1600w" src="/pictures/books/mac-list-frost.jpg" width="1600" height="1166" alt="The compact list on the Mac: each book on one line with its number in the series, its reading status, and what is purchased or borrowed and where."></a></figure>
+<figure class="card phone" id="picture-books-iphone-book"><a class="shot shot-tide" href="/pictures/books/iphone-book-tide.jpg"><img loading="lazy" decoding="async" src="/pictures/books/iphone-book-tide.jpg" width="720" height="1565" alt="One book open on an iPhone: its cover, author, series and reading status, and the formats it comes in with where to find each."></a><a class="shot shot-frost" href="/pictures/books/iphone-book-frost.jpg"><img loading="lazy" decoding="async" src="/pictures/books/iphone-book-frost.jpg" width="720" height="1565" alt="One book open on an iPhone: its cover, author, series and reading status, and the formats it comes in with where to find each."></a></figure>
+<figure class="card phone" id="picture-books-iphone-list"><a class="shot shot-tide" href="/pictures/books/iphone-list-tide.jpg"><img loading="lazy" decoding="async" src="/pictures/books/iphone-list-tide.jpg" width="720" height="1565" alt="The compact list on an iPhone: each book on one line with its author and small signs for its reading status and formats."></a><a class="shot shot-frost" href="/pictures/books/iphone-list-frost.jpg"><img loading="lazy" decoding="async" src="/pictures/books/iphone-list-frost.jpg" width="720" height="1565" alt="The compact list on an iPhone: each book on one line with its author and small signs for its reading status and formats."></a></figure>
+<figure class="card phone" id="picture-books-iphone-filters"><a class="shot shot-tide" href="/pictures/books/iphone-filters-tide.jpg"><img loading="lazy" decoding="async" src="/pictures/books/iphone-filters-tide.jpg" width="720" height="1565" alt="The filters on an iPhone: by reading status, format, purchased or borrowed, where it’s available, author and series."></a><a class="shot shot-frost" href="/pictures/books/iphone-filters-frost.jpg"><img loading="lazy" decoding="async" src="/pictures/books/iphone-filters-frost.jpg" width="720" height="1565" alt="The filters on an iPhone: by reading status, format, purchased or borrowed, where it’s available, author and series."></a></figure>
+<figure class="card phone first-phone" id="picture-books-iphone-shelf"><a class="shot shot-tide" href="/pictures/books/iphone-shelf-tide.jpg"><img loading="lazy" fetchpriority="high" decoding="async" src="/pictures/books/iphone-shelf-tide.jpg" width="720" height="1565" alt="The shelf on an iPhone: a drawing of a library, the search box, and cloth-covered books standing in rows of three on wooden boards."></a><a class="shot shot-frost" href="/pictures/books/iphone-shelf-frost.jpg"><img loading="lazy" fetchpriority="high" decoding="async" src="/pictures/books/iphone-shelf-frost.jpg" width="720" height="1565" alt="The shelf on an iPhone: a drawing of a library, the search box, and cloth-covered books standing in rows of three on wooden boards."></a></figure>
+<figure class="card mac first-mac" id="picture-books-mac-shelf"><a class="shot shot-tide" href="/pictures/books/mac-shelf-tide.jpg"><img loading="lazy" fetchpriority="high" decoding="async" sizes="(min-width: 60rem) 36rem, 100vw" srcset="/pictures/books/mac-shelf-tide-1000.jpg 1000w, /pictures/books/mac-shelf-tide.jpg 1600w" src="/pictures/books/mac-shelf-tide.jpg" width="1600" height="1166" alt="The shelf on the Mac: a drawing of a library along the top, the name The Books I Keep, a search box, and a series of six cloth-covered books standing on a wooden board, each with small signs for the formats it comes in."></a><a class="shot shot-frost" href="/pictures/books/mac-shelf-frost.jpg"><img loading="lazy" fetchpriority="high" decoding="async" sizes="(min-width: 60rem) 36rem, 100vw" srcset="/pictures/books/mac-shelf-frost-1000.jpg 1000w, /pictures/books/mac-shelf-frost.jpg 1600w" src="/pictures/books/mac-shelf-frost.jpg" width="1600" height="1166" alt="The shelf on the Mac: a drawing of a library along the top, the name The Books I Keep, a search box, and a series of six cloth-covered books standing on a wooden board, each with small signs for the formats it comes in."></a></figure>
+<div class="win-bar" aria-hidden="true"><svg viewBox="8 -146.32 541.6 192.63" width="42" height="15" aria-hidden="true" focusable="false"><path class="lg-prompt" d="M16 -92.67L84.26 -50L16 -7.33L16 -22.67L59.74 -50L16 -77.33Z"/><path class="lg-ink" d="M123.6 38L123.6 -100L159.1 -100A30.5 30.5 0 0 1 189.6 -69.5L189.6 -30.5A30.5 30.5 0 0 1 159.1 0L130.1 0L130.1 -13L159.1 -13A17.5 17.5 0 0 0 176.6 -30.5L176.6 -69.5A17.5 17.5 0 0 0 159.1 -87L136.6 -87L136.6 38ZM304.1 -100L325.6 -100L325.6 -6.5L312.6 -6.5L312.6 -87L304.1 -87ZM302.1 -13L338.1 -13L338.1 0L302.1 0ZM312.6 -65.5A34.5 34.5 0 0 1 347.1 -100L350.6 -100A22.5 22.5 0 0 1 369.68 -89.42L358.66 -82.53A9.5 9.5 0 0 0 350.6 -87L347.1 -87A21.5 21.5 0 0 0 325.6 -65.5ZM406.6 -138L406.6 0L393.6 0L393.6 -138ZM400.1 -48.48L440.82 -100L457.38 -100L400.1 -27.52ZM422.09 -65.82L459.48 0L444.52 0L413.39 -54.82Z"/><path class="lg-num" d="M215.6 -138L278.62 -138L252.62 -91L249.1 -91A30.5 30.5 0 0 1 279.6 -60.5L279.6 -30.5A30.5 30.5 0 0 1 249.1 0L241.1 0A28.5 28.5 0 0 1 216.42 -14.25L227.68 -20.75A15.5 15.5 0 0 0 241.1 -13L249.1 -13A17.5 17.5 0 0 0 266.6 -30.5L266.6 -60.5A17.5 17.5 0 0 0 249.1 -78L230.58 -78L256.58 -125L215.6 -125ZM543.6 -138L543.6 -125L499.6 -125L499.6 -75.93L498.08 -71.75L486.6 -71.75L486.6 -138ZM488.12 -80.11A30.5 30.5 0 0 1 511.49 -91L519.1 -91A30.5 30.5 0 0 1 549.6 -60.5L549.6 -30.5A30.5 30.5 0 0 1 519.1 0L511.1 0A28.5 28.5 0 0 1 486.42 -14.25L497.68 -20.75A15.5 15.5 0 0 0 511.1 -13L519.1 -13A17.5 17.5 0 0 0 536.6 -30.5L536.6 -60.5A17.5 17.5 0 0 0 519.1 -78L511.49 -78A17.5 17.5 0 0 0 498.08 -71.75Z"/></svg><span class="win-title"></span></div>
+<nav class="chips" aria-label="Pictures of the app">
+<span class="set set-mac"><a href="#picture-books-mac-shelf" aria-label="Shelf, on the Mac">shelf</a><a href="#picture-books-mac-book" aria-label="Book, on the Mac">book</a><a href="#picture-books-mac-list" aria-label="List, on the Mac">list</a></span>
+<span class="set set-phone"><a href="#picture-books-iphone-shelf" aria-label="Shelf, on an iPhone">shelf</a><a href="#picture-books-iphone-book" aria-label="Book, on an iPhone">book</a><a href="#picture-books-iphone-list" aria-label="List, on an iPhone">list</a><a href="#picture-books-iphone-filters" aria-label="Filters, on an iPhone">filters</a></span>
+<span class="devs"><a class="dev dev-mac" href="#picture-books-mac-shelf" aria-label="Mac pictures">mac</a><a class="dev dev-phone" href="#picture-books-iphone-shelf" aria-label="iPhone pictures">iphone</a></span>
+</nav>
+</figure>
         </div>
       </section>
 
-      <section class="entry place" id="sip" data-place>
+      <section class="entry place wide" id="sip" data-place>
         <p class="cmdline"><svg class="logo logo--sm" viewBox="8 -146.32 541.6 192.63" aria-hidden="true"><use href="#logo-name"/></svg> sip</p>
-        <div class="app app--sip">
-          <svg class="app-icon app-logo" viewBox="0 0 1024 1024" role="img" aria-label="Time to Sip's icon: eight drops in a ring, pointing at the center, shading from blue to green"><use href="#icon-sip"/></svg>
-          <h2 class="app-head">Time to Sip <span class="status"><i aria-hidden="true"></i>In development</span></h2>
-          <p class="lead">Time to Sip reminds you to drink water and keeps track of whether you did.</p>
-          <p class="body">One tap in the app answers a reminder: Drank water or Skipped. Then look back over the week. No account and no ads, and your answers stay on your own devices.</p>
-          <dl class="facts">
-            <div><dt>runs on</dt><dd>iPhone</dd></div>
-          </dl>
+        <div class="sf sf--sip">
+<div class="words">
+<h2>Drink some <span class="hl">water</span>. That’s the whole app<span class="caret">.</span></h2>
+<p class="counts"><span class="dot" aria-hidden="true"></span>For iPhone and Apple Watch.</p>
+<p class="pitch">Time to Sip reminds you to drink water and keeps track of whether you did.</p>
+<p class="detail">Choose when reminders start and end, how often they come, and on which days. Every reminder has two buttons, Drank water and Skipped, on your iPhone or your Apple Watch. Today shows how the day is going, and History shows the past week and the days before it. No account to make, no ads, and no tracking.</p>
+<svg class="ring" viewBox="160 160 704 704" width="176" height="176" aria-hidden="true" focusable="false"><use href="#drops" fill="url(#water-ink)"/></svg>
+<div class="go">
+<div class="actions">
+<a class="small" href="https://timetosip.com/privacy/" rel="noopener noreferrer">app privacy</a>
+<a class="small" href="https://timetosip.com/support/" rel="noopener noreferrer">support</a>
+</div>
+</div>
+</div>
+<figure class="win">
+<figure class="card phone" id="picture-sip-iphone-reminder"><a class="shot shot-tide" href="/pictures/sip/iphone-reminder-tide.jpg"><img loading="lazy" decoding="async" src="/pictures/sip/iphone-reminder-tide.jpg" width="720" height="1565" alt="A reminder on an iPhone. It says “Time for water. Had some? Answer right here.” and has two buttons, Drank water and Skipped."></a><a class="shot shot-frost" href="/pictures/sip/iphone-reminder-frost.jpg"><img loading="lazy" decoding="async" src="/pictures/sip/iphone-reminder-frost.jpg" width="720" height="1565" alt="A reminder on an iPhone. It says “Time for water. Had some? Answer right here.” and has two buttons, Drank water and Skipped."></a></figure>
+<figure class="card phone" id="picture-sip-iphone-history"><a class="shot shot-tide" href="/pictures/sip/iphone-history-tide.jpg"><img loading="lazy" decoding="async" src="/pictures/sip/iphone-history-tide.jpg" width="720" height="1565" alt="History on an iPhone: a chart of the last seven days, with what was drunk, skipped and not logged each day, and below it a line for every day."></a><a class="shot shot-frost" href="/pictures/sip/iphone-history-frost.jpg"><img loading="lazy" decoding="async" src="/pictures/sip/iphone-history-frost.jpg" width="720" height="1565" alt="History on an iPhone: a chart of the last seven days, with what was drunk, skipped and not logged each day, and below it a line for every day."></a></figure>
+<figure class="card phone" id="picture-sip-iphone-schedule"><a class="shot shot-tide" href="/pictures/sip/iphone-schedule-tide.jpg"><img loading="lazy" decoding="async" src="/pictures/sip/iphone-schedule-tide.jpg" width="720" height="1565" alt="Choosing a schedule on an iPhone: a start at 8:00 AM, an end at 8:00 PM, repeating every hour, every day."></a><a class="shot shot-frost" href="/pictures/sip/iphone-schedule-frost.jpg"><img loading="lazy" decoding="async" src="/pictures/sip/iphone-schedule-frost.jpg" width="720" height="1565" alt="Choosing a schedule on an iPhone: a start at 8:00 AM, an end at 8:00 PM, repeating every hour, every day."></a></figure>
+<figure class="card phone first-phone" id="picture-sip-iphone-today"><a class="shot shot-tide" href="/pictures/sip/iphone-today-tide.jpg"><img loading="lazy" fetchpriority="high" decoding="async" src="/pictures/sip/iphone-today-tide.jpg" width="720" height="1565" alt="Today on an iPhone: “Did you drink water?” over two buttons, Drank water and Skipped, then the day’s counts and a list of its reminders with their answers."></a><a class="shot shot-frost" href="/pictures/sip/iphone-today-frost.jpg"><img loading="lazy" fetchpriority="high" decoding="async" src="/pictures/sip/iphone-today-frost.jpg" width="720" height="1565" alt="Today on an iPhone: “Did you drink water?” over two buttons, Drank water and Skipped, then the day’s counts and a list of its reminders with their answers."></a></figure>
+<div class="win-bar" aria-hidden="true"><svg viewBox="8 -146.32 541.6 192.63" width="42" height="15" aria-hidden="true" focusable="false"><path class="lg-prompt" d="M16 -92.67L84.26 -50L16 -7.33L16 -22.67L59.74 -50L16 -77.33Z"/><path class="lg-ink" d="M123.6 38L123.6 -100L159.1 -100A30.5 30.5 0 0 1 189.6 -69.5L189.6 -30.5A30.5 30.5 0 0 1 159.1 0L130.1 0L130.1 -13L159.1 -13A17.5 17.5 0 0 0 176.6 -30.5L176.6 -69.5A17.5 17.5 0 0 0 159.1 -87L136.6 -87L136.6 38ZM304.1 -100L325.6 -100L325.6 -6.5L312.6 -6.5L312.6 -87L304.1 -87ZM302.1 -13L338.1 -13L338.1 0L302.1 0ZM312.6 -65.5A34.5 34.5 0 0 1 347.1 -100L350.6 -100A22.5 22.5 0 0 1 369.68 -89.42L358.66 -82.53A9.5 9.5 0 0 0 350.6 -87L347.1 -87A21.5 21.5 0 0 0 325.6 -65.5ZM406.6 -138L406.6 0L393.6 0L393.6 -138ZM400.1 -48.48L440.82 -100L457.38 -100L400.1 -27.52ZM422.09 -65.82L459.48 0L444.52 0L413.39 -54.82Z"/><path class="lg-num" d="M215.6 -138L278.62 -138L252.62 -91L249.1 -91A30.5 30.5 0 0 1 279.6 -60.5L279.6 -30.5A30.5 30.5 0 0 1 249.1 0L241.1 0A28.5 28.5 0 0 1 216.42 -14.25L227.68 -20.75A15.5 15.5 0 0 0 241.1 -13L249.1 -13A17.5 17.5 0 0 0 266.6 -30.5L266.6 -60.5A17.5 17.5 0 0 0 249.1 -78L230.58 -78L256.58 -125L215.6 -125ZM543.6 -138L543.6 -125L499.6 -125L499.6 -75.93L498.08 -71.75L486.6 -71.75L486.6 -138ZM488.12 -80.11A30.5 30.5 0 0 1 511.49 -91L519.1 -91A30.5 30.5 0 0 1 549.6 -60.5L549.6 -30.5A30.5 30.5 0 0 1 519.1 0L511.1 0A28.5 28.5 0 0 1 486.42 -14.25L497.68 -20.75A15.5 15.5 0 0 0 511.1 -13L519.1 -13A17.5 17.5 0 0 0 536.6 -30.5L536.6 -60.5A17.5 17.5 0 0 0 519.1 -78L511.49 -78A17.5 17.5 0 0 0 498.08 -71.75Z"/></svg><span class="win-title"></span></div>
+<nav class="chips" aria-label="Pictures of the app">
+<span class="set set-phone"><a href="#picture-sip-iphone-today" aria-label="Today, on an iPhone">today</a><a href="#picture-sip-iphone-reminder" aria-label="Reminder, on an iPhone">reminder</a><a href="#picture-sip-iphone-history" aria-label="History, on an iPhone">history</a><a href="#picture-sip-iphone-schedule" aria-label="Schedule, on an iPhone">schedule</a></span>
+</nav>
+</figure>
         </div>
       </section>
 
@@ -283,7 +322,7 @@
         <ul class="promises">
           <li><span class="tick" aria-hidden="true">✓</span><div><h3>No cookies</h3><p>None set, so there's no banner to click through.</p></div></li>
           <li><span class="tick" aria-hidden="true">✓</span><div><h3>No analytics, no trackers</h3><p>Nothing here counts you, follows you or builds a profile.</p></div></li>
-          <li><span class="tick" aria-hidden="true">✓</span><div><h3>Nothing kept in your browser</h3><p>Even the light and dark switch forgets when you leave. Stonefold's own site can remember one thing, the look you chose, as a single word in your browser. If you choose Stonefold, its own site opens, and the link to it carries what's needed to draw this page there: the look, the page's own commands you used or began to type, which pictures are showing, how far the page is scrolled, whether you were in the prompt, where the koi and your pointer were, and the time. The link back does the same. Your browser doesn't send that part of the link to any server. Like any link, it may stay in your browser's own history.</p></div></li>
+          <li><span class="tick" aria-hidden="true">✓</span><div><h3>Nothing kept in your browser</h3><p>Even the light and dark switch forgets when you leave. Stonefold, The Books I Keep and Time to Sip have sites of their own. Each of those can remember one thing, the look you chose, as a single word in your browser. If you choose one of the three, its own site opens, and the link to it carries what's needed to draw this page there: the look, the page's own commands you used or began to type, which pictures are showing, how far the page is scrolled, whether you were in the prompt, where the koi and your pointer were, and the time. The link back, or on to another of them, does the same. Your browser doesn't send that part of the link to any server. Like any link, it may stay in your browser's own history.</p></div></li>
           <li><span class="tick" aria-hidden="true">✓</span><div><h3>Nothing from anyone else</h3><p>No outside fonts, scripts or embeds. Every file comes from this site, and the page is set to refuse any others.</p></div></li>
         </ul>
         <p class="body">Like any website, the server that sends these files sees your request. The page itself asks for nothing more. View the source and check.</p>

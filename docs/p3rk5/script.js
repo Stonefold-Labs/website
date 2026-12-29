@@ -1,6 +1,6 @@
 /* p3rk5 · the moving parts.
    Nothing here saves anything, sends anything to a server, or loads anything from another site.
-   The same file runs on stonefoldapp.com (see Crossing). */
+   The same file runs on the apps' own sites (see Crossing). */
 (() => {
   'use strict';
 
@@ -34,13 +34,15 @@
   }
 
   /* ── Crossing ───────────────────────────────────────────────────
-     Choosing Stonefold here really goes to stonefoldapp.com, and choosing anything else there really
-     comes back, while the page looks as if nothing happened. Both sites serve this same page (there
-     it is the Home, marked data-guest). All the page shows is packed in the link's # part, which a
+     An app in SITES has a site of its own. Choosing it really goes there, from any of the sites, and
+     choosing anything else there really goes on to where that belongs, while the page looks as if
+     nothing happened. Every site serves this same page (on an app's site it is the Home, marked
+     data-guest with the app's name). All the page shows is packed in the link's # part, which a
      browser never sends to a server, and the page over there draws itself from that. With no state,
-     this page opens with the list of places, and so does the one there, with Stonefold printed below it.
+     this page opens with the list of places, and so does the one there, with its app printed below it.
 
-     To turn it all off, put false here: Stonefold then shows in place, on p3rk5.com.
+     To turn it all off, put false here: every app then shows in place, on p3rk5.com. To leave out one
+     app's site, take its line out of SITES: that app then shows in place.
 
      Anyone can write a link, so nothing in the state is ever shown as it came. It holds command
      words and lines this script already knows, and numbers. Each is checked (see read), and a state
@@ -51,11 +53,18 @@
      command, letters in the prompt) is packed again with the rest, and the other site asked again. */
   const CROSS = true;
   const crossing = (() => {
-    const SITES = ['https://p3rk5.com', 'https://stonefoldapp.com'];
-    const side = root.hasAttribute('data-guest') ? 1 : 0;
+    const SITES = new Map([
+      ['', 'https://p3rk5.com'],
+      ['stonefold', 'https://stonefoldapp.com'],
+      ['books', 'https://thebooksikeep.com'],
+      ['sip', 'https://timetosip.com'],
+    ]);
+    /* The app whose site this is, or '' on p3rk5.com; and the same for where a place belongs. */
+    const side = root.dataset.guest || '';
+    const sideOf = (place) => (SITES.has(place) ? place : '');
     /* A page kept by the browser from before early.js was part of it can't take a crossing back, so it
        doesn't start one. */
-    const on = CROSS && location.origin === SITES[side] && Boolean($('script[src$="early.js"]'));
+    const on = CROSS && location.origin === SITES.get(side) && Boolean($('script[src$="early.js"]'));
     const LONGEST = 40000, MOST = 48;   /* letters in a state, and places printed in it */
 
     const encode = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text)))
@@ -80,7 +89,7 @@
         if (kind === 'help' || kind === 'ls' || kind === 'whoami') return [kind];
         if (kind === 'say' && Object.prototype.hasOwnProperty.call(SAID, name)) return [kind, name];
         if (kind === 'print' && PLACES.some(([place]) => place === name)) {
-          return [kind, name, typeof picture === 'string' && /^picture-(mac|iphone)-\d$/.test(picture) ? picture : ''];
+          return [kind, name, typeof picture === 'string' && /^picture-(books-|sip-)?(mac|iphone)-[a-z\d]{1,12}$/.test(picture) ? picture : ''];
         }
         return no();
       };
@@ -126,17 +135,16 @@
       return Math.max(0, Math.min(5, (froze - at) / 1000));
     }
 
-    /* Whether these words lead to the other site. A place's side is Stonefold's own or this one, and
-       null is for words that leave the address as it is. With no network, everything stays here. */
-    const leads = (place) => on && place != null && (place === 'stonefold' ? 1 : 0) !== side && navigator.onLine !== false;
+    /* Whether a place leads to another site. Null is for words that leave the address as it is.
+       With no network, everything stays here. */
+    const leads = (place) => on && place != null && sideOf(place) !== side && navigator.onLine !== false;
     let going = false;
-    /* Go there. It leaves no step for the Back button, as no command here ever has: Back leaves the
-       page as if there were one address. With "here", ask for this site's own page instead: the way
+    /* Go where a place belongs. It leaves no step for the Back button, as no command here ever has: Back leaves the
+       page as if there were one address. With no place, ask for this site's own page instead: the way
        to call off a load that is under way, as Safari lets nothing else stop one to another site.
        (The "?" makes it a load, not a jump within the page. early.js takes it out again.) */
-    function go(state, pictures, here) {
-      const to = here ? side : 1 - side;
-      const url = SITES[to] + (here ? '/?' : '/') + '#p1=' + (root.dataset.theme || 'auto') + '=' +
+    function go(state, pictures, place = null) {
+      const url = SITES.get(place === null ? side : sideOf(place)) + (place === null ? '/?' : '/') + '#p1=' + (root.dataset.theme || 'auto') + '=' +
         pictures.join('.') + '=' + encode(JSON.stringify({ ...state, at: Date.now() }));
       going = true;
       location.replace(url);
@@ -147,8 +155,8 @@
       if (going) window.stop();
       going = false;
     }
-    /* A place's address, for a link opened in a new tab: on Stonefold's site only "/" is its own. */
-    const home = (name) => (side === 0 ? '#' + name : name === 'stonefold' ? '/' : SITES[0] + '/#' + name);
+    /* A place's address, for a link opened in a new tab: on an app's site only "/" is its own. */
+    const home = (name) => (!side ? '#' + name : name === side ? '/' : SITES.get('') + '/#' + name);
     return { side, most: MOST, home, read, since, leads, leaving, go, stay };
   })();
   const round = (v, k = 100) => Math.round(v * k) / k;
@@ -1070,7 +1078,7 @@
   function scramble(el, ms = 800) {
     if (lessMotion.matches || el.dataset.busy) return;
     const final = el.dataset.text || (el.dataset.text = el.textContent);
-    /* The word in Stonefold's headline keeps its own letters, as on its own site: the characters
+    /* The word in an app's headline keeps its own letters: the characters
        are drawn over it by styles.css (.hl), from what is put in "shown". */
     const over = el.classList.contains('hl');
     const put = (text) => { if (over) el.dataset.shown = text; else el.textContent = text; };
@@ -2044,9 +2052,8 @@
       decodes(box, quiet);
       shown = name;
     }
-    /* Stonefold's pictures: a key under them shows its picture in place, marks itself, and gives
-       the line over the picture its name. On Stonefold's own site the address does this; here
-       the address stays as it is. "mac" and "iphone" show the first picture of their set. */
+    /* An app's pictures: a key under them shows its picture in place, marks itself, and gives
+       the line over the picture its name. The address stays as it is. "mac" and "iphone" show the first picture of their set. */
     function pick(key, still) {
       const win = key.closest('.win'), id = key.getAttribute('href').slice(1);
       const card = $$('.card', win).find((c) => c.dataset.pic === id);
@@ -2188,7 +2195,7 @@
          the part the address names, and would take the cursor out of the prompt. */
       if (waits) { due = place; return; }
       try {
-        if (place === 'stonefold' && crossing.side === 1) place = '';   /* the whole of that address is Stonefold's */
+        if (place === crossing.side) place = '';   /* the whole of an app's own address is that app's */
         history.replaceState(null, '', place ? '#' + place : location.pathname + location.search);
       } catch (err) { /* A browser that won't: the address just stays as it was. */ }
     }
@@ -2209,7 +2216,7 @@
     }
 
     /* The place the address will name once these words have run ('' for none), or null if they
-       leave the address as it is. It says which of the two addresses they run on. */
+       leave the address as it is. It says which of the addresses they run on. */
     function headedFor(text) {
       const [first, ...rest] = text.toLowerCase().split(/\s+/);
       const place = placeCalled(text) || placeCalled(first);
@@ -2263,27 +2270,31 @@
         cover: cover.pack(),
       };
     }
-    /* Stonefold's pictures that are on screen now. */
+    /* The apps' pictures that are on screen now. */
     const onScreen = () => $$('.win img', log).filter((img) => {
       const box = img.getBoundingClientRect();
       return box.width && box.bottom > 0 && box.top < window.innerHeight;
     });
-    /* The picture Stonefold opens with, fetched from this site while its name is being typed, so that
+    /* The picture each app opens with, fetched from this site while its name is being typed, so that
        it is here at once on the way back. */
-    let first = null;
-    function fetchFirst() {
-      if (first) return;
-      const card = window.matchMedia('(min-width: 60rem)').matches ? '.first-mac' : '.first-phone';
-      const img = $('#stonefold ' + card + ' .shot-' + lookName() + ' img');
+    const firsts = new Map();
+    function fetchFirst(place) {
+      const section = shelf.get(place);
+      if (!section || firsts.has(place)) return;
+      const shot = ' .shot-' + lookName() + ' img';
+      const img = (window.matchMedia('(min-width: 60rem)').matches && $('.first-mac' + shot, section)) || $('.first-phone' + shot, section);
       if (!img) return;
-      first = new Image();
+      const first = new Image();
       first.sizes = img.sizes;
       first.srcset = img.srcset;
       first.src = img.src;
+      firsts.set(place, first);
     }
-    /* The names of the pictures the other site is about to show, for it to ask for early. */
-    const pictures = () => [...onScreen(), ...(first && crossing.side === 0 ? [first] : [])]
-      .map((img) => (/([\w-]+)\.jpg$/.exec(img.currentSrc) || [])[1]).filter(Boolean)
+    /* The names of the pictures the other site is about to show, for it to ask for early: the picture's
+       own name, with its app's in front unless that is Stonefold (see early.js). */
+    const pictures = (place) => [...onScreen(), ...(firsts.has(place) ? [firsts.get(place)] : [])]
+      .map((img) => /(?:\/(books|sip))?\/([\w-]+)\.jpg$/.exec(img.currentSrc)).filter(Boolean)
+      .map(([, app, name]) => (app ? app + '-' : '') + name)
       .filter((name, i, all) => all.indexOf(name) === i).slice(0, 3);
 
     /* Draw it again as it was, with nothing moving in, and then run the words that brought us. */
@@ -2337,11 +2348,11 @@
       waiting = waiting.slice(-8);
       const place = waiting.map(headedFor).filter((name) => name !== null).pop();
       if (crossing.leads(place)) {
-        crossing.go(pack(atOnce), pictures());
+        crossing.go(pack(atOnce), pictures(place), place);
         return;
       }
       if (crossing.leaving()) {
-        crossing.go(pack(atOnce), pictures(), true);
+        crossing.go(pack(atOnce), pictures());
         return;
       }
       crossing.stay();
@@ -2393,7 +2404,8 @@
     /* A tapped name is typed into the prompt, quickly, and then run. */
     async function tap(text) {
       if (tapping) return;
-      if (crossing.side === 0 && crossing.leads(headedFor(text))) fetchFirst();
+      const place = headedFor(text);
+      if (crossing.leads(place)) fetchFirst(place);
       if (lessMotion.matches || waiting.length) { input.value = ''; sync(); run(text); return; }
       tapping = true;
       input.value = '';
@@ -2509,23 +2521,23 @@
       if (name) run(name);
       else pictured();
     });
-    /* Stonefold's own site opens as this one does, with Stonefold printed below the list, as if its name
-       had just been typed. It opens at the top. Only a link to Stonefold itself, to its price or to one
-       of its pictures brings that into sight. */
-    function openWithStonefold() {
-      begin('stonefold', 'entry printed still');
-      print('stonefold');
+    /* An app's own site opens as this one does, with the app printed below the list, as if its name
+       had just been typed. It opens at the top. Only a link to the app itself, to Stonefold's price or
+       to one of the app's pictures brings that into sight. */
+    function openWith(app) {
+      begin(app, 'entry printed still');
+      print(app);
       log.appendChild(entry);
-      past.push('stonefold');
+      past.push(app);
       at = past.length;
-      if (/^#(stonefold|price)$/.test(location.hash)) settle(() => show(entry, true));
+      if (location.hash === '#' + app || (app === 'stonefold' && location.hash === '#price')) settle(() => show(entry, true));
       else pictured();
-      if (!asked() || asked() === 'stonefold') address('');
+      if (!asked() || asked() === app) address('');
     }
     /* An old link there to one of the pictures (/#picture-mac-3) shows that picture. */
     function pictured() {
       const win = $$('.win', log).pop(), key = win && $$('.set a', win).find((n) => n.getAttribute('href') === location.hash);
-      if (crossing.side === 0 || !key) return;
+      if (!crossing.side || !key) return;
       pick(key, true);
       settle(() => { if (win.getBoundingClientRect().bottom > inSight()) show(win, true); });
       address('');
@@ -2536,7 +2548,7 @@
       if (document.readyState !== 'complete') window.addEventListener('load', see, { once: true });
     }
     if (from) unpack(from);
-    else if (crossing.side === 1) openWithStonefold();
+    else if (crossing.side) openWith(crossing.side);
     if (!from && asked()) {
       run(asked(), true);
       /* Safari can run this script before the stylesheet has arrived, so the place was just put
@@ -2603,7 +2615,7 @@
   if (sent && !from && !location.hash) location.reload();
   else if (!from) {
     /* At /p3rk5/ on Stonefold's site early.js has just asked for its Home: nothing to draw. */
-    if (crossing.side === 0 || location.pathname === '/') begin(null);
+    if (!crossing.side || location.pathname === '/') begin(null);
   } else if (sheet.sheet) redraw(from);
   /* After a crossing, the page is drawn once the stylesheet is here: Safari can run this before it
      has come, and then every measure is wrong. Should it fail, the page is drawn without it when all

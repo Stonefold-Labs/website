@@ -137,10 +137,10 @@ SUPPORT = "mailto:support@stonefoldapp.com"
 # for word, but for those lines and the one script above. scripts/check-live.sh compares the scripts with p3rk5.com's.
 COPY = "p3rk5"
 COPY_SHA256 = {
-    "index.html": "642415ee317f210fb437d3200eca491108fefb72d2fbe09cfb2c80e86c3704ef",
-    "styles.css": "e96fc3804611ba2de22ebcba4c076a4d0a1fc5ca857ef8c2899d99f6b68a3550",
-    "script.js": "7ab38985e619cf055f875211c2476955cda5da851e8fddc10eff7be333597f32",
-    "early.js": "a96379458bdab60340c74299b6111547a003aaa805cd37149464e16c9d4e6cc4",
+    "index.html": "83b571a621dbaa2f2c8da37f4a629641f0cb79d7d47d4dcf6a6787983fdea97a",
+    "styles.css": "04c2b45758577d1e281050b19e991733eb34662089c222c057a5e8c08deec067",
+    "script.js": "584e6b1cb1813ade6dbf64899d045f108d26e4489130b3572c6f3f2775953e1a",
+    "early.js": "dad7a042490cf53caf6fa6da6e8cd3ac357da567594203dcab51c9429cfed1f1",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
 }
 
@@ -840,8 +840,10 @@ COPY_LINES = """<title>Stonefold</title>
   <meta name="robots" content="noindex">
   <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>"""
 EARLY_TAG = '<script src="/p3rk5/early.js"></script>'
-# Where a link on Home may lead outside this site: p3rk5.com and its places. (The other is Home's own address in full.)
-HOME_LINKS = re.compile(r"https://p3rk5\.com(?:/#[a-z]+)?|https://stonefoldapp\.com/#stonefold")
+# Where a link on Home may lead outside this site: p3rk5.com and its places, and the sites of the two other apps that
+# have one, with their privacy and support pages (2026-12-29). (Stonefold's is Home's own address in full.)
+HOME_LINKS = re.compile(r"https://p3rk5\.com(?:/#[a-z]+)?|https://stonefoldapp\.com/#stonefold"
+                        r"|https://thebooksikeep\.com/(?:#books|privacy/|support/)|https://timetosip\.com/(?:#sip|privacy/|support/)")
 
 
 def check_home(site, file):
@@ -909,7 +911,7 @@ def check_copy(site, pins=None):
     if re.findall(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">', page) != [CSP]:
         problems.append("the content-security rule is missing or changed")
     for line, why in [
-        ('<html lang="en" data-guest>', "the mark its scripts go by on this site is missing"),
+        ('<html lang="en" data-guest="stonefold">', "the mark its scripts go by on this site is missing"),
         ('<meta name="referrer" content="no-referrer">', "<meta name=referrer content=no-referrer> is missing"),
         ('<meta name="robots" content="noindex">', "it must stay out of search"),
         ('<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>', "with scripts off it must lead to Home"),
@@ -1334,7 +1336,7 @@ def self_test():
             ("a copy whose script keeps a word", "p3rk5/early.js", "'use strict';", "'use strict'; localStorage.x = 1;"),
             ("a copy with a looser content rule", "p3rk5/index.html", "img-src 'self'", "img-src 'self' data:"),
             ("a copy that search can list", "p3rk5/index.html", '  <meta name="robots" content="noindex">\n', ""),
-            ("a copy without its mark", "p3rk5/index.html", " data-guest", ""),
+            ("a copy without its mark", "p3rk5/index.html", ' data-guest="stonefold"', ""),
             ("a copy that names the owner's page", "p3rk5/index.html", 'href="https://p3rk5.com/#otto"', 'href="https://github.com/x/otto"'),
             ("a copy with a picture from elsewhere", "p3rk5/index.html", 'src="/pictures/', 'src="https://example.com/pictures/'),
         ]:

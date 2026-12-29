@@ -222,3 +222,11 @@ The app came out on the App Store that morning, and the owner wrote: "Lets go ah
 - **The guide:** "When is Stonefold out?" and its two list entries are gone. "Does one purchase cover my family?" says what Apple's Family Sharing does (`b8a400f`): with Purchase Sharing on, up to five others in the family group use the app without paying again; anyone outside the group buys it; it shows nobody your budget. It rests on the store page's "Supports" section and Apple's support pages 108774, 111114 and 105062. If Family Sharing ever leaves the store page, change the answer.
 - **Taking it back** is in `README.md`, "Where it stands".
 - **Held or left out,** from before launch (the owner, 2026-12-15: "go with your recommendation"): "Who makes Stonefold?" isn't a question in the guide. Structured data with the price waits until the store shows ratings, and would need an inline script block, which these rules leave out. A page for writers waits for his word.
+
+## Two more sites work this way, 2026-12-29
+The owner, asked about putting timetosip.com online: "publish it. Have it match stonefoldapp.com and how it interacts/works with p3rk5.com etc." thebooksikeep.com does the same. Where a line above speaks of "the two sites", this holds.
+- **From Home, choosing `books` or `sip` goes straight to that app's own site,** and choosing Stonefold on either comes straight here. Everything else still leads to p3rk5.com. The list of sites is `SITES` in p3rk5.com's `script.js`.
+- **`docs/pictures/books/` and `docs/pictures/sip/`** are those apps' pictures. They are here because an app printed on p3rk5.com stays on the page when someone crosses. p3rk5.com's `check.py --write-copy` writes them; never edit them here. Stonefold's own pictures are still kept here, as they were.
+- **Home may link to four more pages** (`HOME_LINKS` in `scripts/check.py`): the two sites' privacy and support pages. The mark on `<html>` now names the app (`data-guest="stonefold"`).
+- **After a change to p3rk5.com's page** all three app sites are written again and published before p3rk5.com.
+- **The Privacy page** says that a choice can lead to another app's site too (date moved to 29 December 2026).
