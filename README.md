@@ -1,6 +1,6 @@
 # Stonefold — the website
 
-> **The app is out,** on the App Store for iPhone and iPad since 2026-12-29, and Home links to it with Apple's badge. The site before the launch version is tagged `pre-launch-site-2026-11-21`.
+> **The app is out,** on the App Store for iPhone and iPad since 2026-12-29, but no page links to the store until 1.0.1 is out ("Where it stands", below). The site before the launch version is tagged `pre-launch-site-2026-11-21`.
 
 The public site for stonefoldapp.com (before 2026-11-18, stonefoldlabs.com, which now redirects here): a home page that presents the Stonefold app, a guide, a privacy page and a support page. Hand-written HTML and one stylesheet. No build step, no cookies, no analytics, nothing loaded from anyone else. A few small scripts of our own.
 
@@ -21,7 +21,6 @@ docs/              the published pages (GitHub Pages only publishes a folder wit
   look.js            keeps the look on Home, as theme.js does on every other page (2026-12-27); pinned in scripts/check.py
   404.html           shown for any address that doesn't exist
   styles.css
-  app-store-badge.svg  Apple's own badge, unchanged, for the link to the App Store on Home (2026-12-29); pinned in scripts/check.py
   theme.js           the theme key: Tide or Frost (the picker's menu went on 2026-12-19; flip.js, the tilting row of pictures, on 2026-12-18)
   backdrop.js        the moving dots behind every page, as on p3rk5.com (2026-12-18); pinned in scripts/check.py
   fonts/             stonefold-display.woff2: the name as the logo wherever it is written (`scripts/build-font.py`); the headings' font until 2026-12-18
@@ -59,23 +58,15 @@ It must say `clean`. It fails on any script but `theme.js`, `backdrop.js`, Home'
 
 ## Where it stands
 
-**Launch day, 2026-12-29.** Both this site and p3rk5.com show Apple's badge, which opens the app's store page. `CLAUDE.md`, "Launch day, 2026-12-29", says what changed and why.
+**No App Store button for now.** The app came out on 2026-12-29 as 1.0, and both sites showed Apple's badge for about an hour. The owner then asked: "lets remove the app store button on the websites until 1.0.1 is released." The badge, its credit line and the app banner on Guide, Privacy and Support are off both sites. `CLAUDE.md`, "Launch day, 2026-12-29", says what they are and why.
 
-**Taking launch day back,** if it is ever needed. Each push is on the owner's word: this site first, then p3rk5.com, or their pages differ and each repo's check says so.
+**Putting them back, once 1.0.1 is in the store.** Each push is on the owner's word: this site first, then p3rk5.com, or their pages differ and each repo's check says so.
 
-1. Here, on `main`: `git revert -m 1 aea85fb`. It stops on two files:
-   - `LAUNCH-BRANCH.md`, deleted since: `git rm LAUNCH-BRANCH.md`.
-   - `docs/guide/search-index.js`: never fix it by hand, rebuild it from the pages:
+1. Here, on `main`: find the commit, `git log --oneline --grep "The App Store button comes off until 1.0.1 is out"`, and `git revert` it. That brings back the pages, the check's rules and these notes together.
+2. `python3 -I scripts/check.py` says clean. In p3rk5.com, on `main`, revert the commit with the same title there, and `python3 check.py --there <this docs folder>` is all ok. If either page changed in between, make the change in p3rk5.com and write the copy again (`--write-copy`, then the pins in `scripts/check.py`).
+3. Push here, wait a minute or two, run `scripts/check-live.sh`. Push p3rk5.com, then `python3 check.py --live`.
 
-     ```bash
-     python3 -I -c "import sys, pathlib; sys.path.insert(0, 'scripts'); import check; s = pathlib.Path('docs'); (s / 'guide' / 'search-index.js').write_text(check.guide_index_text(s), encoding='utf-8')"
-     ```
-
-   Then `git add docs/guide/search-index.js` and `git revert --continue`. The family answer is a later change and stays.
-2. `python3 -I scripts/check.py` says clean. Push, wait a minute or two, run `scripts/check-live.sh`.
-3. In p3rk5.com, on `main`: `git revert -m 1 9768539`, push, then `python3 check.py --live`.
-
-To put it up again later, revert the reverts. Merging the old branches a second time brings nothing back.
+Merging the old launch branches a second time brings nothing back.
 
 ### Before launch (2026-11-15)
 
