@@ -1903,6 +1903,7 @@
      button in "keys". */
   const PLACES = [
     ['stonefold', 'budget, planner, calendar, reminders, notes'],
+    ['mail', 'Stonefold Mail, one calm inbox'],
     ['otto', 'Mac window layouts'],
     ['books', 'The Books I Keep, your own book catalog'],
     ['sip', 'Time to Sip, water reminders'],
@@ -1910,6 +1911,7 @@
   ];
   /* Other words that open a place: an app's full name, and the names Otto's code goes by. */
   const ALSO = new Map([
+    ['stonefold mail', 'mail'],
     ['the books i keep', 'books'],
     ['time to sip', 'sip'],
     ['code', 'otto'],
@@ -2107,7 +2109,7 @@
         say('visitor');
         say('knows');
       },
-      projects() { ['stonefold', 'otto', 'books', 'sip'].forEach(print); shown = 'projects'; },
+      projects() { ['stonefold', 'mail', 'otto', 'books', 'sip'].forEach(print); shown = 'projects'; },
       open(...words) {
         const said = tidy(words.join(' ')), place = placeCalled(said);
         if (place) print(place);

@@ -137,9 +137,9 @@ SUPPORT = "mailto:support@stonefoldapp.com"
 # for word, but for those lines and the one script above. scripts/check-live.sh compares the scripts with p3rk5.com's.
 COPY = "p3rk5"
 COPY_SHA256 = {
-    "index.html": "550bc047a17c19bab924dbcfb5dd5422f8aa3153d7c36dd6b34f0c2826b5a315",
-    "styles.css": "afe2cfeb88e28f9428d73710cfc715689b3f7b05b225f08da4b20df5cf797003",
-    "script.js": "5c07ebb11fd8499d3b29a7e690dfe71f771e57f8dc9a5c763161199ddb9dd33f",
+    "index.html": "a207f535639562b4cc3959e723792f173f14e68278c9e2390a8cb15f91c7e8ba",
+    "styles.css": "73d1f049af89e8e12336f849edf3eb3623af2075c9aaf92163401f9c4229b05b",
+    "script.js": "90f7d6e2ec95f0e4b9b08e7e1704cfb4698332029c31108b19a126b475e5020c",
     "early.js": "a96379458bdab60340c74299b6111547a003aaa805cd37149464e16c9d4e6cc4",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
 }

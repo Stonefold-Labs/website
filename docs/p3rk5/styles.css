@@ -10,8 +10,9 @@
   --accent: #6d9bff;
   --accent-2: #4ee1c1;
   /* One colour for each app, from Stonefold's own set (see .app--stonefold). In the light look
-     three of them are a step deeper than Stonefold's, so small words read at 4.5 to 1 or more. */
+     some of them are a step deeper than Stonefold's, so small words read at 4.5 to 1 or more. */
   --stonefold: #6d9bff;
+  --mail: #b79cff;
   --otto: #4ee1c1;
   --books: #f0a35e;
   --sip: #5cc8f0;
@@ -58,6 +59,7 @@
     --accent: #2c5bdc;
     --accent-2: #0a8f79;
     --stonefold: #2c5bdc;
+    --mail: #774bc1;
     --otto: #087261;
     --books: #9a520c;
     --sip: #096c8f;
@@ -93,6 +95,7 @@
   --accent: #2c5bdc;
   --accent-2: #0a8f79;
   --stonefold: #2c5bdc;
+  --mail: #774bc1;
   --otto: #087261;
   --books: #9a520c;
   --sip: #096c8f;
@@ -425,6 +428,7 @@ html.crossing body { display: none; }
 /* One colour for each app: its name in a list, and the dot and the links in its own section.
    Every other name in a list stays quiet beside them. */
 .row a[data-cmd="stonefold"], .app--stonefold { --hue: var(--stonefold); }
+.row a[data-cmd="mail"], .app--mail { --hue: var(--mail); }
 .row a[data-cmd="otto"], .app--otto { --hue: var(--otto); }
 .row a[data-cmd="books"], .app--books { --hue: var(--books); }
 .row a[data-cmd="sip"], .app--sip { --hue: var(--sip); }
@@ -872,11 +876,11 @@ h2 {
      one line. The list is kept short so the prompt is in sight above the keys on a small phone
      (375 by 667) before anything is scrolled. */
   .ls .row { grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; }
-  .ls .row + .row { margin-top: 9px; }
+  .ls .row + .row { margin-top: 6px; }
   .ls .row--plain { grid-template-columns: 36px auto minmax(0, 1fr); align-items: baseline; }
-  .ls .row-name { line-height: 1.5; }
+  .ls .row-name { line-height: 1.4; }
   .row-logo { grid-row: 1 / span 2; align-self: start; width: 36px; height: 36px; margin-top: 3px; }
-  .ls .dim { grid-column: 2; font-size: 13px; line-height: 1.5; }
+  .ls .dim { grid-column: 2; font-size: 13px; line-height: 1.4; }
   .ls .row--plain .dim { grid-column: 3; }
   .hint-more { display: none; }
 

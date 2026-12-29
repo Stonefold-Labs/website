@@ -44,6 +44,20 @@
           <rect x="64" y="186" width="45" height="28" rx="14"/><rect x="141" y="186" width="45" height="28" rx="14"/>
         </g>
       </symbol>
+      <symbol id="icon-mail" viewBox="0 0 1024 1024">
+        <rect width="1024" height="1024" rx="232" fill="url(#icon-tile)"/>
+        <rect class="icon-rim" x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke-width="12"/>
+        <g fill="none" stroke="url(#icon-ink)" stroke-width="70" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="512" cy="512" r="101.5"/>
+          <path d="M613.5 428V554C613.5 638 730.1 706.2 765.8 630.3A280 280 0 0 0 775.1 416.2"/>
+          <path d="M721.4 326.1A280 280 0 0 0 630.3 258.2"/>
+          <path d="M528.6 232.5A280 280 0 0 0 416.2 248.9"/>
+          <path d="M326.1 302.6A280 280 0 0 0 258.2 393.7"/>
+          <path d="M232.5 495.4A280 280 0 0 0 248.9 607.8"/>
+          <path d="M302.6 697.9A280 280 0 0 0 393.7 765.8"/>
+          <path d="M495.4 791.5A280 280 0 0 0 607.8 775.1"/>
+        </g>
+      </symbol>
       <symbol id="icon-otto" viewBox="0 0 1024 1024">
         <rect width="1024" height="1024" rx="232" fill="url(#icon-tile)"/>
         <rect class="icon-rim" x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke-width="12"/>
@@ -132,6 +146,10 @@
             <a class="row-logo" href="https://stonefoldapp.com/#stonefold" rel="noopener noreferrer" aria-label="Stonefold's website, stonefoldapp.com"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-stonefold"/></svg></a>
             <a class="row-name" href="/" data-cmd="stonefold">Stonefold</a><span class="dim">budget, planner, calendar, reminders, notes</span>
           </div>
+          <div class="row app--mail">
+            <a class="row-logo" href="https://p3rk5.com/#mail" rel="noopener noreferrer" data-cmd="mail" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-mail"/></svg></a>
+            <a class="row-name" href="https://p3rk5.com/#mail" rel="noopener noreferrer" data-cmd="mail">Stonefold Mail</a><span class="dim">one calm inbox</span>
+          </div>
           <div class="row app--otto">
             <a class="row-logo" href="https://p3rk5.com/#otto" rel="noopener noreferrer" data-cmd="otto" aria-label="Otto"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-otto"/></svg></a>
             <a class="row-name" href="https://p3rk5.com/#otto" rel="noopener noreferrer" data-cmd="otto">Otto</a><span class="dim">Mac window layouts</span>
@@ -192,6 +210,19 @@
 <span class="devs"><a class="dev dev-mac" href="#picture-mac-1" aria-label="Mac pictures">mac</a><a class="dev dev-phone" href="#picture-iphone-1" aria-label="iPhone pictures">iphone</a></span>
 </nav>
 </figure>
+        </div>
+      </section>
+
+      <section class="entry place" id="mail" data-place>
+        <p class="cmdline"><svg class="logo logo--sm" viewBox="8 -146.32 541.6 192.63" aria-hidden="true"><use href="#logo-name"/></svg> mail</p>
+        <div class="app app--mail">
+          <svg class="app-icon app-logo" viewBox="0 0 1024 1024" role="img" aria-label="Stonefold Mail's icon: a round @ with its ring laid in stones, shading from blue to green"><use href="#icon-mail"/></svg>
+          <h2 class="app-head">Stonefold Mail <span class="status"><i aria-hidden="true"></i>In development</span></h2>
+          <p class="lead">Stonefold Mail is one calm inbox for your email, starting with iCloud Mail.</p>
+          <p class="body">Read, write, search and file messages in folders, and little else. It talks straight to your mail provider, with no server of ours in between. No account to make, no ads and no tracking.</p>
+          <dl class="facts">
+            <div><dt>runs on</dt><dd>iPhone · Mac</dd></div>
+          </dl>
         </div>
       </section>
 
@@ -280,6 +311,7 @@
   <div class="keys js-only">
     <div class="wrap keys-in" role="group" aria-label="Commands">
       <button type="button" data-cmd="stonefold">stonefold</button>
+      <button type="button" data-cmd="mail">mail</button>
       <button type="button" data-cmd="otto">otto</button>
       <button type="button" data-cmd="books">books</button>
       <button type="button" data-cmd="sip">sip</button>
