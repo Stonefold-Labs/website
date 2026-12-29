@@ -200,7 +200,9 @@ NOT_YET = [
     # SPEC §6 lets it make: end-to-end encrypted, only your devices hold the key, through your own iCloud, no servers of ours.
     # The owner lifted SPEC §6's "after sync ships" limit for his review of the site, 2026-11-21: "Please make the launch day
     # website live so that it can be reviewed." The site is not to be announced until sync ships.)
-    (r"\bsharing\b", "house rules §4: sharing wording waits until it ships"),
+    # Apple's own two feature names, written as Apple writes them, are let through (2026-12-29, launch day: the store page
+    # lists Family Sharing, and the guide's family answer says so).
+    (r"(?<!(?-i:Family ))(?<!(?-i:Purchase ))\bsharing\b", "house rules §4: sharing wording waits until it ships"),
     (r"data not collected", "house rules §4: waits until a privacy label is live"),
     # The app is not released.
     (r"download|available (on|now|in|for)|app store|testflight|\bbuy\b|\bget it\b|pre.?order|coming soon", "the app is not released; nothing may read as available"),
@@ -1083,6 +1085,8 @@ BAD = [
     ("only you", "body", "<p>Only you can open it.</p>"),
     ("hardware", "body", "<p>The Secure Enclave guards the key.</p>"),
     ("sharing", "body", "<p>Sharing is by invitation.</p>"),
+    ("sharing, beside Apple's name", "body", "<p>Family Sharing is Apple's. Sharing is ours.</p>"),
+    ("a family sharing of our own", "body", "<p>Our family sharing is easy.</p>"),
     ("a model", "body", "<p>It runs on iPhone 11 and later.</p>"),
     ("a retired name", "body", "<p>Bellwether Budget</p>"),
     ("the game by name", "body", "<p>Small Flock is a herding game.</p>"),
@@ -1114,7 +1118,7 @@ def self_test():
             print("self-test: the good page was refused:", check_site(site))
             return 1
 
-        allowed = f"<p>The recovery sheet is a page you print. It costs $29.99, paid once.</p><p>Sync is end-to-end encrypted, through your own iCloud.</p><p>{FLOCK_LINE}</p>"
+        allowed = f"<p>The recovery sheet is a page you print. It costs $29.99, paid once.</p><p>Sync is end-to-end encrypted, through your own iCloud.</p><p>Apple's Family Sharing, with Purchase Sharing on.</p><p>{FLOCK_LINE}</p>"
         page.write_text(GOOD_PAGE.format(csp=CSP, head="", body=allowed))
         if check_site(site):
             print("self-test: the recovery sheet, the owner's price or the game's line was refused:", check_site(site))
