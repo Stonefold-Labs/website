@@ -36,6 +36,20 @@ ADDRESS = "https://stonefoldapp.com"
 
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
 
+# Apple's "Download on the App Store" badge (release day; the owner, 2026-12-23: "Yes, use the badge"): Apple's own black
+# US English artwork, from toolbox.marketingtools.apple.com, which Apple says may not be changed. So its exact bytes are
+# pinned, and its hidden title, which holds the word "download", is not read. It stands in Stonefold's section on Home,
+# inside the one store link, and nowhere else, with Apple's own words as its alt text; and the line crediting Apple's
+# trademarks, which Apple asks for with it, stands once in the same section. Both are written in p3rk5.com's repo, like
+# the rest of that section. "App Store" and "download" are still refused everywhere else.
+BADGE_FILE = "app-store-badge.svg"
+BADGE_SHA256 = "a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f"
+STORE_LINK = "https://apps.apple.com/app/id6840405495"
+BADGE_TAG = (f'<a class="store" href="{STORE_LINK}" rel="noopener noreferrer">'
+             f'<img fetchpriority="high" decoding="sync" src="/{BADGE_FILE}" width="132" height="44" alt="Download on the App Store"></a>')
+CREDIT = ('<p class="credit">Apple, the Apple logo, App Store, Face ID, iCloud, iCloud Keychain, iPad, '
+          'iPadOS, iPhone, Mac, macOS, Swift, Touch ID, and Xcode are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>')
+
 # The one font file (the owner, 2026-11-21: "Draw our own heading font from the logo"): Stonefold Display, drawn from the
 # wordmark's own letters (scripts/build-font.py makes it), served from this site, and the only font file there is. Its
 # exact contents are pinned here like theme.js's: rebuild it, look at it, then put its SHA-256 here
@@ -137,8 +151,8 @@ SUPPORT = "mailto:support@stonefoldapp.com"
 # for word, but for those lines and the one script above. scripts/check-live.sh compares the scripts with p3rk5.com's.
 COPY = "p3rk5"
 COPY_SHA256 = {
-    "index.html": "550bc047a17c19bab924dbcfb5dd5422f8aa3153d7c36dd6b34f0c2826b5a315",
-    "styles.css": "afe2cfeb88e28f9428d73710cfc715689b3f7b05b225f08da4b20df5cf797003",
+    "index.html": "92b901b73f8a14fafbc3d3eb1a14074e07bb27f88e0533e4b5723de144a9839a",
+    "styles.css": "cf29dd5543cdd1554741e3b2af870ab7819fec127e4d1189b888a189ae65eaf8",
     "script.js": "5c07ebb11fd8499d3b29a7e690dfe71f771e57f8dc9a5c763161199ddb9dd33f",
     "early.js": "a96379458bdab60340c74299b6111547a003aaa805cd37149464e16c9d4e6cc4",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
@@ -512,6 +526,9 @@ def check_page(site, file):
         if landmark not in page.landmarks:
             problems.append(f"no <{landmark}>")
 
+    if STORE_LINK in raw or BADGE_FILE in raw:
+        problems.append("the App Store link and Apple's badge stand on Home only")
+
     for href, attrs in page.links:
         if href.startswith("mailto:"):
             if href != SUPPORT:
@@ -785,6 +802,9 @@ def check_ico(file):
 
 
 def check_svg(file):
+    if file.name == BADGE_FILE:
+        whole = hashlib.sha256(file.read_bytes()).hexdigest() == BADGE_SHA256
+        return [] if whole else ["Apple's badge isn't the artwork Apple supplied: it may not be changed"]
     return svg_problems(file.read_text(encoding="utf-8"))
 
 
@@ -872,8 +892,17 @@ def check_home(site, file):
     if len(re.findall(r"<h1\b", raw)) != 1 or "<h1>" not in section.group(1):
         problems.append("the one <h1> is Stonefold's headline")
     problems += [f"Stonefold's section has no link to {path}" for path in ("/guide/", "/privacy/", "/support/") if f'href="{path}"' not in section.group(1)]
+    # Apple's badge in the store link, and the line crediting Apple, once each, in that section. They alone may say
+    # "App Store", so they are taken out before the words and the links are read.
+    told = section.group(1)
+    for tag, what in ((BADGE_TAG, "Apple's badge in the App Store link (BADGE_TAG)"), (CREDIT, "the line crediting Apple's trademarks (CREDIT)")):
+        if told.count(tag) != 1 or raw.count(tag) != 1:
+            problems.append(f"Stonefold's section has {what} once, word for word")
+        told, raw = told.replace(tag, "", 1), raw.replace(tag, "", 1)
+    if BADGE_FILE in raw or STORE_LINK in raw:
+        problems.append("the App Store link and Apple's badge stand together, once")
     page = Page()
-    page.feed(section.group(1))
+    page.feed(told)
     content = " ".join(re.findall(r'content="([^"]*)"', own.group(0)))
     words = " ".join([head.title, content, *page.words])
     problems += check_words(words, a_page=False)
@@ -1125,6 +1154,24 @@ def self_test():
                 missed.append(name)
         (site / "styles.css").write_text("body { margin: 0 }\n")
 
+        # Apple's badge: its exact bytes pass, changed ones don't, and no page but the real Home may show it.
+        badge = (SITE / BADGE_FILE).read_bytes()
+        (site / BADGE_FILE).write_bytes(badge)
+        if check_site(site):
+            missed.append("Apple's own badge should be clean")
+        (site / BADGE_FILE).write_bytes(badge.replace(b"<g>", b"<g >", 1))
+        if not check_site(site):
+            missed.append("a changed badge")
+        (site / BADGE_FILE).write_bytes(badge)
+        plain = page.read_text(encoding="utf-8")
+        for name, tag in [("the badge on a page other than Home", BADGE_TAG.replace(STORE_LINK, "/")),
+                          ("the store link on a page other than Home", f'<a href="{STORE_LINK}" rel="noreferrer">Here</a>')]:
+            page.write_text(plain.replace("</h1>", "</h1>" + tag), encoding="utf-8")
+            if not check_site(site):
+                missed.append(name)
+        page.write_text(plain, encoding="utf-8")
+        (site / BADGE_FILE).unlink()
+
         for name, svg in [("words in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><text font-family="Avenir Next">HI</text></svg>'),
                           ("a script in a picture", '<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>'),
                           ("a picture that reaches out for its colour", '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="url(https://example.com/a.svg#b)"/></svg>'),
@@ -1360,6 +1407,12 @@ def self_test():
             ("Home whose headline is no h1", "<h1>", "<h2>", True),
             ("Home without its Support key", 'href="/support/"', 'href="/guide/"', True),
             ("Home that promises what the rules forbid", "with a reminder to pay.</p>", "with a reminder to pay. Your data never leaves your device.</p>", True),
+            ("Home without Apple's badge", BADGE_TAG, "", True),
+            ("Home with two badges", BADGE_TAG, BADGE_TAG * 2, True),
+            ("Home's badge leading elsewhere", BADGE_TAG, BADGE_TAG.replace(STORE_LINK, "/guide/"), True),
+            ("Home with a second store link", "</h1>", f'</h1><a href="{STORE_LINK}" rel="noopener noreferrer">Here</a>', True),
+            ("Home without the line crediting Apple", CREDIT, "", True),
+            ("Home that names the store in its own words", "with a reminder to pay.</p>", "with a reminder to pay. On the App Store.</p>", True),
             ("Home with a link that goes nowhere", 'href="/pictures/mac-2-expenses-tide.jpg"', 'href="/pictures/nope.jpg"', True),
             ("Home with a link to an unlisted site", 'href="https://p3rk5.com/#otto"', 'href="https://example.com/"', True),
         ]:
@@ -1382,7 +1435,7 @@ def self_test():
     if missed:
         print("self-test: these slipped through:", ", ".join(missed))
         return 1
-    print(f"self-test: all {len(BAD) + 52 + planted} planted faults were caught")
+    print(f"self-test: all {len(BAD) + 55 + planted} planted faults were caught")
     return 0
 
 

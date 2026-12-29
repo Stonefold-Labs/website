@@ -618,7 +618,15 @@ h2 {
 /* The Guide button, with the bellwether, and beside it two small keys: Stonefold's own Privacy page and
    its Support page. All three are pages of Stonefold's site. */
 .sf .go { display: flex; margin-top: 22px; }
-.sf .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sf .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+/* Apple's own App Store badge, ahead of the Guide button. The artwork is Apple's and is not changed in any way:
+   shown whole, at least 40px tall, with a quarter of its height (11px here) clear on every side, so the gap
+   above is never less than that. (Apple's marketing guidelines, read 2026-12-23.) */
+.sf .store { display: block; flex: none; }
+/* (Its own shape, so that its place is the same size before it has loaded.) */
+.sf .store img { width: auto; height: 44px; aspect-ratio: 119.66407 / 40; }
+/* The one line crediting Apple's trademarks, which Apple asks for wherever its badge is used. */
+.sf .credit { max-width: 76ch; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .sf .button {
   display: inline-flex;
   align-items: center;
@@ -801,7 +809,11 @@ h2 {
   .sf .chips .set-phone { display: flex; }
 }
 @media (min-width: 960px) {
-  .sf { grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); gap: 44px; }
+  /* The words' column is never too narrow for the badge and the three buttons on one line. */
+  .sf { grid-template: auto 1fr / minmax(480px, .96fr) minmax(0, 1.04fr); gap: 20px 44px; }
+  /* The pictures stand beside the words, and the credit line at the foot of the words' column. */
+  .sf .win { grid-area: 1 / 2 / span 2; }
+  .sf .credit { grid-area: 2 / 1; align-self: end; }
   .sf :is(h1, h2) { font-size: clamp(24px, 2.36vw, 34px); line-height: 1.12; }
 }
 /* In a short window on a computer, as there: a little less room over the second paragraph and the button. */
