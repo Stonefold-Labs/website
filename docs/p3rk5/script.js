@@ -108,7 +108,8 @@
           keys: num(s.keys, 0, FAR),
           log: list(s.log, 40).map((n) => {
             const [said, parts] = list(n, 2, 2);
-            return [said === '' ? '' : words(said), list(parts, 4).map(part)];
+            /* The longest is projects, which prints every app: no more parts than there are places. */
+            return [said === '' ? '' : words(said), list(parts, PLACES.length).map(part)];
           }),
           past: list(s.past, 30).map(words),
           beats: nums(s.beats, 100, 0, -1, 1e9),

@@ -139,7 +139,7 @@ COPY = "p3rk5"
 COPY_SHA256 = {
     "index.html": "83b571a621dbaa2f2c8da37f4a629641f0cb79d7d47d4dcf6a6787983fdea97a",
     "styles.css": "04c2b45758577d1e281050b19e991733eb34662089c222c057a5e8c08deec067",
-    "script.js": "584e6b1cb1813ade6dbf64899d045f108d26e4489130b3572c6f3f2775953e1a",
+    "script.js": "e0bd3075cc99f49726bb76a29b242ea3d34169c4d2e996c08cfc58e10f18eea1",
     "early.js": "dad7a042490cf53caf6fa6da6e8cd3ac357da567594203dcab51c9429cfed1f1",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
 }
