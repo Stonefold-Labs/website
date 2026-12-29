@@ -1,6 +1,6 @@
 # Stonefold — the website
 
-> **The launch version (written 2026-11-21) is live for the owner's review, at his word that day.** It describes the app on launch day, sync included, so it is not to be announced or linked until the app ships. The old site is tagged `pre-launch-site-2026-11-21`. See `LAUNCH-BRANCH.md`.
+> **The app is out,** on the App Store for iPhone and iPad since 2026-12-29, and Home links to it with Apple's badge. The site before the launch version is tagged `pre-launch-site-2026-11-21`.
 
 The public site for stonefoldapp.com (before 2026-11-18, stonefoldlabs.com, which now redirects here): a home page that presents Stonefold, the company's one app, a privacy page and a support page. Hand-written HTML and one stylesheet. No build step, no cookies, no analytics, nothing loaded from anyone else. A few small scripts of our own.
 
@@ -21,6 +21,7 @@ docs/              the published pages (GitHub Pages only publishes a folder wit
   look.js            keeps the look on Home, as theme.js does on every other page (2026-12-27); pinned in scripts/check.py
   404.html           shown for any address that doesn't exist
   styles.css
+  app-store-badge.svg  Apple's own badge, unchanged, for the link to the App Store on Home (2026-12-29); pinned in scripts/check.py
   theme.js           the theme key: Tide or Frost (the picker's menu went on 2026-12-19; flip.js, the tilting row of pictures, on 2026-12-18)
   backdrop.js        the moving dots behind every page, as on p3rk5.com (2026-12-18); pinned in scripts/check.py
   fonts/             stonefold-display.woff2: the name as the logo wherever it is written (`scripts/build-font.py`); the headings' font until 2026-12-18
@@ -56,7 +57,27 @@ python3 -I scripts/check.py
 
 It must say `clean`. It fails on any script but `theme.js`, `backdrop.js`, Home's own (`p3rk5/early.js`, `p3rk5/script.js`, `look.js`) and, on the guide's pages, `guide/search.js` and its index (each pinned or checked in the check), anything loaded from another site, a dead link, a retired app name, or a claim the house rules (`../Stonefold/HOUSE-RULES.md` §4) don't allow yet. `python3 -I scripts/check.py --self-test` proves each rule can fail.
 
-## Where it stands (2026-11-15)
+## Where it stands
+
+**Launch day, 2026-12-29.** Both this site and p3rk5.com show Apple's badge, which opens the app's store page. `CLAUDE.md`, "Launch day, 2026-12-29", says what changed and why.
+
+**Taking launch day back,** if it is ever needed. Each push is on the owner's word: this site first, then p3rk5.com, or their pages differ and each repo's check says so.
+
+1. Here, on `main`: `git revert -m 1 aea85fb`. It stops on two files:
+   - `LAUNCH-BRANCH.md`, deleted since: `git rm LAUNCH-BRANCH.md`.
+   - `docs/guide/search-index.js`: never fix it by hand, rebuild it from the pages:
+
+     ```bash
+     python3 -I -c "import sys, pathlib; sys.path.insert(0, 'scripts'); import check; s = pathlib.Path('docs'); (s / 'guide' / 'search-index.js').write_text(check.guide_index_text(s), encoding='utf-8')"
+     ```
+
+   Then `git add docs/guide/search-index.js` and `git revert --continue`. The family answer is a later change and stays.
+2. `python3 -I scripts/check.py` says clean. Push, wait a minute or two, run `scripts/check-live.sh`.
+3. In p3rk5.com, on `main`: `git revert -m 1 9768539`, push, then `python3 check.py --live`.
+
+To put it up again later, revert the reverts. Merging the old branches a second time brings nothing back.
+
+### Before launch (2026-11-15)
 
 Live at https://stonefoldlabs.com since 2026-11-13, and, since 2026-11-18, at https://stonefoldapp.com, the main address (the owner's choice; `PUBLISHING.md` Part 9 is the move). stonefoldlabs.com redirects to it, keeping the path. Since 2026-12-08 the site shows support@stonefoldapp.com (iCloud+ Custom Email Domain); support@stonefoldlabs.com (Proton) still works but is no longer shown. Served by GitHub Pages from the public repo `Stonefold-Labs/website` (branch `main`, folder `/docs`), with Cloudflare on "DNS only". Commits are authored "Stonefold Labs". `PUBLISHING.md` says which parts are done; the mailbox test and the day the company exists are still to do. Any change: edit, `python3 -I scripts/check.py`, commit, push (on the owner's yes), then `scripts/check-live.sh`.
 

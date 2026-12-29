@@ -199,13 +199,13 @@ NOT_YET = [
     # (Launch branch, 2026-11-21: the sync wording is allowed here, because sync ships with the app, with the claims
     # SPEC §6 lets it make: end-to-end encrypted, only your devices hold the key, through your own iCloud, no servers of ours.
     # The owner lifted SPEC §6's "after sync ships" limit for his review of the site, 2026-11-21: "Please make the launch day
-    # website live so that it can be reviewed." The site is not to be announced until sync ships.)
+    # website live so that it can be reviewed." The app came out, with sync, on 2026-12-29.)
     # Apple's own two feature names, written as Apple writes them, are let through (2026-12-29, launch day: the store page
     # lists Family Sharing, and the guide's family answer says so).
     (r"(?<!(?-i:Family ))(?<!(?-i:Purchase ))\bsharing\b", "house rules §4: sharing wording waits until it ships"),
-    (r"data not collected", "house rules §4: waits until a privacy label is live"),
-    # The app is not released.
-    (r"download|available (on|now|in|for)|app store|testflight|\bbuy\b|\bget it\b|pre.?order|coming soon", "the app is not released; nothing may read as available"),
+    (r"data not collected", "the store's label is live since 2026-12-29; saying so on a page is the owner's to add"),
+    # The app came out on 2026-12-29. The store is named by Apple's badge and its credit line on Home, and nowhere else.
+    (r"download|available (on|now|in|for)|app store|testflight|\bbuy\b|\bget it\b|pre.?order|coming soon", "only Apple's badge and its credit line, on Home, name the store"),
     # The one price is the owner's, 2026-11-25 ("Yes, $29.99", after the price research; $24.99 from 2026-11-18 until then):
     # $29.99, paid once, for iPhone, iPad and Mac together.
     (r"\$(?!29\.99(?!\d))\s?\d|[€£]\s?\d", "no price on the site but the owner's one: $29.99"),
