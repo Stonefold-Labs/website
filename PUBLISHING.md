@@ -1,6 +1,6 @@
 # Putting the site on the internet
 
-Stonefold Labs' website was put up at stonefoldlabs.com on 2026-11-13. On 2026-11-18 the owner chose stonefoldapp.com as its main address (Part 9 is the move, done the same day). Mail stays at stonefoldlabs.com.
+Stonefold's website was put up at stonefoldlabs.com on 2026-11-13. On 2026-11-18 the owner chose stonefoldapp.com as its main address (Part 9 is the move, done the same day). Mail stays at stonefoldlabs.com.
 
 **Mail, 2026-12-08:** the owner set up `support@stonefoldapp.com` on his iCloud+ Custom Email Domain, tested it, and had the site switch to it ("Test worked, yes switch them to stonefoldapp.com"). Every page, `security.txt` and the check now show that address. `support@stonefoldlabs.com` on Proton still works but is no longer shown; the steps below that name it are the history of how it was set up.
 
@@ -35,7 +35,7 @@ The site's files go in a public GitHub repo. Putting it in an organization named
 
 Then tell the website chat: "the organization exists", and what you named it if not `stonefold-labs`. The name is used in Parts 3 and 4.
 
-**The author on each commit (settled 2026-11-13).** Each saved change (commit) in a public repo shows its author. The owner chose "Stonefold Labs" with `support@stonefoldlabs.com`, the address already on the site. It is set for this repo only (`git config user.name` and `user.email` in this folder), and the commits made before the first push were rewritten to say the same.
+**The author on each commit (settled 2026-11-13).** Each saved change (commit) in a public repo shows its author. The owner chose the company's name with `support@stonefoldlabs.com`, the address then on the site. It is set for this repo only (`git config user.name` and `user.email` in this folder), and the commits made before the first push were rewritten to say the same. **Since 2026-12-29 it is "p3rk5" with `support@stonefoldapp.com`** (the owner chose "Use p3rk5" in the chat that took the dissolved company's name out of this repo's words), set the same way. Earlier commits keep the author they had: the history is never rewritten.
 
 ## Part 2. Create the repo and push (Claude, on your yes) — done 2026-11-13
 
@@ -127,10 +127,10 @@ Mail already points to Proton (the records were checked on 2026-11-12).
 
 ## Part 8. The day the company exists (Claude, on your word) — done 2026-11-17
 
-Florida approved Stonefold Labs LLC (document number L26000574352, filed 2026-11-12, status Active); the owner reported it on 2026-11-17 and said yes to this change. Done that day, in `Website/`:
-- each page's footer gains a line with the year and "Stonefold Labs LLC" beside the wordmark (as longlinelabs.com's footer has), and the privacy page's "runs this website" line says "Stonefold Labs LLC";
+**This part is history:** the company was dissolved on 2026-12-21, and no page has named it since 2026-12-02 (`CLAUDE.md`, "No company name on the site"). Florida had approved it (filed 2026-11-12); the owner reported it on 2026-11-17 and said yes to this change. Done that day, in `Website/`:
+- each page's footer gains a line with the year and the company's full name beside the wordmark (as longlinelabs.com's footer has), and the privacy page's "runs this website" line says the same name;
 - `COMPANY_FORMED` in `scripts/check.py` becomes `True`, after which the check fails if any page lacks the full name;
-- **not done:** the full logo (the one that reads "STONEFOLD LABS LLC") may replace the mark and typed name in the header, once its words are turned into outlines so they look the same on every device (`README.md`, "The brand");
+- **not done:** the full logo (the one that reads the company's full name) may replace the mark and typed name in the header, once its words are turned into outlines so they look the same on every device (`README.md`, "The brand");
 - the privacy page's date became 17 November 2026; commit, push, run `scripts/check-live.sh`.
 
 Do this **before** enrolling with Apple. Apple checks that the website belongs to the legal company: "Your organization's website must be publicly available and functional, and its domain name must be associated with your organization."
@@ -286,7 +286,7 @@ The three DKIM records **must** be grey: Proton's Cloudflare page says a proxied
 
 1. Proton, **Settings**, **All settings**, **Organization**, **Users and addresses**, **Add address**.
 2. **User**: your existing user (`stonefoldlabs`). **Domain**: `stonefoldbudget.com`. **Address**: `support`. **Display name**: `Stonefold`. Click **Save address**.
-3. **Add address** again: `admin`, same user and domain, display name `Stonefold Labs`. **Save address**.
+3. **Add address** again: `admin`, same user and domain, display name `Stonefold`. **Save address**.
 
 Essentials allows 10 addresses per user. Do **not** delete or disable any `@stonefoldlabs.com` address.
 

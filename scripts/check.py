@@ -25,7 +25,7 @@ SITE = ROOT / "docs"
 # Since 2026-12-02 (house rules decision 73) the app is sold under the owner's own name, not the company's,
 # and the owner chose to name only himself, once, on the privacy page: the footer says "© 2026 p3rk5" (the name he
 # publishes under, a link to p3rk5.com; it said "© 2026 Stonefold" until 2026-12-18) and
-# the privacy page's last line names p3rk5 as the one who runs the website (his own name left out since 2026-12-21). No page names the company ("Stonefold Labs") or an LLC; the mail address
+# the privacy page's last line names p3rk5 as the one who runs the website (his own name left out since 2026-12-21). No page names the old company or an LLC; the mail address
 # support@stonefoldlabs.com still works but is not shown: since 2026-12-08 the site's address is support@stonefoldapp.com.
 NO_COMPANY_NAME = r"\bStonefold Labs\b|\bL\.?L\.?C\b"
 
