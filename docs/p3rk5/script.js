@@ -1902,8 +1902,8 @@
      To add a place: a line here, a row in the list and a section in "shelf" in index.html, and a
      button in "keys". */
   const PLACES = [
-    ['stonefold', 'budget, planner, calendar, reminders, notes'],
-    ['mail', 'Stonefold Mail, one calm inbox'],
+    ['stonefold', 'Stonefold: Budget & Planner, with calendar, reminders, notes'],
+    ['mail', 'Stonefold: Mail, one calm inbox'],
     ['otto', 'Mac window layouts'],
     ['books', 'The Books I Keep, your own book catalog'],
     ['sip', 'Time to Sip, water reminders'],
@@ -1911,6 +1911,9 @@
   ];
   /* Other words that open a place: an app's full name, and the names Otto's code goes by. */
   const ALSO = new Map([
+    ['stonefold: budget & planner', 'stonefold'],
+    ['stonefold budget & planner', 'stonefold'],
+    ['stonefold: mail', 'mail'],
     ['stonefold mail', 'mail'],
     ['the books i keep', 'books'],
     ['time to sip', 'sip'],

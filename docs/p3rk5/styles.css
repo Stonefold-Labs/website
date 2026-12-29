@@ -408,10 +408,13 @@ html.crossing body { display: none; }
 /* The list of places: an app's logo, its name and what it is. The logo is a link of its own, so
    it stands clear of the name. */
 .ls .row {
-  grid-template-columns: 30px 17ch minmax(0, 1fr);
+  grid-template-columns: 30px 27ch minmax(0, 1fr);
   column-gap: 14px;
   align-items: center;
 }
+/* The first column is as wide as the longest name, and the list may run a little past the text's own
+   width, so what Stonefold is stays on one line beside it. */
+@media (min-width: 700.02px) { .ls { margin-right: -2ch; } }
 .ls .row + .row { margin-top: 8px; }
 .row-logo { grid-column: 1; position: relative; display: block; width: 30px; height: 30px; }
 .row-logo svg { display: block; width: 100%; height: 100%; }
