@@ -4,6 +4,8 @@
 
 Stonefold's website was put up at stonefoldlabs.com on 2026-11-13. On 2026-11-18 the owner chose stonefoldapp.com as its main address (Part 9 is the move, done the same day). Mail stays at stonefoldlabs.com.
 
+**Mail, 2026-12-30:** every app's support address is now `support@p3rk5.com` (the owner: "The new support email for all of the apps is support@p3rk5.com."), and it is the one `security.txt` and the support page's forwarding page show. **`support@stonefoldapp.com` must go on receiving mail:** Stonefold 1.0, on people's devices since 2026-12-29, writes to it from Help and Settings. Never take away its records at Cloudflare or the address in iCloud. The paragraph below is how it was before.
+
 **Mail, 2026-12-08:** the owner set up `support@stonefoldapp.com` on his iCloud+ Custom Email Domain, tested it, and had the site switch to it ("Test worked, yes switch them to stonefoldapp.com"). Every page, `security.txt` and the check now show that address. `support@stonefoldlabs.com` on Proton still works but is no longer shown; the steps below that name it are the history of how it was set up.
 
 Written 2026-11-12.

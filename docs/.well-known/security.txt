@@ -1,4 +1,4 @@
-Contact: mailto:support@stonefoldapp.com
+Contact: mailto:support@p3rk5.com
 Expires: 2027-11-30T23:59:59.000Z
 Preferred-Languages: en
 Canonical: https://stonefoldapp.com/.well-known/security.txt
