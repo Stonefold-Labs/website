@@ -145,7 +145,7 @@
         <p class="cmdline"><svg class="logo logo--sm" viewBox="8 -146.32 541.6 192.63" aria-hidden="true"><use href="#logo-name"/></svg> ls</p>
         <nav class="ls" id="places" aria-label="Places on this site">
           <div class="row app--stonefold">
-            <a class="row-logo" href="https://stonefoldapp.com/#stonefold" rel="noopener noreferrer" aria-label="Stonefold's website, stonefoldapp.com"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-stonefold"/></svg></a>
+            <a class="row-logo" href="/" data-cmd="stonefold" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-stonefold"/></svg></a>
             <a class="row-name" href="/" data-cmd="stonefold">Stonefold: Budget &amp; Planner</a><span class="dim">budget, planner, calendar, reminders, notes</span>
           </div>
           <div class="row app--mail">
@@ -153,20 +153,23 @@
             <a class="row-name" href="https://p3rk5.com/#mail" rel="noopener noreferrer" data-cmd="mail">Stonefold: Mail</a><span class="dim">one calm inbox</span>
           </div>
           <div class="row app--otto">
-            <a class="row-logo" href="https://p3rk5.com/#otto" rel="noopener noreferrer" data-cmd="otto" aria-label="Otto"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-otto"/></svg></a>
+            <a class="row-logo" href="https://p3rk5.com/#otto" rel="noopener noreferrer" data-cmd="otto" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-otto"/></svg></a>
             <a class="row-name" href="https://p3rk5.com/#otto" rel="noopener noreferrer" data-cmd="otto">Otto</a><span class="dim">Mac window layouts</span>
           </div>
           <div class="row app--books">
-            <a class="row-logo" href="https://thebooksikeep.com/#books" rel="noopener noreferrer" aria-label="The Books I Keep's website, thebooksikeep.com"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-books"/></svg></a>
+            <a class="row-logo" href="https://p3rk5.com/#books" rel="noopener noreferrer" data-cmd="books" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-books"/></svg></a>
             <a class="row-name" href="https://p3rk5.com/#books" rel="noopener noreferrer" data-cmd="books">The Books I Keep</a><span class="dim">your own book catalog</span>
           </div>
           <div class="row app--sip">
-            <a class="row-logo" href="https://timetosip.com/#sip" rel="noopener noreferrer" aria-label="Time to Sip's website, timetosip.com"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-sip"/></svg></a>
+            <a class="row-logo" href="https://p3rk5.com/#sip" rel="noopener noreferrer" data-cmd="sip" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-sip"/></svg></a>
             <a class="row-name" href="https://p3rk5.com/#sip" rel="noopener noreferrer" data-cmd="sip">Time to Sip</a><span class="dim">water reminders</span>
           </div>
-          <div class="row row--plain"><a class="row-name" href="https://p3rk5.com/#privacy" rel="noopener noreferrer" data-cmd="privacy">privacy/</a><span class="dim">what this site keeps</span></div>
+          <div class="pair">
+            <div class="row"><a class="row-name" href="https://p3rk5.com/#contact" rel="noopener noreferrer" data-cmd="contact">contact/</a><span class="dim">what p3rk5 is, and how to write</span></div>
+            <div class="row"><a class="row-name" href="https://p3rk5.com/#privacy" rel="noopener noreferrer" data-cmd="privacy">privacy/</a><span class="dim">what this site keeps</span></div>
+          </div>
         </nav>
-        <p class="hint js-only">Tap a name, or type it and press return.<span class="hint-more"> A logo opens the app's web page, if any.</span></p>
+        <p class="hint js-only">Tap an app to see it<span class="hint-more">, or type its name and press return</span>.</p>
       </section>
     </div>
 
@@ -318,6 +321,14 @@
         </div>
       </section>
 
+      <section class="entry place" id="contact" data-place>
+        <p class="cmdline"><svg class="logo logo--sm" viewBox="8 -146.32 541.6 192.63" aria-hidden="true"><use href="#logo-name"/></svg> contact</p>
+        <h2>Say hello</h2>
+        <p class="body">p3rk5 is a small, independent maker of apps for iPhone, iPad and Mac. No ads, no tracking, no accounts to make.</p>
+        <p class="body">Questions, ideas or business: <a href="mailto:hello@p3rk5.com">hello@p3rk5.com</a></p>
+        <p class="body">Help with Stonefold: <a href="mailto:support@stonefoldapp.com">support@stonefoldapp.com</a></p>
+      </section>
+
       <section class="entry place" id="privacy" data-place>
         <p class="cmdline"><svg class="logo logo--sm" viewBox="8 -146.32 541.6 192.63" aria-hidden="true"><use href="#logo-name"/></svg> privacy</p>
         <h2>This site minds its own business too</h2>
@@ -328,6 +339,7 @@
           <li><span class="tick" aria-hidden="true">✓</span><div><h3>Nothing from anyone else</h3><p>No outside fonts, scripts or embeds. Every file comes from this site, and the page is set to refuse any others.</p></div></li>
         </ul>
         <p class="body">Like any website, the server that sends these files sees your request. The page itself asks for nothing more. View the source and check.</p>
+        <p class="body">If you write, your message is kept in a mailbox at Apple's iCloud Mail and used only to answer you.</p>
       </section>
 
     </div>
@@ -344,7 +356,7 @@
       <input id="cmd" type="text" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type a place or a command, then press Return">
     </form>
 
-    <footer class="foot">© 2026 · No cookies. No tracking.</footer>
+    <footer class="foot">© 2026 p3rk5 · <a href="mailto:hello@p3rk5.com">hello@p3rk5.com</a></footer>
   </main>
 
   <div class="keys js-only">
@@ -354,6 +366,7 @@
       <button type="button" data-cmd="otto">otto</button>
       <button type="button" data-cmd="books">books</button>
       <button type="button" data-cmd="sip">sip</button>
+      <button type="button" data-cmd="contact">contact</button>
       <button type="button" data-cmd="privacy">privacy</button>
       <span class="keys-gap" aria-hidden="true"></span>
       <button type="button" class="quiet" data-cmd="help">help</button>

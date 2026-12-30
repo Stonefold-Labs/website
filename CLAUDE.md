@@ -230,3 +230,15 @@ The owner, asked about putting timetosip.com online: "publish it. Have it match 
 - **Home may link to four more pages** (`HOME_LINKS` in `scripts/check.py`): the two sites' privacy and support pages. The mark on `<html>` now names the app (`data-guest="stonefold"`).
 - **After a change to p3rk5.com's page** all three app sites are written again and published before p3rk5.com.
 - **The Privacy page** says that a choice can lead to another app's site too (date moved to 29 December 2026).
+
+## The koi wait to be called here, and a row does one thing, 2026-12-30
+After a review of both sites (chat "p3rk5.com — honest review of both sites 2026-12-30") the owner answered its numbered points: "4. Yes" (a row in the list does one thing, and the hint says only to tap an app), "5. Agree" (on this site the koi wait until asked for) and "7. Can you fix?" (a key pressed straight after another did nothing). Where a line above says otherwise (the koi in "What a reader gets", "the Stonefold logo in the list links to `/#stonefold`"), this holds.
+- **A visit that begins here has no koi** until `koi` is typed. Someone who comes over from another of the sites keeps the koi they had, so the crossing still shows no change. It is one line in p3rk5.com's `script.js` ("Go"), which goes by the mark `data-guest="stonefold"`. The other two app sites keep the koi from the start.
+- **In the list a logo does what its name does.** No logo there is a link of its own any more, and the hint reads "Tap an app to see it, or type its name and press return." (on a phone, the first half).
+- **A key pressed while another is still being typed** into the prompt now waits its turn.
+- All three are written in p3rk5.com's repo, like the rest of Home.
+
+## p3rk5's contact place is on Home too, 2026-12-30
+The owner asked for a way to write to him on p3rk5.com, made `hello@p3rk5.com` himself that day (iCloud+ Custom Email Domain, as `support@stonefoldapp.com` is) and typed "yes, build the contact part" (the same chat as the section above).
+- The list has a sixth place, `contact/`, sharing a line with `privacy/` on a phone, and there is a `contact` key. Choosing it from here goes to p3rk5.com, as `privacy` does.
+- **Home's footer** reads "© 2026 p3rk5 · hello@p3rk5.com". Help with Stonefold still goes to `support@stonefoldapp.com`: the contact place says so, and every other page shows only that address (`SUPPORT` in `scripts/check.py`; `HOME_LINKS` lets Home have the other).

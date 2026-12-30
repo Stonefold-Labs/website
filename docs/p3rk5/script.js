@@ -1916,9 +1916,11 @@
     ['otto', 'Mac window layouts'],
     ['books', 'The Books I Keep, your own book catalog'],
     ['sip', 'Time to Sip, water reminders'],
+    ['contact', 'what p3rk5 is, and how to write'],
     ['privacy', 'what this site keeps'],
   ];
-  /* Other words that open a place: an app's full name, and the names Otto's code goes by. */
+  /* Other words that open a place: an app's full name, the names Otto's code goes by, and what
+     someone looking for a person may type. */
   const ALSO = new Map([
     ['stonefold: budget & planner', 'stonefold'],
     ['stonefold budget & planner', 'stonefold'],
@@ -1928,6 +1930,9 @@
     ['time to sip', 'sip'],
     ['code', 'otto'],
     ['git', 'otto'],
+    ['about', 'contact'],
+    ['email', 'contact'],
+    ['hello', 'contact'],
   ]);
   const EXTRAS = [
     ['ls', 'every place on this site'],
@@ -2402,13 +2407,28 @@
       void cursor.offsetWidth;
       cursor.classList.add('blink');
     }
-    /* A tapped name is typed into the prompt, quickly, and then run. */
+    /* A tapped name is typed into the prompt, quickly, and then run. One tapped while another is still
+       being typed waits its turn. (Until 2026-12-30 it was dropped: a key pressed straight after
+       another, clear above all, did nothing.) The same one tapped again meanwhile is still one, so a
+       double click prints once. */
+    const next = [];
+    let typing = '';
     async function tap(text) {
-      if (tapping) return;
+      if (tapping) {
+        if (text !== typing && next[next.length - 1] !== text && next.length < 4) next.push(text);
+        return;
+      }
       const place = headedFor(text);
       if (crossing.leads(place)) fetchFirst(place);
-      if (lessMotion.matches || waiting.length) { input.value = ''; sync(); run(text); return; }
+      if (lessMotion.matches || waiting.length) {
+        input.value = '';
+        sync();
+        run(text);
+        if (next.length) tap(next.shift());
+        return;
+      }
       tapping = true;
+      typing = text;
       input.value = '';
       for (const letter of text) {
         input.value += letter;
@@ -2419,7 +2439,9 @@
       input.value = '';
       sync();
       tapping = false;
+      typing = '';
       run(text);
+      if (next.length) tap(next.shift());
     }
 
     form.addEventListener('submit', (e) => {
@@ -2600,7 +2622,12 @@
     if (themeMeta) themeMeta.content = currentTheme() === 'light' ? '#f4f6f9' : '#090b0f';
     const seconds = from ? crossing.since(from.at) : 0;
     backdrop.start(from && from.ptr);
-    if (from ? from.koi : !lessMotion.matches) pond.arrive(from && from.koi, seconds);   /* anyone who asks for less motion gets no koi until they type it */
+    /* Anyone who asks for less motion gets no koi until they type it. Nor does a visit that begins on
+       Stonefold's own site (since 2026-12-30): there the page asks a price, and trust with a budget,
+       and the koi swam over both. Typing koi calls them there as anywhere. A visitor who comes over
+       from another of the sites keeps the koi they had, so a crossing still shows no change. */
+    const calm = lessMotion.matches || crossing.side === 'stonefold';
+    if (from ? from.koi : !calm) pond.arrive(from && from.koi, seconds);
     if (from && from.cover) cover.unpack(from.cover, seconds);
     systemLight.addEventListener('change', paintTheme);
     decodes(document, Boolean(from));

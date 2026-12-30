@@ -422,7 +422,7 @@ html.crossing body { display: none; }
 /* The first column is as wide as the longest name, and the list may run a little past the text's own
    width, so what Stonefold is stays on one line beside it. */
 @media (min-width: 700.02px) { .ls { margin-right: -2ch; } }
-.ls .row + .row { margin-top: 8px; }
+.ls .row + .row, .ls .row + .pair { margin-top: 8px; }
 .row-logo { grid-column: 1; position: relative; display: block; width: 30px; height: 30px; }
 .row-logo svg { display: block; width: 100%; height: 100%; }
 /* A little more to hit than what shows, for a finger. */
@@ -551,6 +551,8 @@ h2 {
   color: var(--muted);
   font-size: 12.5px;
 }
+.foot a { color: inherit; }
+.foot a:hover { color: var(--text); }
 
 /* ───────── Stonefold's Home ─────────
    Stonefold's section is also the Home of its own site, stonefoldapp.com, which serves this page and
@@ -948,16 +950,17 @@ h2 {
   .prompt { margin-top: 28px; }
   .row { grid-template-columns: 11.5ch minmax(0, 1fr); column-gap: 1.5ch; }
 
-  /* What an app is goes under its name, beside a slightly larger logo. A row with no logo stays on
-     one line. The list is kept short so the prompt is in sight above the keys on a small phone
+  /* What an app is goes under its name, beside a slightly larger logo. The list is kept short so the prompt is in sight above the keys on a small phone
      (375 by 667) before anything is scrolled. */
   .ls .row { grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; }
-  .ls .row + .row { margin-top: 6px; }
-  .ls .row--plain { grid-template-columns: 36px auto minmax(0, 1fr); align-items: baseline; }
+  .ls .row + .row, .ls .row + .pair { margin-top: 6px; }
+  /* The two places with no logo share one line, without their notes. */
+  .ls .pair { display: flex; column-gap: 28px; padding-left: 50px; }
+  .ls .pair .row { display: block; margin-top: 0; line-height: 1.4; }
+  .ls .pair .dim { display: none; }
   .ls .row-name { line-height: 1.4; }
   .row-logo { grid-row: 1 / span 2; align-self: start; width: 36px; height: 36px; margin-top: 3px; }
   .ls .dim { grid-column: 2; font-size: 13px; line-height: 1.4; }
-  .ls .row--plain .dim { grid-column: 3; }
   .hint-more { display: none; }
 
   /* The icon moves up beside the app's name, and the words take the full width. */
@@ -981,7 +984,7 @@ h2 {
   .foot { padding-top: 44px; }
 }
 /* A little wider than the rest: this is where all the keys stop fitting. */
-@media (max-width: 740px) {
+@media (max-width: 830px) {
   /* "theme" is the last key, at the right edge, as on stonefoldapp.com. Here the row is longer than the
      screen, so that key stays put at the edge, in sight, and the others slide under it. Its shadows are
      the bar's own colour: they hide what passes behind it, out to the edge of the screen. */

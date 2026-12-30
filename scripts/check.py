@@ -137,9 +137,9 @@ SUPPORT = "mailto:support@stonefoldapp.com"
 # for word, but for those lines and the one script above. scripts/check-live.sh compares the scripts with p3rk5.com's.
 COPY = "p3rk5"
 COPY_SHA256 = {
-    "index.html": "83b571a621dbaa2f2c8da37f4a629641f0cb79d7d47d4dcf6a6787983fdea97a",
-    "styles.css": "04c2b45758577d1e281050b19e991733eb34662089c222c057a5e8c08deec067",
-    "script.js": "e0bd3075cc99f49726bb76a29b242ea3d34169c4d2e996c08cfc58e10f18eea1",
+    "index.html": "53917bdcde2c361987504670837f54e1893e93122d6f6796b99207fba9108b1c",
+    "styles.css": "e2ff8ab568f8408ff55fc1b645919bddf6c6addc39c9410edcdda3027fd60269",
+    "script.js": "5de19071d833eb012633f121547b6660942f0dcbeebf2a4bb66115eb1dbee363",
     "early.js": "dad7a042490cf53caf6fa6da6e8cd3ac357da567594203dcab51c9429cfed1f1",
     "name.svg": "5fdf05b36d458cfb40c5290f663588dac7b4b029b1c33ae1dea7e3874374292d",
 }
@@ -841,8 +841,9 @@ COPY_LINES = """<title>Stonefold</title>
   <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>"""
 EARLY_TAG = '<script src="/p3rk5/early.js"></script>'
 # Where a link on Home may lead outside this site: p3rk5.com and its places, and the sites of the two other apps that
-# have one, with their privacy and support pages (2026-12-29). (Stonefold's is Home's own address in full.)
-HOME_LINKS = re.compile(r"https://p3rk5\.com(?:/#[a-z]+)?|https://stonefoldapp\.com/#stonefold"
+# have one, with their privacy and support pages (2026-12-29). (Stonefold's is Home's own address in full.) And the two
+# addresses in p3rk5.com's contact place (2026-12-30): p3rk5's own, on Home only, and this site's.
+HOME_LINKS = re.compile(r"mailto:(?:hello@p3rk5|support@stonefoldapp)\.com|https://p3rk5\.com(?:/#[a-z]+)?|https://stonefoldapp\.com/#stonefold"
                         r"|https://thebooksikeep\.com/(?:#books|privacy/|support/)|https://timetosip\.com/(?:#sip|privacy/|support/)")
 
 
