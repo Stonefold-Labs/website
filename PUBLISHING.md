@@ -1,5 +1,7 @@
 # Putting the site on the internet
 
+> **Since 2026-12-30 stonefoldapp.com only leads to p3rk5.com/stonefold/** (`README.md`). Its domain, its settings at GitHub and Cloudflare, and its mail records are as described here and stay as they are. The steps below are how they were set up.
+
 Stonefold's website was put up at stonefoldlabs.com on 2026-11-13. On 2026-11-18 the owner chose stonefoldapp.com as its main address (Part 9 is the move, done the same day). Mail stays at stonefoldlabs.com.
 
 **Mail, 2026-12-08:** the owner set up `support@stonefoldapp.com` on his iCloud+ Custom Email Domain, tested it, and had the site switch to it ("Test worked, yes switch them to stonefoldapp.com"). Every page, `security.txt` and the check now show that address. `support@stonefoldlabs.com` on Proton still works but is no longer shown; the steps below that name it are the history of how it was set up.

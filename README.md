@@ -1,4 +1,37 @@
-# Stonefold — the website
+# stonefoldapp.com
+
+> **Since 2026-12-30 this site only leads to [p3rk5.com/stonefold/](https://p3rk5.com/stonefold/).** The owner: "Please move all websites to p3rk5.com/appname." Stonefold's pages, pictures, words and checks are in p3rk5.com's repository now, and so is how the App Store button comes back (its `README.md`). What follows this part is the site's history, kept for the reasons in it.
+
+**These addresses must keep working.** Stonefold's app opens `https://stonefoldapp.com` and `https://stonefoldapp.com/privacy/`, and its page in the App Store links to the privacy and support pages here. So `docs/CNAME`, the domain and every page below stay.
+
+```
+docs/              what GitHub Pages publishes
+  index.html, guide/, privacy/, support/          each leads to the same page under p3rk5.com/stonefold/
+  price/, how-it-works/, questions/               lead to that place on the new pages
+  about/, why/, p3rk5/                            lead to Stonefold's first page
+  404.html           leads there too, for any address that was never here
+  forward.js         goes to the address on the page's <html> tag, with whatever a link has after its # or ?
+  brand/, icons, og.png                           stay, for old previews and bookmarks
+  .well-known/security.txt                        where to report a security problem
+scripts/
+  check.py           run before every commit; the same file is in the repositories of thebooksikeep.com and timetosip.com
+  build-font.py, draw-logo-pictures.py            made the font and the icons that are now in p3rk5.com's stonefold/
+  strip-jpeg.py, strip-png.py                     copy a picture without its hidden notes
+CLAUDE.md          the rules for Stonefold's words, and the story behind each
+PUBLISHING.md      how the address was set up, as exact clicks
+```
+
+With scripts off, a line in each page's head leads to the same new page, without the part a link has after its `#`, and the page shows a link.
+
+Before publishing, run `python3 scripts/check.py --targets`: it looks at the files, and asks p3rk5.com for every page they lead to. After publishing, `python3 scripts/check.py --live` also checks that the public site is serving these files, and that stonefoldlabs.com still leads here. If a page these lead to ever moves, change it here too: in the page and in the table in `scripts/check.py`.
+
+The site as it was is in the history, tagged `before-one-address-2026-12-30`.
+
+---
+
+# The site's history, to 2026-12-30
+
+Nothing below describes the files here now. File names in it (`docs/styles.css`, `docs/pictures/` and so on) are the old site's.
 
 > **The app is out,** on the App Store for iPhone and iPad since 2026-12-29, but no page links to the store until 1.0.1 is out ("Where it stands", below). The site before the launch version is tagged `pre-launch-site-2026-11-21`.
 
